@@ -51,9 +51,9 @@ Keine.
 | Arbeitsstellung Stringmitte | float_flux | NLM-503 | 0.68 |
 | Arbeitsstellung Stringmitte | float_solder | NLM-401 | 0.68 |
 | Walze angehoben, Pendel +1 Grad | float_flux | NLM-503 | 0.68 |
-| Walze angehoben, Pendel +1 Grad | float_solder | NLM-401 | 19.21 |
+| Walze angehoben, Pendel +1 Grad | float_solder | NLM-401 | 19.27 |
 | Walze angehoben, Pendel -1 Grad | float_flux | NLM-503 | 0.68 |
-| Walze angehoben, Pendel -1 Grad | float_solder | NLM-401 | 19.23 |
+| Walze angehoben, Pendel -1 Grad | float_solder | NLM-401 | 19.29 |
 | Beide angehoben | float_flux | NLM-503 | 20.68 |
 | Beide angehoben | float_solder | NLM-401 | 20.68 |
 | Fluss unten / Walze oben (Stringanfang) | float_flux | NLM-503 | 0.68 |
@@ -61,7 +61,7 @@ Keine.
 | Fluss oben / Walze unten (Stringende) | float_flux | NLM-503 | 20.68 |
 | Fluss oben / Walze unten (Stringende) | float_solder | NLM-401 | 0.68 |
 | Angehoben ueber Klemmleiste, Pendel +1 | float_flux | NLM-503 | 20.68 |
-| Angehoben ueber Klemmleiste, Pendel +1 | float_solder | NLM-401 | 19.21 |
+| Angehoben ueber Klemmleiste, Pendel +1 | float_solder | NLM-401 | 19.27 |
 | Angehoben Prozessende | float_flux | NLM-503 | 20.68 |
 | Angehoben Prozessende | float_solder | NLM-401 | 20.68 |
 | Parkstellung | float_flux | NLM-503 | 6.68 |
@@ -73,13 +73,13 @@ Oberkante Vorderseitenribbon = Bett + 0.68 mm. Seitenanschlag = Bett + 1.2 mm. K
 
 | Steg | Y kalt mm | Y warm (370 °C) mm |
 |---|---|---|
-| 1 | -81.13 | -81.00 |
-| 2 | -63.24 | -63.00 |
-| 3 | -45.34 | -45.00 |
-| 4 | -27.45 | -27.00 |
-| 5 | -9.55 | -9.00 |
-| 6 | 8.34 | 9.00 |
-| 7 | 26.24 | 27.00 |
-| 8 | 44.13 | 45.00 |
-| 9 | 62.03 | 63.00 |
-| 10 | 79.92 | 81.00 |
+| 1 | -78.00 | -77.85 |
+| 2 | -60.80 | -60.55 |
+| 3 | -43.60 | -43.25 |
+| 4 | -26.41 | -25.95 |
+| 5 | -9.21 | -8.65 |
+| 6 | 7.99 | 8.65 |
+| 7 | 25.19 | 25.95 |
+| 8 | 42.39 | 43.25 |
+| 9 | 59.59 | 60.55 |
+| 10 | 76.79 | 77.85 |
