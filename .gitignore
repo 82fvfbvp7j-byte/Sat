@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+NLM-10_Nachloetmaschine/renders/meshes/
+NLM-10_Nachloetmaschine/renders/anim_frames/
+*.blend1

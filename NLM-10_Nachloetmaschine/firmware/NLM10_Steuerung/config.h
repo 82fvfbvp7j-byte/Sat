@@ -1,0 +1,99 @@
+// ============================================================================
+//  config.h  -  NLM-10 Nachloetmaschine
+//  Pinbelegung, feste Konstanten und Standardwerte (Defaults) der Parameter.
+//  Die Parameter selbst stehen im Betrieb im NVS (siehe params.cpp) und sind
+//  per Encoder-Menue oder seriell aenderbar. Hier stehen nur die Startwerte.
+//  Alle Texte ASCII (ae/oe/ue), damit das OLED sie darstellen kann.
+// ============================================================================
+#pragma once
+
+#define FW_VERSION "NLM10 v1.0"
+
+// ---------------------------------------------------------------------------
+//  Pinbelegung ESP32-DevKitC (WROOM-32E)
+// ---------------------------------------------------------------------------
+// Schrittmotor (TMC2209 Standalone, MS1/MS2 fest auf 1/8 Mikroschritt)
+#define PIN_STEP        25
+#define PIN_DIR         26
+#define PIN_EN          27      // aktiv LOW
+
+// Servos (50 Hz, 500..2500 us)
+#define PIN_SERVO_FLUX      18
+#define PIN_SERVO_SOLDER    19
+#define PIN_SERVO_HD        23
+
+// Endschalter: Oeffner (NC) nach GND, INPUT_PULLUP. HIGH = ausgeloest/Kabelbruch
+#define PIN_LIMIT_HOME  32
+#define PIN_LIMIT_END   33
+
+// Taster
+#define PIN_START       13      // Schliesser nach GND, LOW = gedrueckt
+#define PIN_STOP        14      // Oeffner nach GND, HIGH = gedrueckt/Kabelbruch
+#define PIN_JOG_MINUS   16      // Schliesser nach GND
+#define PIN_JOG_PLUS    17      // Schliesser nach GND
+
+// Drehgeber (Encoder)
+#define PIN_ENC_A       4       // interner Pull-up
+#define PIN_ENC_B       34      // nur Eingang, externer Pull-up 10k
+#define PIN_ENC_BTN     35      // nur Eingang, externer Pull-up, LOW = gedrueckt
+
+// OLED SSD1306 128x64, I2C, 3,3 V
+#define PIN_SDA         21
+#define PIN_SCL         22
+
+// Hartverdrahtete Signale (nur Eingang, externer Pull-up)
+#define PIN_ESTOP_OK    36      // LOW = OK, HIGH = NOT-AUS gedrueckt
+#define PIN_TEMP_OK     39      // LOW = Loetbalken-Temperatur im Band
+
+// ---------------------------------------------------------------------------
+//  Feste Konstanten (nicht im Menue aenderbar)
+// ---------------------------------------------------------------------------
+#define SERIAL_BAUD             115200
+#define SOFT_MIN_MM             0.5f    // untere Softgrenze (Referenzschalter schaltet bei x = 0!)
+#define ACCEL_STOP_MM_S2        1000.0f // Bremsrampe bei STOP-Taster
+#define HOME_BACKOFF_MM         5.0f    // Freifahren vom Referenzschalter
+#define HOME_FINE_MM_S          2.0f    // langsame Zweitanfahrt
+#define HOME_FINE_MAX_MM        15.0f   // max. Weg der Feinanfahrt, sonst Fehler
+#define HOME_EXTRA_MM           50.0f   // Referenzfahrt-Weg = x_max + dieser Wert
+#define CLEAN_SPEED_MM_S        20.0f   // Reinigungshub-Geschwindigkeit
+#define READY_VORLAUF_MM        10.0f   // x_bereit = x_string_start - off_flux - 10
+#define PROCESS_UEBERLAUF_MM    10.0f   // Prozessende: Niederhalter 10 mm hinter String
+#define SERVO_AUF_ZEIT_MS       300     // Wartezeit nach "alle auf", bevor gefahren wird
+#define SERVO_MIN_US            500
+#define SERVO_MAX_US            2500
+#define ENC_COUNTS_PRO_RASTUNG  4       // Quadratur-Flanken pro Rastung (meist 4)
+#define ENC_RICHTUNG            1       // -1 = Drehrichtung umkehren
+#define MELDUNG_MS              3000    // Anzeigedauer einer Meldung
+#define MENUE_TIMEOUT_MS        20000   // Menue schliesst sich nach Inaktivitaet
+#define DISPLAY_INTERVALL_MS    150     // Neuzeichnen der Anzeige
+#define MOTOR_LAUF_MIN_MS       120     // Mindestzeit nach Fahrtstart bis "Fahrt fertig" gilt
+
+// ---------------------------------------------------------------------------
+//  Standardwerte der Parameter (Werkseinstellung)
+// ---------------------------------------------------------------------------
+#define DEF_STEPS_PER_MM        40.0f   // 200 Schritte * 8 / 40 mm
+#define DEF_DIR_INVERT          0
+#define DEF_V_PROCESS           10.0f   // mm/s
+#define DEF_V_RAPID             60.0f
+#define DEF_V_JOG               20.0f
+#define DEF_V_HOME              15.0f
+#define DEF_ACCEL_PROCESS       200.0f  // mm/s^2
+#define DEF_ACCEL_RAPID         400.0f
+#define DEF_X_MAX               1720.0f // Softgrenze oben (CAD: Portal XG 1850)
+#define DEF_X_PARK              10.0f   // CAD: Portal XG 140 (Referenzschalter bei XG ~130)
+#define DEF_X_STRING_START      160.0f  // Maschinen-x der ersten Zellkante (CAD: X 290) - per Teach pruefen
+#define DEF_STRING_LENGTH       1342.0f
+#define DEF_OFF_FLUX            105.0f  // Kontaktpunkt-Offset relativ zu x (CAD)
+#define DEF_OFF_SOLDER          -10.0f
+#define DEF_OFF_HD              -36.0f
+#define DEF_MARGIN_IN           3.0f    // mm innerhalb des Strings absenken
+#define DEF_MARGIN_OUT          3.0f    // mm vor dem Stringende anheben
+#define DEF_T_SERVO_MS          400     // Servo-Absenkzeit (Vorhalt = v * t)
+#define DEF_ANG_UP              30      // Servowinkel oben (Hebel senkrecht, Totpunkt) - Teach-in
+#define DEF_ANG_DOWN            150     // Servowinkel unten (Hebel -30 Grad, frei) - Teach-in
+#define DEF_LOWER_RAMP_MS       500     // langsames Absenken
+#define DEF_TEMP_OK_REQUIRED    1
+#define DEF_CLEAN_ENABLED       1
+#define DEF_CLEAN_CYCLES        3
+#define DEF_CLEAN_STROKE        8.0f    // mm
+#define DEF_PARK_TOOLS_DOWN     1
