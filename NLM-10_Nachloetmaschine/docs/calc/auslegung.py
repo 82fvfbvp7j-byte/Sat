@@ -18,13 +18,13 @@ T_melt = 220.0          # Ziel-Temperatur Ribbon/Pad (SAC ~217-221 degC, SnPb 18
 T_pre = 25.0            # Zelltemperatur vor dem Loeten (ohne Vorwaermung) [degC]
 
 # Loetwalze (Standard: Kupfer Cu-ETP CW004A, Variante Stahl C15)
-D_land = 30.0e-3        # Durchmesser Lotstege [m]
-D_body = 28.0e-3        # Grundkoerper [m]
+D_land = 32.0e-3        # Durchmesser Lotstege [m] (Rev B)
+D_body = 26.0e-3        # Grundkoerper [m] (Rev B)
 L_bar = 240.0e-3        # Laenge [m]
 d_heater = 12.5e-3      # Heizpatrone [m]
 L_heater = 200.0e-3
 P_heater = 800.0        # [W] (RS 374-2460, 800 W; 500-600 W waere ebenfalls ausreichend)
-rho_st, c_st, k_st = 8930.0, 385.0, 390.0   # Kupfer (Stahl: 7850, 470, 51)
+rho_st, c_st, k_st = 8940.0, 385.0, 355.0   # CuTeP CW118C (Cu-ETP 390; Stahl: 7850, 470, 51)
 k_steel, k_fe, k_brass = 51.0, 73.0, 110.0
 eps_bar = 0.35          # Emissionsgrad (teils verzinnt, teils oxidiert) - Annahme
 h_conv = 12.0           # freie Konvektion horizontaler Zylinder bei ~350 K Uebertemperatur [W/m2K]
@@ -33,7 +33,7 @@ h_conv = 12.0           # freie Konvektion horizontaler Zylinder bei ~350 K Uebe
 n_rib = 10
 rib_w, rib_t = 0.9e-3, 0.25e-3     # Flachribbon [m] (bei Runddraht ~0.3 mm Durchmesser anpassen)
 cell_t = 0.18e-3
-land_w = 5.0e-3
+land_w = 8.0e-3
 rho_cu, c_cu = 8930.0, 385.0
 rho_si, c_si = 2330.0, 712.0
 
@@ -57,7 +57,7 @@ EA_belt = 11000.0       # GT2 10 mm Glasfaser, Dehnsteifigkeit EA [N] (Schaetzwe
 L_belt_max = 1.85       # max. freie Trumlaenge zwischen Motor und Schlitten [m]
 
 # Schwebeeinheit (HE) Loetmodul
-m_float_solder = 1.75   # schwimmende Masse Loetmodul [kg] (Walze, Traeger, Schild, Schlitten, Wellen)
+m_float_solder = 1.80   # schwimmende Masse Loetmodul [kg] (Rev B, aus CAD, siehe Kap. 7)
 k_spring = 0.30         # Zugfeder [N/mm]
 z_lift = 20.0           # Hubweg [mm]
 r_servo = 25.0e-3       # Servohebel [m]
@@ -65,8 +65,8 @@ T_servo = 17.0 * 0.0981 # DS3218 bei 5 V ~17 kg*cm -> Nm
 
 # Waermedehnung
 alpha_st, alpha_al = 17.0e-6, 23.5e-6   # Kupfer / Aluminium (Stahl: 12e-6)
-T_carrier = 110.0       # geschaetzte Temperatur Walzentraeger [degC]
-stub_d, stub_L = 4.0e-3, 12.0e-3  # Edelstahl-Stuetzstifte M4 (Waermebruecke)
+T_carrier = 110.0       # geschaetzte Temperatur Walzentraeger [degC] (im Versuch messen)
+stub_d, stub_L = 5.3e-3, 15.0e-3  # Ersatzquerschnitt Schellensteg 1.5x15 (A=22.5 mm2), Laenge 15 mm
 k_ss = 16.0
 
 
@@ -91,7 +91,7 @@ line("Strahlung", f"{q_rad:.0f}", "W/m2", f"eps={eps_bar}")
 line("Konvektion", f"{q_conv:.0f}", "W/m2", f"h={h_conv}")
 line("Leerlaufverlust Walze (ohne Hitzeschild)", f"{P_idle:.0f}", "W")
 P_stub = 2 * k_ss * math.pi * (stub_d / 2) ** 2 / stub_L * (T_bar - T_carrier)
-line("Verlust ueber 2 Edelstahl-Stuetzstifte", f"{P_stub:.1f}", "W", "Waermebruecke zum Traeger")
+line("Verlust ueber 2 Edelstahl-Schellenstege", f"{P_stub:.1f}", "W", "Waermebruecke zum Traeger")
 
 # Prozesswaerme: Aufheizen Front-Ribbons + Zellstreifen unter Steg + halbe Rueckseitenribbons
 A_rib = rib_w * rib_t
@@ -158,7 +158,9 @@ line("Taktzeit je Seite (10 mm/s, Eilgang 60 mm/s)", f"{t_cycle/60:.1f}", "min")
 print()
 
 # ---------------------------------------------------------------- 4 Schwebeeinheit / Federn / Servo
-print("## 4 Schwebeeinheit Loetmodul (Feder-Gewichtsausgleich)\n")
+print("## 4 Schwebeeinheit Loetmodul (MGN12-Waelzfuehrung + Feder-Gewichtsausgleich)\n")
+print("Rev B: Waelzfuehrung MGN12H (Reibwert ~0.005) -> Reibhysterese der Anpresskraft < 0.2 N (Rev A mit Gleitlagern "
+      "+/-3.5..5 N, DR2 R2-03). Hubkraft mittig ueber der Schiene.\n")
 print("| Groesse | Wert | Einheit | Bemerkung |\n|---|---|---|---|")
 W = m_float_solder * 9.81
 for F_target in (4.0, 8.0, 12.0):
@@ -177,7 +179,7 @@ dL_bar = alpha_st * (T_bar - T_amb) * L_bar
 dL_car = alpha_al * (T_carrier - T_amb) * L_bar
 line("Laengenzunahme Walze", f"{dL_bar*1e3:.2f}", "mm")
 line("Laengenzunahme Traeger", f"{dL_car*1e3:.2f}", "mm")
-line("Differenz -> Loslager (Stift gleitet axial)", f"{(dL_bar-dL_car)*1e3:.2f}", "mm", "Festlager vorn, Loslager hinten")
+line("Differenz -> Loslager (Walze gleitet in hinterer Schelle)", f"{(dL_bar-dL_car)*1e3:.2f}", "mm", "Festlager vorn, Loslager hinten")
 print()
 
 # ---------------------------------------------------------------- 6 Zellbelastung

@@ -253,7 +253,11 @@ class Registry:
         """rot: Liste von (achse, winkel) nacheinander um den Ursprung des Teils, dann Verschiebung xyz."""
         pdef = self.part(pdef)
         loc = cq.Location(cq.Vector(*xyz))
-        if rot:
+        if rot and rot[0] == "plane":
+            # rot = ("plane", xdir, zdir): lokale x-Achse -> xdir, lokale z-Achse -> zdir (Weltkoordinaten)
+            pl = cq.Plane(origin=cq.Vector(*xyz), xDir=cq.Vector(*rot[1]), normal=cq.Vector(*rot[2]))
+            loc = cq.Location(pl)
+        elif rot:
             # Rotationen in Reihenfolge anwenden: erst rot[0], dann rot[1] ...
             l = cq.Location()
             for ax, ang in rot:

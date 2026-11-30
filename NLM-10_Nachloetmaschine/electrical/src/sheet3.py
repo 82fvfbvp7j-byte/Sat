@@ -139,14 +139,16 @@ def sheet3(total=4):
             s.t(303, yy + 1.5, "X3:" + nx, 3.8, "left")
             s.t(342, yy + 1.5, "X4:" + nx, 3.8, "right")
             s.ln([(345, yy), (369, yy)], RD if yy == yt else (OR if yy == y else BR), 1.0)
-        s.rect(369, y - 7.5, 405, y + 7.5)
+        s.rect(369, y - 7.5, 405, y + 7.5, ls="--" if mn == "-M4" else "-", c=GY if mn == "-M4" else BK)
         s.circ(369, yt, 0.8); s.circ(369, y, 0.8); s.circ(369, yg, 0.8)
         s.t(370.5, yt, "+", 4.4, "left"); s.t(370.5, y, "S", 4.4, "left"); s.t(370.5, yg, "−", 4.4, "left")
-        s.t(388, y + 2.2, mn, 6.6, w="bold")
-        s.t(388, y - 2.0, "Servo " + fn.title(), 4.8)
+        s.t(388, y + 2.2, mn + (" (Option)" if mn == "-M4" else ""), 6.6, w="bold")
+        s.t(388, y - 2.0, ("Servo " + fn.title()) if mn != "-M4" else "nicht bestückt", 4.8)
         s.t(322, y + 7.0, wn + ": 3 × 0,5 mm² (Schleppkette)", 4.4, "center") if False else None
     s.t(322, 178.6, "W8 / W9 / W10: je 3 × 0,5 mm², Kettenleitung, ≈ 3,5 m  (rt +5 V · br 0 V · or PWM)", 4.4, "center") if False else None
     s.t(337, 180.5, "W8/W9/W10: je 3 × 0,5 mm² (Kettenleitung) ≈ 3,5 m;  -C2 1000 µF/10 V im -X4 (empfohlen)", 4.4, "left")
+    s.t(337, 186.5, "Servos DS3218 nur 180°-Version; Verlängerungsleitungen 300 mm bis -X4.", 4.4, "left")
+    s.t(337, 183.5, "-M4 (Niederhalter): Option, am Prototyp nicht bestückt (Verdrahtung vorhanden).", 4.4, "left")
 
     # ---------- OLED ----------
     s.rect(335, 78, 408, 114, fill="#fafafa", ls="--", lw=0.7)
@@ -199,6 +201,7 @@ def sheet3(total=4):
         "TMC2209: MS1 = MS2 = GND → 1/8-Schritt (interpoliert); Strom per Vref einstellen;",
         "   PDN_UART offen; VM nur über NOT-HALT-Relais -K2; Motor nie unter Spannung stecken.",
         "Servo-Versorgung 5 V über -G2/-F9, bewusst nicht über NOT-HALT; -C2 am Klemmkasten -X4.",
+        "Servos bleiben bei NOT-HALT bestromt (Kraft ≈ bis 65 N an der Hubnase); Gantry-Abdeckung im Hebelbereich (Risikobeurteilung).",
         "Beim USB-Flashen 5-V-Einspeisung (-F9) trennen oder Schottky-Diode im 5-V-Zweig einfügen.",
         "GPIO-Zuordnung lt. Konzept; Pinbelegung des Modul-Steckers vor Inbetriebnahme prüfen.",
     ]

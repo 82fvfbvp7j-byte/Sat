@@ -17,7 +17,7 @@ def sheet4(total=4):
     # ---- Netz ----
     box(14, 262, 70, 280, "Netz 230 V AC", "1~ N PE · Schuko 16 A", fill="#ffffff")
     s.ln([(30, 262), (30, 255)], BR, 1.6)
-    s.t(33, 258.5, "W1 H05VV-F 3G1,5 · 2 m", 4.6, "left")
+    s.t(33, 258.5, "W1 H05VV-F 3G1,5 mm² · 2 m", 4.6, "left")
 
     # ---- Schaltschrank ----
     s.rect(14, 150, 115, 255, fill="#fcfcfc", lw=1.4)
@@ -27,10 +27,10 @@ def sheet4(total=4):
         (64, 233, "-G1 · -F2/-F7/-F8", "24 V DC 150 W"),
         (18, 213, "-G2 · -F9", "5 V / 10 A (nicht\nüber NOT-HALT)"),
         (64, 213, "-A1 · -U1 · -F3 · -F5", "PID + SSR auf\nKühlkörper"),
-        (18, 193, "-K1 · -K2", "Heizung-/Antriebsfreigabe\n(NOT-HALT)"),
+        (18, 193, "-K1 · -K2 · -K3", "Heizung-/Antriebsfreigabe\n(NOT-HALT); K3 Option"),
         (64, 193, "-A3 ESP32 · -A4 TMC2209", "kleine Trägerplatine"),
         (18, 173, "-X2 · -X3 · -X1", "Klemmen Bedienfeld/\nFeld/230 V"),
-        (64, 173, "Option: -A2 -U2 -F4 -F6\noder -X5", "Heizbett ODER Heißluft"),
+        (64, 173, "Option: -A2 -U2 -F4 -F6 -K3\noder -X5 (-K3)", "Heizbett ODER Heißluft"),
     ]
     for (x, y, t, sub) in items:
         box(x, y, x + 44, y + 17, t, sub, fill="#ffffff", tsize=4.9, ssize=4.4)
@@ -70,22 +70,23 @@ def sheet4(total=4):
     s.t(320, 217.0, "", 4)
     box(294, 224, 312, 262, "", fill="#ffffff")
     s.t(303, 243, "-X4 Klemmkasten\n(Keramikklemmen)", 5.0, w="bold", rot=90)
-    box(316, 224, 346, 240, "-M2/-M3/-M4", "3 Servos", fill="#ffffff", tsize=4.9, ssize=4.6)
-    box(316, 243, 346, 263, "-E1 800 W", "Lötwalze (PE)\n+ -B3 TC Typ K", fill="#ffffff", tsize=4.9, ssize=4.4)
+    box(316, 224, 346, 240, "-M2/-M3 (-M4 Option)", "Servos DS3218 180°\n-M4 nicht bestückt", fill="#ffffff", tsize=4.5, ssize=4.2)
+    s.t(331, 241.6, "Schleife Si hochflex. -X4 ↔ -X6/-X7", 3.9, c=GY)
+    box(316, 244, 346, 264, "Balkenträger (heiß)", "-X6 Keramikklemme · -X7 TC-Stecker\n-E1 800 W · -B3 TC Typ K (MI)\n-F10 Bimetall 160 °C (Öffner)\nPE: Stehbolzen → Nickelleiter", fill="#fff6f0", c=BR, tsize=4.9, ssize=3.9)
     s.t(320, 276.0, "", 4)
     s.t(352, 218.5, "POM-Laufrollen\n(elektrisch isolierend)", 4.6, "left", c=RD)
     # PE-Konzept
     s.rect(356, 224, 408, 266, fill="#f4fbf4", ls="--", lw=0.8, c=GN)
     s.t(358, 262.5, "PE-Konzept", 5.8, "left", w="bold", c=GN)
-    s.t(358, 259, "Rahmen ↔ PE-Schiene (W14)\nPortalbleche ↔ PE nur über\nW6 (POM isoliert!)\nLötwalze ↔ -X4:3 (W5)\nHeizbettplatte ↔ W15\nJeder Metallteil explizit\nan PE anschließen", 4.5, "left", "top")
+    s.t(358, 259, "Rahmen ↔ PE-Schiene (W14)\nPortalbleche ↔ PE nur über\nW6 (POM isoliert!)\nBalkenträger ↔ Portalbleche (W23)\nBalken: Edelstahl-M4 → Nickel-\nleiter W22 → -X6:3 → W18 → -X4:3\nHeizbettplatte ↔ W15\nJeder Metallteil explizit an PE", 4.3, "left", "top")
 
     # Schleppkette
-    s.rect(225, 222, 290, 250, fill="#f0f0f0", ls="--", lw=0.8, c=GY)
-    s.t(257.5, 253.5, "Schleppkette (Festpunkt Rahmenmitte)", 5.2, c=GY, w="bold")
-    s.t(257.5, 262.0, "enthält W5…W10 (+ opt. Handstück-\nleitungen der Heißluftstationen)", 4.4, c=GY)
-    chain = [(246, "W5", BR, 1.6, "Heizer Si 3G1,0", 150), (242, "W6", GN, 1.6, "PE 1×2,5", 172),
+    s.rect(225, 222, 290, 254, fill="#f0f0f0", ls="--", lw=0.8, c=GY)
+    s.t(257.5, 257.5, "Schleppkette (Festpunkt Rahmenmitte)", 5.2, c=GY, w="bold")
+    s.t(257.5, 266.0, "enthält W5…W10, W20 (+ opt. Handstück-\nleitungen der Heißluftstationen)", 4.4, c=GY)
+    chain = [(250, "W20", RD, 1.2, "-F10 Bimetall 2×0,5", 150), (246, "W5", BR, 1.6, "Heizer Si 3G1,0", 150), (242, "W6", GN, 1.6, "PE 1×2,5", 172),
              (238, "W7", TCG, 1.2, "TC Typ K 2×0,5", 194), (234, "W8", OR, 1.2, "Servo FLUX", 150),
-             (230, "W9", OR, 1.2, "Servo LOT", 172), (226, "W10", OR, 1.2, "Servo NIEDERH.", 194)]
+             (230, "W9", OR, 1.2, "Servo LOT", 172), (226, "W10", OR, 1.2, "Servo NIEDERH. (Option)", 194)]
     for (y, wn, col, lw, txt, xl) in chain:
         if wn == "W6":
             s.pe([(115, y), (294, y)], 1.4)
@@ -106,34 +107,40 @@ def sheet4(total=4):
     # Bett
     s.rect(215, 125, 385, 166, fill="#fafafa", ls="--", lw=0.9, c=GY)
     s.t(217, 162.5, "Option A: Heizbett (feststehend)", 5.8, "left", w="bold", c=GY)
-    s.t(217, 157, "-E2 Heizmatten 4 × 250 W · -F6 Bimetall 130 °C (Öffner) · -B4 TC Typ K → -A2\nBettplatte an PE", 4.8, "left", "top")
+    s.t(217, 157, "-K3 · -E2 Heizmatten 4 × 250 W · -F6 Bimetall 130 °C (Öffner) · -B4 TC Typ K → -A2\nBettplatte an PE", 4.8, "left", "top")
     s.t(217, 145, "ODER", 5.8, "left", w="bold", c=GY)
-    s.t(217, 141, "Option B: 3 Heißluftstationen (je bis 700 W) an Steckdose -X5 im Schaltschrank;\nHandstückleitungen (W17, herstellerseitig) in der Schleppkette zum Portal", 4.8, "left", "top")
-    s.t(217, 130, "(Heizbett und Heißluft nie gleichzeitig; -K1 Pol 2 schaltet nur eine Variante)", 4.6, "left", c=GY)
+    s.t(217, 141, "Option B: 3 Heißluftstationen (je bis 700 W) an Steckdose -X5 im Schaltschrank (über -K3);\nHandstückleitungen (W17, herstellerseitig) in der Schleppkette zum Portal", 4.8, "left", "top")
+    s.t(217, 130, "(Heizbett und Heißluft nie gleichzeitig; Schütz -K3 schaltet nur eine Variante)", 4.6, "left", c=GY)
 
     # ---- Kabelübersicht ----
     s.t(215, 116, "Leitungsübersicht (Kurzform – vollständige Liste in Elektrokonzept.md)", 6.0, "left", w="bold")
     rows = [
-        ("W1", "-X0 → -Q1", "H05VV-F 3G1,5, ≈ 2 m"),
+        ("W1", "-X0 → -Q1", "H05VV-F 3G1,5 mm², Schuko 16 A, ≈ 2 m"),
         ("W2", "-X2 → Bedienfeld (S0, S1, S2)", "YSLY-JZ 5G0,75, ≈ 1,5 m"),
         ("W3", "-X2 → Bedienfeld (S3…S7, P1)", "LiYCY 12×0,25, ≈ 1,5 m"),
         ("W4", "-X1 → -H1", "H05VV-F 3G0,75, ≈ 1,5 m"),
-        ("W5", "-X1 → -X4 (Heizpatrone)", "Silikon 3G1,0, Kette, ≈ 3,5 m"),
+        ("W5", "-X1 → -X4 (Heizer L, N, PE)", "Silikon 3G1,0, Kette, ≈ 3,5 m"),
         ("W6", "PE-Schiene → -X4 (Portal-PE)", "1×2,5 gn-ge flexibel, ≈ 3,5 m"),
-        ("W7", "-A1 → -X4 (-B3)", "Thermoleitung Typ K 2×0,5, ≈ 3,5 m"),
-        ("W8–10", "-X3 → -X4 (Servos -M2…-M4)", "je 3×0,5 Kettenleitung, ≈ 3,5 m"),
+        ("W7", "-A1 → -X4:5/6 (→ W19 → -X7)", "Thermoleitung Typ K 2×0,5, ≈ 3,5 m"),
+        ("W8–10", "-X3 → -X4 (Servos -M2…-M4)", "je 3×0,5 Kettenleitung, ≈ 3,5 m (M4 Option)"),
         ("W11", "-X3 → -M1", "LiYCY 4×0,5, ≈ 1 m"),
         ("W12 / W13", "-X3 → -B1 / -B2", "je 2×0,25, ≈ 1 m / ≈ 3 m"),
         ("W14", "PE-Schiene → Rahmen", "H07V-K 1×4 gn-ge, ≈ 1 m"),
         ("W15", "-X1 → Heizbett (opt.)", "Silikon 3G1,0, ≈ 2 m"),
         ("W16", "-A2 → -B4 (opt.)", "Thermoleitung Typ K 2×0,5, ≈ 2 m"),
         ("W17", "Heißluft-Handstücke (opt.)", "Herstellerleitung"),
+        ("W18", "-X4:1…3 → -X6:1…3 (Heizer, PE)", "Silikon hochflexibel 3G1,0, Schleife, ≈ 0,4 m"),
+        ("W19", "-X4:5/6 → -X7 (TC-Stecker, -B3)", "Thermoleitung Typ K hochflex. 2×0,5, ≈ 0,4 m"),
+        ("W20", "-X3:20/21 → -X4:7/8 (-F10)", "Kettenleitung 2×0,5, ≈ 3,5 m"),
+        ("W21", "-X4:7/8 → -X6:4/5 (-F10)", "Silikon hochflexibel 2×0,5, ≈ 0,4 m"),
+        ("W22", "Balken-Stehbolzen → -X6:3", "Nickel/Glasseide ≥ 400 °C 1×1,0, ≈ 0,2 m"),
+        ("W23", "Balkenträger ↔ Portalbleche", "1×2,5 gn-ge hochflexibel, ≈ 0,3 m"),
     ]
     for i, (a, b, c) in enumerate(rows):
-        y = 111 - i * 4.4
-        s.t(216, y, a, 4.8, "left", w="bold")
-        s.t(238, y, b, 4.8, "left")
-        s.t(318, y, c, 4.8, "left")
+        y = 111 - i * 3.7
+        s.t(216, y, a, 4.6, "left", w="bold")
+        s.t(238, y, b, 4.6, "left")
+        s.t(310, y, c, 4.6, "left")
 
     # ---- Beschriftungen Lage ----
     s.t(395, 224, "", 4)

@@ -24,9 +24,9 @@ Ziel: in wenigen, gut geplanten Versuchen ein **robustes Prozessfenster** finden
 | C Anpresskraft je Ribbon | Federvorspannung Rändelmutter (Gesamtkraft ÷ 10) | 0,3–1,5 N | höher → besserer Wärmeübergang. Zu hoch → Bruchrisiko an Zellkanten |
 | D Flussmittelmenge | Dochtüberstand (2–6 mm), Dochtmaterial, Flussmitteltyp | gering / mittel / hoch | zu wenig → Entnetzung. Zu viel → Reste, Spritzer |
 | E Vorwärmung | Option Heizbett 60–120 °C oder Heißluft | aus / 80 / 110 °C | kleinerer Temperaturgradient → weniger Risse, höhere v möglich |
-| F Steggeometrie | Walzenvariante (Drehteil) | Stegbreite 3 / 5 / 7 mm, Ø 30 / 40 | breiter und größer → längere Kontaktzone, weniger lageempfindlich |
+| F Steggeometrie | Walzenvariante (Drehteil) | Stegbreite 5 / 8 / 10 mm, Ø 32 / 40 | breiter und größer → längere Kontaktzone, weniger lageempfindlich |
 | G Walzenwerkstoff/-oberfläche | Walzenvariante | Cu blank verzinnt / Cu chem. Ni / Cu galv. Fe / Reineisen | Wärmeübergang vs. Standzeit |
-| H Niederhalter | Modul an/aus, Abstand (Wippenlänge), Federkraft | aus / 26 mm / kürzer | hält Ribbon bis zum Erstarren, wichtig bei angehobenen Ribbonenden |
+| H Bettauflage | PTFE direkt auf Alu / 1 mm Vollsilikon unter PTFE (R2-11) | hart / nachgiebig | nachgiebig → gleichmäßigere Kontaktkraft auf 10 Ribbons, weniger Wärmeabfluss ins Bett |
 | I Zeit Flussmittel → Lot | Abstand 115 mm ÷ v | 5–30 s | Lösemittel muss abgedampft sein, sonst Spritzer |
 | J Durchgänge | 1 oder 2 Überfahrten | 1 / 2 | 2. Durchgang verbessert ggf. Benetzung, verdoppelt Wärmeeintrag |
 
@@ -43,6 +43,9 @@ Ziel: in wenigen, gut geplanten Versuchen ein **robustes Prozessfenster** finden
 ### Phase 1 – Thermische Charakterisierung (1 Tag)
 - Walzentemperatur bei 330 / 370 / 410 °C. Je Stufe Pad-Temperaturverlauf bei v = 5 / 10 / 20 mm/s (9 Läufe auf einer instrumentierten Zelle).
 - Ergebnis: Kennfeld „Peak-Temperatur und Zeit über Liquidus“ über (T, v). Damit lässt sich das Fenster für Phase 2 eingrenzen (Ziel: Liquidus + 20–60 K, 0,3–1,5 s).
+
+### Phase 1b – Bettauflage (½ Tag)
+Vergleich PTFE direkt auf Alu gegen 1 mm Vollsilikon unter dem PTFE (R2-11): Druckmessfolie (z. B. Fujifilm Prescale LLW) unter einem String, Walze kalt mit 8 N absenken. Wie gleichmäßig tragen die 10 Ribbons? Danach je 1 Lötversuch. Die bessere Variante für Phase 2 festlegen.
 
 ### Phase 2 – Screening (2–3 Tage)
 Teilfaktorieller Plan 2^(5−1) (Auflösung V, 16 Läufe) + 3 Zentralpunkte, randomisierte Reihenfolge:
@@ -85,6 +88,8 @@ Mini-Module (4–6 Zellen) aus Referenzprozess (Handlöten) und Maschinenprozess
 | **Fe-/Ni-beschichtete Stege** (Galvanik-Dienstleister) | mittel | deutlich längere Standzeit, wie Lötspitzen |
 | **Dosierte Flussmittelzufuhr** (Mikropumpe/Ventil + Nadeln) statt Kapillar-Docht | mittel | definierte Menge, besser automatisierbar |
 | **Einzelspitzen-Modul (Plan B)**, falls der Höhenausgleich der Stegwalze nicht reicht | mittel | individuelle Anpassung je Ribbon |
+| **Niederhalter** (zurückgestellt, R2-21): Federstahl- oder Keramikfinger 2–4 mm hinter der Kontaktlinie am Walzenträger, nur wenn Versuche abhebende Ribbons zeigen | gering | Ribbon bis zum Erstarren auf dem Pad |
+| **Walze weiterdrehen** (vordere Schelle lösen, 30–60°) statt nachdrehen | keiner | frische Stegzone, längere Standzeit |
 
 ## 6 Typische Fehlerbilder und erste Gegenmaßnahmen
 

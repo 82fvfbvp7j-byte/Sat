@@ -37,7 +37,7 @@ def sheet1(total=4):
     # ---- F1 RCBO ----
     s.rect(72, 244, 98, 268)
     s.t(85, 264.4, "-F1", 7, w="bold")
-    s.t(85, 254.4, "RCBO 1P+N\nC16 · 30 mA", 5.6)
+    s.t(85, 253.4, "RCBO 1P+N\nC16 · 30 mA\nTyp A", 5.6)
     s.t(74.5, yL + 2.0, "1", 5.2); s.t(95.5, yL + 2.0, "2", 5.2)
     s.t(74.5, yN + 2.0, "N", 5.2); s.t(95.5, yN + 2.0, "N", 5.2)
     s.ln([(98, yL), (116, yL)], BR, 1.4)
@@ -94,7 +94,7 @@ def sheet1(total=4):
     s.ln([(nx, 106), (222, 106)], BL, 1.2); s.dot(nx, 106, BL)
 
     # A1
-    a1 = s.dev(222, 190, 262, 242, "-A1", "PID Lötwalze\nOmron E5CC-QX2ASM-800\nTyp K · SP 370 °C",
+    a1 = s.dev(222, 190, 262, 242, "-A1", "PID Lötbalken\nOmron E5CC-QX2ASM-800\nTyp K · SP 370 °C · AL1 395 °C",
                ports=[("L", "L", 236, "L (1)"), ("N", "L", 200, "N (2)"),
                       ("O1", "R", 205, "OUT1 +"), ("O2", "R", 198, "OUT1 −"),
                       ("AL1", "B", 230, "AL1"), ("AL2", "B", 238, "AL2"),
@@ -132,7 +132,7 @@ def sheet1(total=4):
     s.lab(hx + 4, 250, "-F3", "6,3 A T")
     s.ln([(hx, 245.5), (hx, 231)], BR, 1.4)
     s.contact(hx, 226, "NO", n1="1", n2="2")
-    s.lab(hx + 7, 233, "-K1", "Pol 1 (S)")
+    s.lab(hx + 7, 233, "-K1", "Pol 1 (S) – L")
     s.ln([(hx, 221), (hx, 205)], BR, 1.4)
     s.t(hx - 3, 238, "br 1,0", 5, "right", c=BR)
     # H1 Abzweig
@@ -153,42 +153,57 @@ def sheet1(total=4):
     u1 = s.dev(287, 165, 313, 205, "-U1", "SSR 25 A\nIn 4–32 V DC\nm. Kühlkörper",
                ports=[("L1", "T", hx, ""), ("T1", "B", hx, ""), ("A1", "L", 190, "+"), ("A2", "L", 178, "−")], ty=200)
     s.t(hx + 1.8, 202.6, "1/L1", 4.6, "left"); s.t(hx + 1.8, 167.6, "2/T1", 4.6, "left")
-    s.ln([(hx, 165), (hx, 152)], BR, 1.4)
-    s.term(hx, 152, "X1:20", 3.5, 0, "left")
+    s.ln([(hx, 165), (hx, 158)], BR, 1.4)
+    s.term(hx, 158, "X1:20", -3.5, 0, "right")
     # Portal
-    s.rect(282, 82, 318, 142, fill="#fafafa", ls="--", lw=0.7)
-    s.t(284, 139, "Portalwagen", 5.2, "left", c=GY)
-    s.t(284, 135.6, "Klemmkasten -X4", 5.2, "left", c=GY)
-    s.ln([(hx, 152), (hx, 130)], BR, 1.4)
-    s.t(hx + 3, 144, "W5: Silikon 3G1,0 (Schleppkette)", 4.6, "left")
-    s.term(hx, 130, "X4:1", 3.5, 0, "left")
-    s.ln([(hx, 130), (hx, 122)], BR, 1.4)
-    s.dev(290, 95, 310, 122, "-E1", "800 W\nHeizpatrone", ty=117, tsize=7.0, ssize=5.0)
-    s.ln([(hx, 95), (hx, 88)], BL, 1.4)
-    s.term(hx, 88, "X4:2", 3.5, 0, "left")
-    s.ln([(hx, 88), (hx, yNb)], BL, 1.4)
-    s.term(hx, 74, "X1:21", -3.5, 0, "right")
+    s.rect(282, 82, 330, 152, fill="#fafafa", ls="--", lw=0.7)
+    s.t(328, 149.5, "Portalwagen", 5.2, "right", c=GY)
+    s.t(328, 146.0, "Klemmkasten -X4", 5.2, "right", c=GY)
+    s.ln([(hx, 158), (hx, 146)], BR, 1.4)
+    s.t(hx + 3, 155, "W5: Silikon 3G1,0 (Schleppkette)", 4.6, "left")
+    s.term(hx, 146, "X4:1", -3.5, 0, "right")
+    # Balkentraeger (heisse Seite) mit Keramikklemme -X6
+    s.rect(286, 91, 320, 142, fill="#fff6f0", ls="--", lw=0.8, c=BR)
+    s.t(288.3, 116, "Balkenträger (heiß) – Keramikklemme -X6", 4.4, "center", c=BR, rot=90)
+    s.ln([(hx, 146), (hx, 136)], BR, 1.4)
+    s.t(hx + 3, 142.5, "W18 Schleife", 4.4, "left", c=GY)
+    s.term(hx, 136, "X6:1", 3.5, 0, "left")
+    s.ln([(hx, 136), (hx, 126)], BR, 1.4)
+    s.t(hx + 3, 131, "Anschlussdrähte\n250 mm Glasseide", 4.4, "left")
+    s.dev(290, 100, 310, 126, "-E1", "800 W\nHeizpatrone", ty=122, tsize=7.0, ssize=5.0)
+    s.ln([(hx, 100), (hx, 94)], BL, 1.4)
+    s.term(hx, 94, "X6:2", 3.5, 0, "left")
+    s.ln([(hx, 94), (hx, 86)], BL, 1.4)
+    s.t(hx + 3, 89.5, "W18 Schleife", 4.4, "left", c=GY)
+    s.term(hx, 86, "X4:2", -3.5, 0, "right")
+    s.ln([(hx, 86), (hx, 78)], BL, 1.4)
+    s.term(hx, 78, "X1:21", -3.5, 0, "right")
+    # K1 zweiter Hauptkontakt im N-Leiter (allpolig)
+    s.ln([(hx, 78), (hx, 75)], BL, 1.4)
+    s.contact(hx, 70, "NO", n1="3", n2="4")
+    s.lab(hx + 7, 71, "-K1", "Pol 2 (S) – N")
+    s.ln([(hx, 65), (hx, yNb)], BL, 1.4)
     s.dot(hx, yNb, BL)
-    s.pe([(310, 108), (322, 108), (322, yPb)], 1.4)
-    s.term(322, 108, None)
-    s.t(324, 112, "X4:3", 4.5, "left")
-    s.term(322, 76, "X1:22", 3.5, 0, "left")
-    s.dot(322, yPb, GN)
-    s.t(304.5, 108.5, "PE", 5, "left")
-    s.t(302, 79.5, "Lötwalze-Körper\n(Kontakt blank/Zahnscheibe)", 4.6, "right", va="center") if False else None
-    s.t(320.5, 96, "PE Lötwalze\n+ Portal (W6)", 4.8, "right", "center") if False else None
+    # PE: Stehbolzen im Balken -> Nickelleiter -> X6:3 -> hochflexibel -> X4:3
+    s.pe([(310, 107), (326, 107), (326, yPb)], 1.4)
+    s.term(320, 107, "X6:3", 0, 2.6)
+    s.term(326, 107, "X4:3", 0, -2.8)
+    s.t(304.5, 107.5, "PE", 5, "left")
+    s.t(324.5, 98, "Nickel/GF\n≥ 400 °C", 4.2, "right", c=GN, bg=False) if False else None
+    s.term(326, 76, "X1:22", 3.5, 0, "left")
+    s.dot(326, yPb, GN)
 
     # ---- Heizbettkreis (optional) ----
     bx = 372
-    s.rect(354, 84, 406, 270, fill=None, ls="--", lw=0.8, c=GY)
-    s.t(356, 266.5, "Option A: Heizbett (nur statt Heißluft)", 5.4, "left", c=GY, w="bold")
+    s.rect(354, 66, 406, 270, fill=None, ls="--", lw=0.8, c=GY)
+    s.t(356, 266.5, "Option A: Heizbett\n(statt Heißluft) mit -K3", 5.4, "left", c=GY, w="bold")
     s.dot(bx, yL, BR)
     s.ln([(bx, yL), (bx, 254.5)], BR, 1.4)
     s.fuse(bx, 250)
     s.lab(bx + 4, 250, "-F4", "6,3 A T")
     s.ln([(bx, 245.5), (bx, 231)], BR, 1.4)
-    s.contact(bx, 226, "NO", n1="3", n2="4")
-    s.lab(bx + 7, 233, "-K1", "Pol 2 (S)")
+    s.contact(bx, 226, "NO", n1="1", n2="2")
+    s.lab(bx + 7, 233, "-K3", "Pol 1 (S) – L")
     s.ln([(bx, 221), (bx, 205)], BR, 1.4)
     s.dev(359, 165, 385, 205, "-U2", "SSR 25 A\nmit Kühlkörper",
           ports=[("L1", "T", bx, ""), ("T1", "B", bx, ""), ("A1", "R", 190, "+"), ("A2", "R", 178, "−")], ty=201)
@@ -201,40 +216,46 @@ def sheet1(total=4):
     s.lab(bx + 6, 138, "-F6", "Bimetall-\nthermostat\n130 °C (Ö)")
     s.ln([(bx, 133), (bx, 123)], BR, 1.4)
     s.dev(359, 92, 385, 123, "-E2", "Heizmatten\n4 × 250 W\nparallel", ty=119, ssize=5.0)
-    s.ln([(bx, 92), (bx, yNb)], BL, 1.4)
-    s.term(bx, 76, "X1:24", 3.5, 0, "left")
+    s.ln([(bx, 92), (bx, 86)], BL, 1.4)
+    s.term(bx, 86, "X1:24", 3.5, 0, "left")
+    s.ln([(bx, 86), (bx, 80)], BL, 1.4)
+    s.contact(bx, 75, "NO", n1="3", n2="4")
+    s.lab(bx + 7, 76, "-K3", "Pol 2 (S) – N")
+    s.ln([(bx, 70), (bx, yNb)], BL, 1.4)
     s.dot(bx, yNb, BL)
     s.pe([(385, 105), (397, 105), (397, yPb)], 1.4)
     s.term(397, 76, "X1:25", 3.5, 0, "left") if False else None
-    s.t(395.5, 79, "X1:25", 4.5, "right")
+    s.t(395.5, 79.5, "X1:25", 4.5, "right")
     s.circ(397, 76, 1.0)
     s.dot(397, yPb, GN)
     s.t(387, 109, "PE Bett", 4.8, "left")
     s.t(bx - 3, 80, "W15: Silikon 3G1,0", 4.6, "right") if False else None
 
-    # ---- K1 mechanische Kopplung ----
-    s.ln([(hx + 4.6, 226), (bx - 4.6, 226)], GY, 0.8, "--")
-    s.t(336, 228.6, "-K1: 2 Schließer + 1 Hilfskontakt, Spule 24 V DC", 5.0, c=GY) if False else None
-    s.t(336, 222.5, "Schütz -K1 (Spule → Bl. 2)", 5.0, c=GY)
+    # ---- K1 / K3 getrennte Schuetze ----
+    s.t(306, 223.0, "-K1 (Heizer) und -K3 (Option):", 4.6, "left", c=GY)
+    s.t(306, 219.5, "getrennte Schütze, Spulen parallel (Bl. 2)", 4.6, "left", c=GY)
 
     # ---- Variante B: Heissluft ----
-    s.rect(14, 94, 112, 218, fill=None, ls="--", lw=0.8, c=GY)
+    s.rect(14, 90, 112, 218, fill=None, ls="--", lw=0.8, c=GY)
     s.t(16, 214.5, "Option B: Heißluft statt Heizbett", 5.8, "left", w="bold", c=GY)
-    s.t(16, 209, "K1-Pol 2 schaltet Steckdose -X5\n(Heizbett ODER Heißluft – nicht beides)", 5.2, "left", "top")
+    s.t(16, 209, "-K3 (Pol 1 L, Pol 2 N) schaltet Steckdose -X5\n(Heizbett ODER Heißluft – nicht beides)", 5.2, "left", "top")
     s.flag(18, 191, "L-Schiene", "R", size=5.0, wid=17)
     s.ln([(35, 191), (46, 191), (46, 186)], BR, 1.2)
     s.fuse(46, 181.5)
-    s.lab(50, 182, "-F4", "LS B16\n(statt 6,3 A T)")
+    s.lab(50, 182, "-F4", "LS C16\n(statt 6,3 A T)")
     s.ln([(46, 177), (46, 166)], BR, 1.2)
-    s.contact(46, 161, "NO", n1="3", n2="4")
-    s.lab(52, 161, "-K1", "Pol 2")
+    s.contact(46, 161, "NO", n1="1", n2="2")
+    s.lab(52, 161, "-K3", "Pol 1 (L)")
     s.ln([(46, 156), (46, 139)], BR, 1.2)
-    s.dev(30, 112, 68, 139, "-X5", "Steckdose 230 V/16 A\n3 Heißluftstationen\n3 × 700 W", ty=135,
+    s.dev(24, 112, 74, 139, "-X5", "Steckdose 230 V/16 A\n3 Heißluftstationen\n3 × 700 W (nur C16, 1,5 mm²)", ty=135,
           ports=[("L", "T", 46, ""), ("N", "B", 40, ""), ("PE", "B", 52, "")])
-    s.ln([(40, 112), (40, 104)], BL, 1.2)
-    s.flag(40, 104, "N-Schiene", "R", size=4.8, wid=15)
-    s.ln([(52, 112), (52, 98)], GN, 1.2)
-    s.flag(52, 98, "PE-Schiene", "R", size=4.8, wid=16)
+    s.ln([(40, 112), (40, 109)], BL, 1.2)
+    s.contact(40, 104, "NO", n1="3", n2="4")
+    s.lab(34, 104, "-K3", "Pol 2 (N)", ha="right")
+    s.ln([(40, 99), (40, 95)], BL, 1.2)
+    s.flag(40, 94.5, "N-Schiene", "R", size=4.8, wid=15)
+    s.ln([(52, 112), (52, 101)], GN, 1.2)
+    s.flag(52, 100.5, "PE-Schiene", "R", size=4.8, wid=16)
     s.t(16, 93.5, "Σ ≤ 2,1 kW (9,1 A) + Grundlast; Heißluft-Schlauch/Handstück im Portal", 4.6, "left") if False else None
 
     # ---- Legende / Hinweise ----
@@ -249,10 +270,14 @@ def sheet1(total=4):
             s.ln([(16, yy), (30, yy)], c, 1.4)
         s.t(32, yy, name, 5.2, "left")
     s.t(16, 56, "Querverweise: ▶ = weiter auf Blatt …   ○ = Klemme (X1…X4)   gestrichelt = optional / Gerätegrenze", 5.0, "left", c=GY)
-    s.t(16, 33.0,
-        "Hinweise: Alle Leiter H07V-K bzw. Silikonleitung; 230-V-Leiter innen 1,0–1,5 mm² (L braun, N blau, PE grün-gelb). "
-        "Gerätepins von A1/A2 funktionsbezogen – Klemmennummern lt. Omron-E5CC-Handbuch ergänzen.\n"
-        "Heizbett (Option A) und Heißluft (Option B) schließen sich aus: -K1 Pol 2 und -F4 nur für eine Variante bestücken. "
-        "-U1/-U2 auf gemeinsamem Kühlkörper, ≤ 2,5 K/W (siehe Elektrokonzept.md).",
+    s.t(16, 39.0,
+        "Heizkreis Lötbalken ALLPOLIG geschaltet (R2-08): L über -F3 → -K1 Pol 1 → -U1 → -E1 → -K1 Pol 2 → N. Grund: Der Schuko-Stecker ist verpolbar; "
+        "ein einpoliges Schalten könnte den Heizer im Neutralleiter trennen, die Patrone läge dann auch bei „Aus“/NOT-HALT an Netzspannung gegen Erde.\n"
+        "Heizbett und Heißluft haben ein eigenes Schütz -K3 (Spule 24 V DC parallel zur -K1-Spule, gleiche Sicherheitskette, 2 Pole L + N); Heizbett ODER Heißluft, nie beides. "
+        "Heißluft (3 × 700 W) nur mit C16 und 1,5 mm².\n"
+        "-F1: RCBO Typ A, C16, 30 mA. Netzleitung 3G1,5 mm², Schuko 16 A. -A1/-A2: nur Omron E5CC-QX2ASM-800 oder E5CC-QX2ABM-000 (Q = Spannungsausgang für SSR) – "
+        "NICHT die CX- (Strom) oder RX-Variante (Relais)!\n"
+        "Alle Leiter H07V-K bzw. Silikonleitung; 230-V-Leiter innen 1,0–1,5 mm². Gerätepins von A1/A2 funktionsbezogen – Klemmennummern lt. Omron-E5CC-Handbuch ergänzen. "
+        "-U1/-U2 auf gemeinsamem Kühlkörper ≤ 2,5 K/W (siehe Elektrokonzept.md).",
         5.0, "left", "center", GY)
     return s

@@ -7,7 +7,7 @@
 // ============================================================================
 #pragma once
 
-#define FW_VERSION "NLM10 v1.0"
+#define FW_VERSION "NLM10 v1.1"
 
 // ---------------------------------------------------------------------------
 //  Pinbelegung ESP32-DevKitC (WROOM-32E)
@@ -57,7 +57,7 @@
 #define HOME_EXTRA_MM           50.0f   // Referenzfahrt-Weg = x_max + dieser Wert
 #define CLEAN_SPEED_MM_S        20.0f   // Reinigungshub-Geschwindigkeit
 #define READY_VORLAUF_MM        10.0f   // x_bereit = x_string_start - off_flux - 10
-#define PROCESS_UEBERLAUF_MM    10.0f   // Prozessende: Niederhalter 10 mm hinter String
+#define PROCESS_UEBERLAUF_MM    10.0f   // Prozessende: Kontaktpunkt (Loetbalken, bzw. Niederhalter wenn aktiv) 10 mm hinter String
 #define SERVO_AUF_ZEIT_MS       300     // Wartezeit nach "alle auf", bevor gefahren wird
 #define SERVO_MIN_US            500
 #define SERVO_MAX_US            2500
@@ -83,17 +83,22 @@
 #define DEF_X_PARK              10.0f   // CAD: Portal XG 140 (Referenzschalter bei XG ~130)
 #define DEF_X_STRING_START      160.0f  // Maschinen-x der ersten Zellkante (CAD: X 290) - per Teach pruefen
 #define DEF_STRING_LENGTH       1342.0f
-#define DEF_OFF_FLUX            105.0f  // Kontaktpunkt-Offset relativ zu x (CAD)
+#define DEF_OFF_FLUX            115.0f  // Kontaktpunkt-Offset relativ zu x (CAD, ueberarbeitete Mechanik)
 #define DEF_OFF_SOLDER          -10.0f
-#define DEF_OFF_HD              -36.0f
+#define DEF_OFF_HD              -60.0f  // nur wirksam mit hd_enabled = 1
 #define DEF_MARGIN_IN           3.0f    // mm innerhalb des Strings absenken
 #define DEF_MARGIN_OUT          3.0f    // mm vor dem Stringende anheben
 #define DEF_T_SERVO_MS          400     // Servo-Absenkzeit (Vorhalt = v * t)
 #define DEF_ANG_UP              30      // Servowinkel oben (Hebel senkrecht, Totpunkt) - Teach-in
 #define DEF_ANG_DOWN            150     // Servowinkel unten (Hebel -30 Grad, frei) - Teach-in
+#define DEF_ANG_FLUX_PARK       150     // Parkwinkel Fluss: Dochte in der Kappe (= unten)
+#define DEF_ANG_SOLDER_PARK     120     // Parkwinkel Loeten: schwebt knapp ueber der Messingwolle
+#define DEF_ANG_HD_PARK         30      // Parkwinkel Niederhalter: oben
 #define DEF_LOWER_RAMP_MS       500     // langsames Absenken
 #define DEF_TEMP_OK_REQUIRED    1
 #define DEF_CLEAN_ENABLED       1
 #define DEF_CLEAN_CYCLES        3
 #define DEF_CLEAN_STROKE        8.0f    // mm
-#define DEF_PARK_TOOLS_DOWN     1
+#define DEF_PARK_TOOLS_DOWN     1       // im Park auf Parkwinkel (nicht "unten")
+#define DEF_HD_ENABLED          0       // Niederhaltermodul im ersten Prototyp nicht verbaut
+#define DEF_TEMP_LOST_ABORT_MS  3000    // TEMP_OK so lange weg -> Abbruch (0 = nur Warnung)

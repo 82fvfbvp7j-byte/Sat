@@ -324,7 +324,7 @@ def chain_points(man, xm):
     zl = p["Z_TRAY_TOP"] + p["CHAIN_H"] / 2
     rc = p["CHAIN_R"] + p["CHAIN_H"] / 2
     zu = zl + 2 * rc
-    xloop = (800.0 + p["CHAIN_FIX_X"] + xm) / 2
+    xloop = (p["CHAIN_LEN"] - math.pi * rc + p["CHAIN_FIX_X"] + xm) / 2
     y = p["CHAIN_Y"]
     pts = []
     n1 = 20
@@ -360,9 +360,8 @@ def animate(out, nframes, samples, res, start=1, end=None):
     p = man["params"]
     reset()
     objs = import_set("anim", man)
-    parents = {"gantry_f": "gantry", "he_solder": "gantry", "he_flux": "gantry", "he_hd": "gantry", "float_solder": "gantry",
-               "float_flux": "gantry", "float_hd": "gantry", "lever_solder": "gantry", "lever_flux": "gantry",
-               "lever_hd": "gantry"}
+    parents = {"gantry_f": "gantry", "he_solder": "gantry", "he_flux": "gantry", "float_solder": "gantry",
+               "float_flux": "gantry", "lever_solder": "gantry", "lever_flux": "gantry"}
     emp = make_group_empties(objs, parents)
     # Hebel-Pivots: Empty fuer jeden Hebel an Servoachse (relativ Portal x=0)
     lever_piv = {}
@@ -392,7 +391,7 @@ def animate(out, nframes, samples, res, start=1, end=None):
     # Zeitplan (Frames): 0-10% Park, 10-20% Eilgang zur Startpos, 20-85% Prozess (geraffte Geschwindigkeit),
     # 85-100% Rueckfahrt.
     xpark, xs0, L = p["XG_PARK"], p["X_S0"], p["STRING_L"]
-    off = {"flux": p["X_HE_FLUX"], "solder": p["X_HE_SOLDER"], "hd": p["X_HD_ROLL"]}
+    off = {"flux": p["X_HE_FLUX"], "solder": p["X_HE_SOLDER"]}
     xready = xs0 - off["flux"] - 10
     xend = p["XG_END"]
     def state(t):
@@ -405,18 +404,18 @@ def animate(out, nframes, samples, res, start=1, end=None):
         else:
             xg = xend + (xpark - xend) * smoothstep(0.86, 0.99, t)
         lifts = {}
-        for k in ("flux", "solder", "hd"):
+        for k in ("flux", "solder"):
             if 0.18 <= t < 0.86:
                 c = xg + off[k]
                 down = (xs0 + 3 <= c <= xs0 + L - 3)
                 lifts[k] = 0.0 if down else 1.0
             elif t < 0.06 or t > 0.995:
-                lifts[k] = 0.0 if k != "hd" else 1.0   # Park: Fluss/Loeten abgesenkt in Kappe/Wolle
+                lifts[k] = p["PARK_LIFT_SOLDER"] if k == "solder" else p["PARK_LIFT_FLUX"]   # Parkwinkel
             else:
                 lifts[k] = 1.0
         return xg, lifts
     # Lift-Glaettung: Ziel je Frame mit Tiefpass
-    cur = {"flux": 0.0, "solder": 0.0, "hd": 1.0}
+    cur = {"flux": p["PARK_LIFT_FLUX"], "solder": p["PARK_LIFT_SOLDER"]}
     end = end or nframes
     sc.frame_start, sc.frame_end = 1, nframes
     frames = []
@@ -426,21 +425,19 @@ def animate(out, nframes, samples, res, start=1, end=None):
         for k in cur:
             cur[k] += (tgt[k] - cur[k]) * 0.35
         frames.append((f, xg, dict(cur)))
-    park_z = {"flux": 6.0, "solder": 10.0}   # in Kappe / Wolle liegt Werkzeug hoeher als auf dem String
+    park_z = {}
     for f, xg, lifts in frames:
         if f < start or f > end:
             continue
         sc.frame_set(f)
         emp["gantry"].location = mm(xg, 0, 0)
-        for k in ("flux", "solder", "hd"):
+        for k in ("flux", "solder"):
             dz = lifts[k] * p["HE_LIFT"]
-            if xg < xpark + 5 and k in park_z:
-                dz = max(dz, park_z[k])
             emp["float_" + k].location = mm(0, 0, dz)
             if k in lever_piv:
-                th = math.radians(120 * lifts[k])
-                sgn = -1 if k == "hd" else 1
-                lever_piv[k].rotation_euler = (sgn * th, 0, 0) if True else (0, 0, 0)
+                # Hebelwinkel: -30 Grad (frei) bis +90 Grad (oben); Modell steht bei -30 Grad
+                phi = -30.0 if dz <= 0.01 else math.degrees(math.asin(min(1.0, (5.0 + dz) / 25.0)))
+                lever_piv[k].rotation_euler = (0, -math.radians(phi + 30.0), 0)
         pts = chain_points(man, xg)
         for i, q in enumerate(pts):
             sp.points[i].co = (q[0] * S, q[1] * S, q[2] * S, 1.0)

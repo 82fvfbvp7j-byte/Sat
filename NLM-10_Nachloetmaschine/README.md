@@ -1,21 +1,24 @@
 # NLM-10 – Nachlötmaschine für Solarzellenstrings
 
-Fertigungspaket für eine einfache, schnell zu bauende Maschine zur Nacharbeit verlöteter Strings aus M10-Halbzellen (182,2 × 94 mm, 10 Busbars, bis 14 Zellen / 1342 mm). Alle zehn Ribbons werden in **einem Durchlauf** zuerst mit Flussmittel benetzt, dann mit einer verzinnten, auf 370 °C geregelten **Kupfer-Stegwalze** nachgelötet und von Rollen bis zum Erstarren niedergehalten. Vorder- und Rückseite werden nacheinander bearbeitet; der String wird dazwischen Ende über Ende gewendet.
+Fertigungspaket für eine einfache, schnell zu bauende Maschine zur Nacharbeit verlöteter Strings aus M10-Halbzellen (182,2 × 94 mm, 10 Busbars, bis 14 Zellen / 1342 mm). Alle zehn Ribbons werden in **einem Durchlauf** zuerst mit Flussmittel benetzt und dann mit einer verzinnten, auf 370 °C geregelten **Kupfer-Stegwalze** nachgelötet. Revision B nach unabhängigem Design-Review; das Niederhaltermodul ist im ersten Prototyp zurückgestellt. Vorder- und Rückseite werden nacheinander bearbeitet; der String wird dazwischen Ende über Ende gewendet.
 
 ![NLM-10](renders/final/hero.png)
 
 ## Funktionsprinzip
 
 ```
-  Bewegungsrichtung +X  ───────────────────────────────►
-  [Niederhalter-Rollen]   [Cu-Stegwalze 370 °C]          [Filzdochte / Flussmitteltank]
-        625-2Z, 0,7 N         10 Stege Ø30x5, Pendel        10 Dochte 5x5, Kapillarspeicher
-   ════════════════════ String auf PTFE-Bett, am Anfang magnetisch geklemmt ════════════════
+  Bewegungsrichtung +X  ─────────────────────────────────────────►
+        [Cu-Stegwalze 370 °C, 800 W]                 [Flussmitteltank Alu, 10 Filzdochte Ø5]
+     10 Stege Ø32x8, Pendel ±1°, 8 N                    Kapillarspeicher, ≤ 40 ml, 0,6 N/Docht
+   ═══════ String auf PTFE-Bett, Seitenanschlag, am Anfang magnetisch geklemmt ═══════
 ```
 
 - **Portal** auf V-Slot-Schienen (POM-Rollen), Antrieb NEMA17 + GT2-Stahlcordriemen, 0,5–40 mm/s.
-- **Drei identische Hubeinheiten** (Schwebeführung Ø8 + Gleitlager, Gewichtsausgleich per Zugfeder, Tiefenanschlag, Servo-Hub). Daran hängen die Werkzeugmodule an einer **Pendelachse**, die die Kraft gleichmäßig auf beide Hälften verteilt. Werkzeuge lassen sich über diese Schnittstelle schnell tauschen.
-- **Lötwalze:** Heizpatrone Ø12,5 × 200 (800 W) in einer Kupferwalze, Thermoelement Typ K. PID-Regler Omron E5CC mit SSR. Unabhängige Übertemperaturabschaltung über Alarm-Relais und Schütz.
+- **Zwei identische Hubeinheiten** (Profilschiene MGN12 + Wagen, Gewichtsausgleich per Zugfeder, Tiefenanschlag, Servo-Hub mittig). Daran hängen die Werkzeugmodule an einer **Pendelachse**, die die Kraft gleichmäßig auf beide Hälften verteilt. Werkzeuge lassen sich über diese Schnittstelle schnell tauschen; eine dritte Position für Niederhalter oder andere Werkzeuge ist frei.
+- **Lötwalze:**
+  - Heizpatrone Ø12,5 × 200 (800 W) in einer CuTeP-Walze, gelagert in Edelstahl-Bandschellen (umsetzbar, thermisch entkoppelt), Thermoelement Typ K,
+  - PID-Regler Omron E5CC mit SSR, Heizung allpolig geschaltet,
+  - Übertemperatur (395 °C) über Alarm-Relais und Schütz, dazu ein Bimetall-Zweitschutz.
 - **Steuerung:** ESP32 + TMC2209 mit Automatikablauf (String einlegen → START) und Handbetrieb (Tippen, Module einzeln heben/senken). Parameter per Drehgeber/OLED oder USB-Seriell. NOT-HALT fest verdrahtet.
 - **Parkstation:** Messingwolle (automatische Walzenreinigung) und Dochtkappe (Feuchthaltung).
 
@@ -29,8 +32,8 @@ Fertigungspaket für eine einfache, schnell zu bauende Maschine zur Nacharbeit v
 | **Montage- und Inbetriebnahmeanleitung** (bebildert) | [docs/04_Montage_und_Inbetriebnahme.md](docs/04_Montage_und_Inbetriebnahme.md) |
 | **Prozessoptimierung** (Versuchsplan, Ideen, Fehlerbilder) | [docs/06_Prozessoptimierung.md](docs/06_Prozessoptimierung.md) |
 | **3D-CAD** parametrisch (CadQuery), STEP, STL | [cad/README.md](cad/README.md), `cad/step/`, `cad/stl/` |
-| **Fertigungszeichnungen** (38 Blätter + Index) | `cad/drawings/NLM-10_Fertigungszeichnungen.pdf` |
-| Kollisionsprüfung (automatisch) | [cad/kollisionspruefung.md](cad/kollisionspruefung.md) |
+| **Fertigungszeichnungen** (35 Blätter + Index) | `cad/drawings/NLM-10_Fertigungszeichnungen.pdf` |
+| Kollisions- und Abstandsprüfung (9 Stellungen) | [cad/kollisionspruefung.md](cad/kollisionspruefung.md) |
 | **Stückliste** mit Preisen und Bestelllinks (3 Hauptlieferanten) | `bom/NLM-10_Stueckliste.xlsx`, [bom/Zusammenfassung.md](bom/Zusammenfassung.md) |
 | **Elektrik** (Konzept, Schaltplan 4 Blätter, Klemmen-/Kabelliste) | [electrical/Elektrokonzept.md](electrical/Elektrokonzept.md), `electrical/NLM10_Schaltplan.pdf` |
 | **Software** (ESP32-Firmware, Arduino) | [firmware/README.md](firmware/README.md), `firmware/NLM10_Steuerung/` |
@@ -47,14 +50,14 @@ Fertigungspaket für eine einfache, schnell zu bauende Maschine zur Nacharbeit v
 
 | Größe | Wert |
 |---|---|
-| Außenmaße (L × B × H) | ca. 2100 × 400 × 330 mm (+ Schaltschrank, Bedienpult) |
+| Außenmaße (L × B × H) | ca. 2150 × 420 × 330 mm (+ Schaltschrank, Bedienpult) |
 | Stringlänge / -breite | bis 1342 mm (+ Überstände) / 182,2 mm |
 | Vorschub | 0,5–40 mm/s (Prozess typ. 5–15 mm/s), Eilgang 60 mm/s |
 | Taktzeit je Seite | ≈ 3 min bei 10 mm/s |
 | Löttemperatur | 200–450 °C regelbar (Start 370 °C) |
 | Anpresskraft Walze | 3–15 N gesamt, einstellbar (Start 8 N = 0,8 N je Ribbon) |
 | Anschluss | 230 V / 16 A Schuko, ≈ 1 kW (Grundmaschine) |
-| Materialkosten | ≈ 2,6 k€ netto Grundmaschine, ≈ 1,1 k€ Optionen |
+| Materialkosten | ≈ 2,9 k€ netto Grundmaschine, ≈ 1,3 k€ Optionen (ohne Einfuhr/Versand) |
 
 ## Annahmen, die vor der Fertigung zu prüfen sind
 

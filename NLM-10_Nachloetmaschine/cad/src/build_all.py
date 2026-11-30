@@ -43,9 +43,8 @@ COLORS = {
 }
 
 GROUP_PARENT = {
-    "gantry": None, "gantry_f": "gantry", "he_solder": "gantry", "he_flux": "gantry", "he_hd": "gantry",
-    "float_solder": "gantry", "float_flux": "gantry", "float_hd": "gantry",
-    "lever_solder": "gantry", "lever_flux": "gantry", "lever_hd": "gantry",
+    "gantry": None, "gantry_f": "gantry", "he_solder": "gantry", "he_flux": "gantry",
+    "float_solder": "gantry", "float_flux": "gantry", "lever_solder": "gantry", "lever_flux": "gantry",
 }
 
 
@@ -140,12 +139,12 @@ def manifest(objs_by_tag):
         "units": "mm",
         "params": {
             "XG_PARK": P.XG_PARK, "X_S0": P.X_S0, "STRING_L": P.STRING_L, "X_HE_SOLDER": P.X_HE_SOLDER,
-            "X_HE_FLUX": P.X_HE_FLUX, "X_HD_ROLL": P.X_HD_ROLL, "HE_LIFT": P.HE_LIFT, "Z_PIV": P.Z_PIV,
+            "X_HE_FLUX": P.X_HE_FLUX, "HE_LIFT": P.HE_LIFT, "Z_PIV": P.Z_PIV,
             "XG_END": P.XG_END, "Z_TABLE": P.Z_TABLE, "CHAIN_Y": P.CHAIN_Y, "CHAIN_W": P.CHAIN_W,
             "CHAIN_H": P.CHAIN_H, "CHAIN_R": P.CHAIN_R, "CHAIN_FIX_X": P.CHAIN_FIX_X, "Z_TRAY_TOP": P.Z_TRAY_TOP,
-            "lever_axes": {"solder": [P.X_HE_SOLDER - 6.0, 48.0, P.Z_PIV + 62.0],
-                           "flux": [P.X_HE_FLUX - 6.0, 48.0, P.Z_PIV + 62.0],
-                           "hd": [P.X_HE_HD + 6.0, -48.0, P.Z_PIV + 62.0]},
+            "lever_axes": {"solder": [P.X_HE_SOLDER + P.SERVO_X, 5.0, P.Z_PIV + P.SERVO_Z],
+                           "flux": [P.X_HE_FLUX + P.SERVO_X, 5.0, P.Z_PIV + P.SERVO_Z]},
+            "PARK_LIFT_SOLDER": P.PARK_LIFT_SOLDER, "PARK_LIFT_FLUX": P.PARK_LIFT_FLUX, "CHAIN_LEN": P.CHAIN_LEN,
         },
         "colors": COLORS,
         "sets": objs_by_tag,
@@ -163,7 +162,7 @@ def main():
     a = ap.parse_args()
     t = time.time()
     xg_ref = P.XG_PARK + 520.0   # Referenzpose fuer STEP / Renderings (Prozess mitten auf dem String)
-    lift_work = {"flux": 0.0, "solder": 0.0, "hd": 0.0}
+    lift_work = {"flux": 0.0, "solder": 0.0}
     if a.step or a.all:
         R = M.build(xg_ref, lift_work, options=False)
         export_step(R)
@@ -173,13 +172,13 @@ def main():
     if a.meshes or a.all:
         sets = {}
         # Animationsbasis: Portal bei XG=0-Bezug -> Gruppen 'gantry' etc. werden in Blender verschoben.
-        R0 = M.build(0.0, {"flux": 0.0, "solder": 0.0, "hd": 0.0}, options=False, chain=False)
+        R0 = M.build(0.0, {"flux": 0.0, "solder": 0.0}, options=False, chain=False)
         sets["anim"] = export_meshes(R0, "anim")
         Rw = M.build(xg_ref, lift_work, options=False, chain=True)
         sets["work"] = export_meshes(Rw, "work")
         Ro = M.build(xg_ref, lift_work, options=True, chain=True)
         sets["options"] = [o for o in export_meshes(Ro, "options") if o["group"].startswith("opt_")]
-        Rx = M.build(xg_ref, {"flux": 0.0, "solder": 0.0, "hd": 0.0}, options=False, chain=True)
+        Rx = M.build(xg_ref, {"flux": 0.0, "solder": 0.0}, options=False, chain=True)
         sets["explode"] = export_meshes(Rx, "explode", explode="machine")
         sets["explode_solder"] = export_meshes(Rx, "explode_solder", explode="module")
         manifest(sets)

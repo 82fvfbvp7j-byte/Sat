@@ -33,16 +33,21 @@ enum ParamTyp : uint8_t { PT_FLOAT = 0, PT_INT = 1, PT_BOOL = 2 };
   X(t_servo_ms,        PT_INT,   DEF_T_SERVO_MS,         0.0f,  3000.0f, 10.0f, 0, "Servo-Absenkzeit ms (Vorhalt v*t)") \
   X(ang_flux_up,       PT_INT,   DEF_ANG_UP,             0.0f,   180.0f,  1.0f, 0, "Servo Fluss oben Grad") \
   X(ang_flux_down,     PT_INT,   DEF_ANG_DOWN,           0.0f,   180.0f,  1.0f, 0, "Servo Fluss unten Grad") \
+  X(ang_flux_park,     PT_INT,   DEF_ANG_FLUX_PARK,      0.0f,   180.0f,  1.0f, 0, "Servo Fluss Park Grad") \
   X(ang_solder_up,     PT_INT,   DEF_ANG_UP,             0.0f,   180.0f,  1.0f, 0, "Servo Loeten oben Grad") \
   X(ang_solder_down,   PT_INT,   DEF_ANG_DOWN,           0.0f,   180.0f,  1.0f, 0, "Servo Loeten unten Grad") \
+  X(ang_solder_park,   PT_INT,   DEF_ANG_SOLDER_PARK,    0.0f,   180.0f,  1.0f, 0, "Servo Loeten Park Grad") \
   X(ang_hd_up,         PT_INT,   DEF_ANG_UP,             0.0f,   180.0f,  1.0f, 0, "Servo Niederhalter oben Grad") \
   X(ang_hd_down,       PT_INT,   DEF_ANG_DOWN,           0.0f,   180.0f,  1.0f, 0, "Servo Niederhalter unten Grad") \
+  X(ang_hd_park,       PT_INT,   DEF_ANG_HD_PARK,        0.0f,   180.0f,  1.0f, 0, "Servo Niederhalter Park Grad") \
   X(lower_ramp_ms,     PT_INT,   DEF_LOWER_RAMP_MS,      0.0f,  5000.0f, 50.0f, 0, "Absenkrampe ms (0 = sofort)") \
   X(temp_ok_required,  PT_BOOL,  DEF_TEMP_OK_REQUIRED,   0.0f,     1.0f,  1.0f, 0, "Start nur mit TEMP_OK (0/1)") \
   X(clean_enabled,     PT_BOOL,  DEF_CLEAN_ENABLED,      0.0f,     1.0f,  1.0f, 0, "Reinigungszyklus im Park (0/1)") \
   X(clean_cycles,      PT_INT,   DEF_CLEAN_CYCLES,       0.0f,    20.0f,  1.0f, 0, "Anzahl Reinigungshuebe") \
   X(clean_stroke,      PT_FLOAT, DEF_CLEAN_STROKE,       1.0f,    50.0f,  1.0f, 0, "Reinigungshub +/- mm") \
-  X(park_tools_down,   PT_BOOL,  DEF_PARK_TOOLS_DOWN,    0.0f,     1.0f,  1.0f, 0, "Werkzeuge im Park abgesenkt (0/1)")
+  X(park_tools_down,   PT_BOOL,  DEF_PARK_TOOLS_DOWN,    0.0f,     1.0f,  1.0f, 0, "Werkzeuge im Park auf Parkwinkel (0/1)") \
+  X(hd_enabled,        PT_BOOL,  DEF_HD_ENABLED,         0.0f,     1.0f,  1.0f, 0, "Niederhaltermodul vorhanden (0/1)") \
+  X(temp_lost_abort_ms, PT_INT,  DEF_TEMP_LOST_ABORT_MS, 0.0f,   60000.0f, 500.0f, 0, "TEMP_OK weg > ms = Abbruch (0 = Warnung)")
 
 // Struktur mit allen Parametern: P.v_process, P.x_park, ...
 struct Params {

@@ -53,16 +53,20 @@ def sheet2(total=4):
     s.dot(135, 145, RD)
     s.lab(146, 172, "-K1 Hilfskontakt", "13/14 (Selbsthaltung)")
     # A1 AL1
-    s.ln([(135, 145), (135, 127)], RD, 1.2)
-    s.contact(135, 122, "NO", n1="", n2="")
-    s.lab(141, 126, "-A1 AL1", "Relaiskontakt, im Normalbetrieb\nGESCHLOSSEN (Übertemp./Fühlerbruch → offen)")
-    s.ln([(135, 117), (135, 111)], RD, 1.2)
-    s.dot(135, 111, RD)
-    s.ln([(135, 111), (135, 105)], RD, 1.2)
+    s.ln([(135, 145), (135, 135)], RD, 1.2)
+    s.contact(135, 130, "NO", n1="", n2="")
+    s.lab(141, 132, "-A1 AL1", "Relaiskontakt, im Normalbetrieb GESCHLOSSEN\n(> 395 °C / Fühlerbruch / Ausfall → offen)")
+    # F10 Bimetall auf dem Balkentraeger (ueber -X4)
+    s.ln([(135, 125), (135, 119)], RD, 1.2)
+    s.contact(135, 114, "NC", n1="", n2="")
+    s.t(133.0, 114, "θ", 6.5, "right", c=RD)
+    s.lab(141, 116, "-F10 Bimetall 160 °C (Öffner)", "auf Balkenträger, 24 V DC; Adern W20 über\n-X4:7/8 ↔ -X3:20/21 (Schleppkette)", size=6.2, subsize=5.0)
+    s.ln([(135, 109), (135, 105)], RD, 1.2)
+    s.dot(135, 107, RD)
     s.contact(135, 100, "NO", n1="", n2="")
     s.ln([(135, 95), (135, 79)], RD, 1.2)
     s.dot(135, 95, RD)
-    s.ln([(135, 111), (126, 111), (126, 95), (135, 95)], GY, 0.9, "--")
+    s.ln([(135, 107), (126, 107), (126, 95), (135, 95)], GY, 0.9, "--")
     s.lab(141, 101, "-A2 AL1 (optional, Heizbett)", "in Reihe; ohne A2: Brücke (gestr.)", size=6.2, subsize=5.0, c=GY)
     # Spule K1
     s.dot(135, 86, RD)
@@ -74,7 +78,15 @@ def sheet2(total=4):
     s.dot(135, 58, BL)
     s.ln([(135, 65), (135, yM)], BL, 1.2)
     s.dot(135, yM, BL)
-    s.lab(141, 64, "-K1 Schütz", "Spule 24 V DC; Kontakte 1/2, 3/4 (Blatt 1),\n13/14 (Selbsthaltung)")
+    s.lab(141, 64, "-K1 Schütz", "Spule 24 V DC; Hauptkontakte 1/2 (L),\n3/4 (N) auf Blatt 1; 13/14 Selbsthaltung")
+    # K3 (Option Heizbett / Heissluft) - Spule parallel zu K1, gleiche Sicherheitskette
+    s.ln([(116, 86), (80, 86), (80, 79)], RD, 1.0)
+    s.dot(116, 86, RD)
+    s.ln([(80, 65), (80, 58), (116, 58)], BL, 1.0)
+    s.dot(116, 58, BL)
+    s.coil(80, 72, "K3")
+    s.lab(71, 72, "-K3 Schütz (Option)", "Spule 24 V DC parallel zu -K1 (gleiche Kette);\nPol 1/2 L, 3/4 N: Heizbett ODER Heißluft -X5", ha="right", size=6.4, subsize=5.0)
+    s.t(98, 88.2, "Freilaufdiode D1 wirkt für -K1 und -K3", 4.6, "center", c=GY)
     s.ln([(140, 72), (196, 72), (196, 162.5), (138.5, 162.5)], GY, 0.8, "--")
 
     # ---- Kette -K2 ----
@@ -157,11 +169,12 @@ def sheet2(total=4):
     # ---- Hinweise unten ----
     s.t(14, 44.5, "Funktion", 5.8, "left", w="bold")
     notes = [
-        "NOT-HALT -S0 (Stopp-Kategorie 0): Kanal 1 öffnet → -K1 fällt ab → alle 230-V-Heizkreise spannungsfrei; Kanal 2 öffnet → -K2 fällt ab → Motorversorgung VM weg, ESTOP_OK offen (Firmware stoppt).",
-        "Heizungs-Wiederanlauf nur durch Betätigen von -S1 (Selbsthaltung über -K1 13/14); -S2 oder Auslösen von -A1 AL1 (> 420 °C, Fühlerbruch) beendet die Heizung unabhängig vom SSR.",
-        "-G2 (5 V) wird bewusst NICHT vom NOT-HALT geschaltet: Servos bleiben versorgt, damit die Firmware die heiße Lötstange nach NOT-HALT vom Produkt abheben kann (geringe Servokraft).",
+        "NOT-HALT -S0 (Stopp-Kategorie 0): Kanal 1 öffnet → -K1 und -K3 fallen ab → alle 230-V-Heizkreise allpolig (L und N) getrennt; Kanal 2 öffnet → -K2 fällt ab → Motorversorgung VM weg, ESTOP_OK offen.",
+        "Heizungs-Wiederanlauf nur durch -S1 (Selbsthaltung -K1 13/14). Kette in Reihe: -A1 AL1 (absolut 395 °C, Fühlerbruch) → -F10 Bimetall 160 °C (unabhängiger Zweitschutz am Balkenträger) → -K1/-K3-Spulen.",
+        "-F10 (Öffner, 24 V DC) sitzt auf dem Balkenträger und ist über den Klemmkasten -X4 (X4:7/8) in die -K1-Kette geschleift; Ansprechtemperatur nach Messung der Trägertemperatur im Betrieb festlegen (Träger normal ≈ 100–130 °C).",
+        "-G2 (5 V) wird bewusst NICHT vom NOT-HALT geschaltet: Servos bleiben versorgt (geringe Kraft ≈ bis 65 N an der Hubnase), damit die Firmware den heißen Lötbalken abheben kann; Hebelbereich abgedeckt, Entscheidung in der Risikobeurteilung dokumentieren.",
         "Freilaufdioden D1/D2: 1N4007 (Kathode an +24 V, Anode an 0 V). Alle Steuerleitungen 0,75 mm² (rot +24 V, blau 0 V); Kontaktnummern funktionsbezogen, mit realen Bauteilen abgleichen.",
     ]
     for i, n in enumerate(notes):
-        s.t(14, 40.5 - i * 3.6, n, 5.0, "left", c=GY)
+        s.t(14, 41.0 - i * 3.3, n, 4.9, "left", c=GY)
     return s

@@ -81,3 +81,15 @@ RS blockiert Direktabruf (Akamai). Alle RS-Daten stammen aus WebSearch-Treffern 
 - Grundmaschine: ca. 1.590 EUR mit gelesenen Preisen + ca. 1.150 EUR Schaetzwerte = ca. 2.740 EUR (E16 ohne Preis). Davon A ca. 292, B ca. 1835, C ca. 349 (nur Schaetzung), Fallback ca. 262 (Basis).
 - Optional (O01-O04, H11, O03): ca. 285 EUR gelesen + ca. 595 EUR Schaetzung = ca. 880 EUR.
 - Nicht enthalten: Ooznest-Einfuhr-USt (19 %), Versand/Zollabwicklung, RS-Versand (frei ab 100 EUR netto), Gemmel-Versand/Zuschnittkosten.
+
+---
+
+# Pass 3 (Rev B): neue Teile, Ergebnisdatei `bom_research_revB.json` (21 Zeilen, nur neue/aktualisierte Ids, `bom_research.json` unveraendert)
+
+- Methodik wie zuvor: RS nur ueber WebSearch-Treffer (Preise = Suchtext, `verified=false` wo Seite/Variante nicht gelesen), Gemmel ohne Produktseiten -> Preise Schaetzung.
+- **F42/F43 MGN12:** Ooznest fuehrt kein MGN12 -> RS PRO MGN (Schiene 176-6674, 120 mm, ~47 EUR netto lt. BeNL/IE-Seite; Wagen 360-812, 79,53 EUR netto). Rail-Laenge 100 mm nicht gelistet (120 mm kuerzen). RatRig MGN12-Set als 3. Option.
+- **F41:** nur Honeywell 228-2541 (160/200 C) als RS-Treffer; NC/NO-Angabe widerspruechlich, Oeffnungstemperatur 200 C -> Datenblatt pruefen. KSD301-NC-160 nur bei eBay.
+- **F20:** SS-5GL2 (682-2660) nur als IE-Seite in Treffern; DE-Varianten -FT/-T/-D verlinkt.
+- **F21:** kein exakter RS-Treffer (751-837: Rate 0,19). Gutekunst: keine Artikelnummer gefunden -> nicht bestellbar ohne Katalogabfrage.
+- **H16:** RS 0205532 (60 Shore) nur 80 C -> ungeeignet; 0205525 300 C aber Haerte unbestaetigt. **M11:** RS-Epoxidglas nur 420x297, nicht 1,5 mm. **F39:** RS-Preis gilt fuer 1000er Box (408 EUR). **F32:** Edelstahl nicht gefunden, Messing-Alternative. **F40:** M5x45 nicht gefunden (L50 Stahl).
+- Fallback-Lieferanten (3-Lieferanten-Regel verletzt, Entscheidung noetig): F44 (Stier/Hoffmann), F45 (Buerklin/Letronic), F26/E22 (eBay/HobbyKing; Amazon nicht abrufbar). Nicht gefunden: Gemmel-Seiten fuer M12/M13/H17 (Preise Schaetzung).

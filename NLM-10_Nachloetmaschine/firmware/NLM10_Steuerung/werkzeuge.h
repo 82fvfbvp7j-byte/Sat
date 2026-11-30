@@ -1,7 +1,11 @@
 // ============================================================================
 //  werkzeuge.h  -  die drei Werkzeugmodule (Fluss, Loeten, Niederhalter)
 //  Jedes Modul wird von einem Servo gehoben ("auf") oder freigegeben ("ab").
-//  Absenken laeuft ueber eine langsame Rampe (lower_ramp_ms), Anheben sofort.
+//  Pro Modul gibt es drei Winkel: oben, unten (Kontakt am Produkt) und Park
+//  (Parkposition, z.B. Dochte in der Kappe bzw. Balken schwebt ueber der Messingwolle).
+//  Absenken und Parken laufen ueber eine langsame Rampe (lower_ramp_ms), Anheben sofort.
+//  Ist das Niederhaltermodul abgeschaltet (hd_enabled = 0), faehrt der Niederhalter
+//  nie nach unten/Park, sondern bleibt oben (nur die Winkel-Vorschau ist moeglich).
 // ============================================================================
 #pragma once
 #include <Arduino.h>
@@ -12,11 +16,14 @@ class Werkzeuge {
  public:
   void begin();
   void update();                       // Rampen nachfuehren, in jedem loop()
-  void senken(uint8_t i);              // langsam absenken
+  void senken(uint8_t i);              // langsam auf Winkel "unten" (Kontakt)
+  void parken(uint8_t i);              // langsam auf Parkwinkel
   void heben(uint8_t i);               // sofort anheben
   void alleHeben();
-  void alleSenken();
-  bool istUnten(uint8_t i) const { return _unten[i]; }   // Sollzustand
+  void alleParken();
+  bool istUnten(uint8_t i) const { return _modus[i] != MODUS_OBEN; }    // Sollzustand: nicht oben
+  bool istKontakt(uint8_t i) const { return _modus[i] == MODUS_UNTEN; } // Sollzustand: Kontaktwinkel
+  const char* zustandText(uint8_t i) const;                             // "auf" / "ab" / "pk"
   bool einerUnten() const;
   bool beschaeftigt() const;           // Servo noch in Bewegung (Rampe)
   bool alleObenBereit() const;         // alle oben + Wartezeit abgelaufen
@@ -25,8 +32,9 @@ class Werkzeuge {
   float winkel(uint8_t i) const { return _ist[i]; }
  private:
   void schreibe(uint8_t i);
-  void setzeZiel(uint8_t i, bool unten);
-  bool     _unten[W_ANZAHL] = {false, false, false};
+  enum : uint8_t { MODUS_OBEN = 0, MODUS_UNTEN = 1, MODUS_PARK = 2 };
+  void setzeZiel(uint8_t i, uint8_t modus);
+  uint8_t  _modus[W_ANZAHL] = {MODUS_OBEN, MODUS_OBEN, MODUS_OBEN};
   float    _ist[W_ANZAHL]   = {0, 0, 0};     // aktueller Winkel
   float    _ziel[W_ANZAHL]  = {0, 0, 0};
   float    _rate[W_ANZAHL]  = {0, 0, 0};     // Grad pro ms, 0 = sofort

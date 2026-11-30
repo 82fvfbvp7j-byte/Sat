@@ -10,13 +10,15 @@
 //    params.h/.cpp     Parameterliste, NVS-Speicherung
 //    eingaenge.h/.cpp  entprellte Taster/Endschalter/Meldekontakte
 //    encoder.h/.cpp    Drehgeber (Interrupt)
-//    werkzeuge.h/.cpp  3 Servos (Fluss, Loeten, Niederhalter) mit Absenkrampe
+//    werkzeuge.h/.cpp  3 Servos (Fluss, Loeten, Niederhalter), Winkel oben/unten/Park, Absenkrampe
+//    zaehler.h/.cpp   persistente Zaehler (Laeufe, Loetkontakt-Weg)
 //    anzeige.h/.cpp    OLED + Encoder-Menue
 //    maschine.h        Schnittstelle Ablauf <-> Anzeige
 //    NLM10_Steuerung.ino (diese Datei): Zustandsautomat, Fahrbefehle, serielle Befehle
 //
 //  Koordinaten: x in mm, x = 0 am Referenzschalter, Bearbeitungsrichtung +x.
 //  Kontaktpunkt eines Werkzeugs = x + Offset (off_flux / off_solder / off_hd).
+//  Das Niederhaltermodul ist optional (hd_enabled, Standard 0 = nicht verbaut).
 // ============================================================================
 #include <Arduino.h>
 #include <FastAccelStepper.h>
@@ -25,6 +27,7 @@
 #include "eingaenge.h"
 #include "encoder.h"
 #include "werkzeuge.h"
+#include "zaehler.h"
 #include "anzeige.h"
 #include "maschine.h"
 
@@ -54,6 +57,10 @@ static float    laufV = 0, laufLaenge = 0;
 static float    xBereit = 0, xEnde = 0;
 static uint8_t  werkzeugPhase[W_ANZAHL]; // 0 = wartet, 1 = unten, 2 = fertig
 static bool     tempWarnung = false;
+static bool     tempVerloren = false;    // TEMP_OK ist gerade weg
+static uint32_t tTempVerloren = 0;       // seit wann
+static float    laufKontaktMm = 0;       // Weg mit abgesenktem Loetbalken in diesem Lauf
+static float    kontaktLetztX = 0;
 static uint8_t  reinigungIdx = 0;
 
 // Tippbetrieb / manuelle Fahrten
@@ -185,9 +192,11 @@ static void bremsen(float a) {
 // ---------------------------------------------------------------------------
 //  Lauf-Protokoll (CSV auf Serial)
 // ---------------------------------------------------------------------------
-static void logLaufEnde(const char* grund) {
+static void logLaufEnde(const char* grund, bool fertig = false) {
   if (!laufAktiv) return;
   laufAktiv = false;
+  zaehlerLaufEnde(fertig, laufKontaktMm);   // Speichern erst im Motorstillstand (zaehlerTick)
+  laufKontaktMm = 0;
   float ende = millis() / 1000.0f;
   float start = prozessLief ? prozessStartMs / 1000.0f : ende;
   Serial.printf("CSV;%lu;%.1f;%.0f;%.1f;%.1f;%.1f;%s\n", (unsigned long)laufNr, laufV, laufLaenge,
@@ -206,7 +215,9 @@ static void bewegungVerwerfen() {
 }
 
 // NOT-AUS (ESTOP_OK weg): Werkzeuge hoch, Motor hart stoppen, danach neu referenzieren.
-// Die Servos behalten ihre Versorgung (Entwurfsentscheidung), sie koennen also noch heben.
+// Nur bei NOT-AUS behalten die Servos ihre Versorgung (Entwurfsentscheidung), sie koennen also noch heben.
+// Bei Netzausfall sind auch die Servos stromlos: die Werkzeuge fallen auf das Produkt, die Firmware
+// kann dann nichts mehr tun (Hebel/Mechanik muss das ertragen).
 static void notaus() {
   werkzeuge.alleHeben();
   stepper->forceStop();
@@ -261,7 +272,7 @@ static void stoppEreignis(const char* grund) {
 static void parkAbschluss() {
   setzeZustand(Z_PARKED);
   reinigungErzwingen = false;
-  if (P.park_tools_down > 0.5f) werkzeuge.alleSenken();   // Wicks in Kappe, Balken in Messingwolle
+  if (P.park_tools_down > 0.5f) werkzeuge.alleParken();   // Dochte in Kappe, Balken schwebt ueber Messingwolle
   else werkzeuge.alleHeben();
 }
 
@@ -368,7 +379,9 @@ static void prozessAnfordern() {
   if (!referenziert) { maschineMeldung("Nicht referenziert"); return; }
   if (P.temp_ok_required > 0.5f && !inTempOk.aktiv()) { maschineMeldung("Temp nicht OK"); return; }
   float bereit = P.x_string_start - P.off_flux - READY_VORLAUF_MM;
-  float ende   = P.x_string_start + P.string_length + PROCESS_UEBERLAUF_MM - P.off_hd;
+  // Prozessende: Kontaktpunkt 10 mm hinter dem Stringende (Niederhalter wenn aktiv, sonst Loetbalken)
+  float offEnde = (P.hd_enabled > 0.5f) ? P.off_hd : P.off_solder;
+  float ende   = P.x_string_start + P.string_length + PROCESS_UEBERLAUF_MM - offEnde;
   if (bereit < SOFT_MIN_MM || ende > P.x_max) { maschineMeldung("Bereich ungueltig"); return; }
   xBereit = bereit;
   xEnde = ende;
@@ -385,6 +398,9 @@ static void prozessAnfordern() {
 static void prozessBeginnen() {
   for (uint8_t i = 0; i < W_ANZAHL; i++) werkzeugPhase[i] = 0;
   tempWarnung = false;
+  tempVerloren = false;
+  laufKontaktMm = 0;
+  kontaktLetztX = posMm();
   prozessLief = true;
   prozessStartMs = millis();
   fahreNach(xEnde, P.v_process, P.accel_process);
@@ -393,12 +409,18 @@ static void prozessBeginnen() {
 
 // Jedes Werkzeug unabhaengig: Absenken kurz VOR dem Stringanfang (um v * t_servo vorgezogen),
 // Anheben kurz VOR dem Stringende.
-static void prozessTick() {
+// Rueckgabe true: Prozess wurde abgebrochen (TEMP_OK zu lange weg)
+static bool prozessTick() {
   float x = posMm();
+  // Kontaktweg des Loetbalkens aufsummieren (Zaehler)
+  float dx = fabsf(x - kontaktLetztX);
+  kontaktLetztX = x;
+  if (werkzeuge.istKontakt(W_LOETEN)) laufKontaktMm += dx;
   float vorhalt = P.v_process * P.t_servo_ms / 1000.0f;
   float anfang = P.x_string_start;
   float ende = P.x_string_start + P.string_length;
   for (uint8_t i = 0; i < W_ANZAHL; i++) {
+    if (i == W_NIEDER && P.hd_enabled < 0.5f) { werkzeugPhase[i] = 2; continue; }   // Niederhalter nicht verbaut
     float kontakt = x + *OFFSET[i];
     if (werkzeugPhase[i] == 0) {
       if (kontakt >= ende - P.margin_out) werkzeugPhase[i] = 2;                 // nie mehr absenken
@@ -409,10 +431,21 @@ static void prozessTick() {
       werkzeugPhase[i] = 2;
     }
   }
-  if (P.temp_ok_required > 0.5f && !inTempOk.aktiv() && !tempWarnung) {
-    tempWarnung = true;
-    maschineMeldung("WARNUNG Temp nicht OK");
+  if (P.temp_ok_required > 0.5f && !inTempOk.aktiv()) {
+    if (!tempVerloren) { tempVerloren = true; tTempVerloren = millis(); }
+    if (!tempWarnung) {
+      tempWarnung = true;
+      maschineMeldung("WARNUNG Temp nicht OK");
+    }
+    if (P.temp_lost_abort_ms > 0.5f && (uint32_t)(millis() - tTempVerloren) > (uint32_t)P.temp_lost_abort_ms) {
+      stoppEreignis("TEMP_VERLOREN");           // wie STOP: erst alle Werkzeuge heben, dann bremsen
+      maschineMeldung("Abbruch: Temp verloren");
+      return true;
+    }
+  } else {
+    tempVerloren = false;                       // TEMP_OK wieder da: Zeit neu starten
   }
+  return false;
 }
 
 // ---------------------------------------------------------------------------
@@ -421,7 +454,8 @@ static void prozessTick() {
 static void reinigungTick() {
   float strokes = P.clean_cycles;
   switch (sub) {
-    case 0:   // nur Loetbalken absenken (Fluss/Niederhalter bleiben oben), Rampe abwarten
+    case 0:   // nur Loetbalken auf Winkel "unten" (Fluss/Niederhalter oben), Rampe abwarten;
+              // am Ende (parkAbschluss) geht der Balken wieder auf seinen Parkwinkel
       werkzeuge.heben(W_FLUSS);
       werkzeuge.heben(W_NIEDER);
       werkzeuge.senken(W_LOETEN);
@@ -495,10 +529,10 @@ static void zustandsautomat() {
       break;
 
     case Z_PROZESS:
-      prozessTick();
-      if (fahrtFertig()) {                        // Niederhalter ist 10 mm hinter dem Stringende
+      if (prozessTick()) break;                   // abgebrochen -> Zustand ist jetzt STOPPED
+      if (fahrtFertig()) {                        // Kontaktpunkt (Loeten bzw. Niederh.) 10 mm hinter dem Stringende
         werkzeuge.alleHeben();
-        logLaufEnde("keiner");
+        logLaufEnde("keiner", true);
         setzeZustand(Z_RUECKFAHRT, 0);
       }
       break;
@@ -687,8 +721,9 @@ void maschineParameterGeaendert(int idx) {
       }
     }
   }
-  if (idx >= P_ang_flux_up && idx <= P_ang_hd_down) {
-    werkzeuge.neuSynchronisieren((uint8_t)((idx - P_ang_flux_up) / 2));
+  if (idx == P_hd_enabled && P.hd_enabled < 0.5f) werkzeuge.heben(W_NIEDER);   // abgeschaltet -> oben
+  if (idx >= P_ang_flux_up && idx <= P_ang_hd_park) {
+    werkzeuge.neuSynchronisieren((uint8_t)((idx - P_ang_flux_up) / 3));
   }
 }
 
@@ -709,7 +744,9 @@ static void zeigeHilfe() {
     "  park                      zur Parkposition fahren\n"
     "  jog <mm>                  relativ fahren (Vorzeichen = Richtung)\n"
     "  goto <x>                  absolut fahren (nur referenziert)\n"
-    "  servo <flux|solder|hd> <up|down|winkel>\n"
+    "  servo <flux|solder|hd> <up|down|park|winkel>\n"
+    "  counters                  Zaehler anzeigen (Laeufe, Loetkontakt-Weg)\n"
+    "  counters reset ja         Zaehler auf 0 (Bestaetigung 'ja' noetig, GROSS/klein egal)\n"
     "  motor off                 Treiber abschalten (Wagen frei, danach Referenz noetig)"));
 }
 
@@ -718,11 +755,12 @@ static void zeigeStatus() {
                 zustandName(zustand), zustand == Z_FEHLER ? " (" : "", zustand == Z_FEHLER ? fehlerText : "",
                 referenziert ? "ja" : "nein", posMm(), maschineGeschwindigkeit(), (unsigned long)laufNr);
   Serial.printf("         Werkzeuge F:%s L:%s N:%s | NOTAUS:%s TEMP_OK:%s STOP:%s HOME:%s ENDE:%s Motor:%s\n",
-                werkzeuge.istUnten(W_FLUSS) ? "ab" : "auf", werkzeuge.istUnten(W_LOETEN) ? "ab" : "auf",
-                werkzeuge.istUnten(W_NIEDER) ? "ab" : "auf",
+                werkzeuge.zustandText(W_FLUSS), werkzeuge.zustandText(W_LOETEN),
+                werkzeuge.zustandText(W_NIEDER),
                 inNotaus.aktiv() ? "AKTIV" : "ok", inTempOk.aktiv() ? "ja" : "nein",
                 inStop.aktiv() ? "AKTIV" : "ok", inEndHome.aktiv() ? "AKTIV" : "frei",
                 inEndEnde.aktiv() ? "AKTIV" : "frei", motorAn ? "an" : "frei");
+  Serial.printf("         Niederhalter %s\n", P.hd_enabled > 0.5f ? "aktiv" : "abgeschaltet (hd_enabled=0)");
   if (paramGeaendert) Serial.println("         (Parameter geaendert, nicht gespeichert)");
 }
 
@@ -732,6 +770,11 @@ static void zeigeParameter() {
     paramFormat(i, w, sizeof(w));
     Serial.printf("  %-18s = %-8s ; %s\n", paramDef(i).name, w, paramDef(i).text);
   }
+}
+
+static void zeigeZaehler() {
+  Serial.printf("[ZAEHLER] Laeufe gesamt: %lu, Loetkontakt-Weg: %.2f m (Heizstunden: nicht verfuegbar)\n",
+                (unsigned long)zaehlerLaeufe(), zaehlerKontaktM());
 }
 
 static bool zahl(const char* s, float* out) {
@@ -793,17 +836,31 @@ static void kommando(char* zeile) {
     if (!referenziert) { Serial.println("[FEHLER] Nicht referenziert"); return; }
     manuelleFahrt(v, P.v_rapid);
   }
+  else if (!strcmp(t0, "counters")) {
+    if (!t1) zeigeZaehler();
+    else if (!strcmp(t1, "reset")) {
+      if (!t2 || strcmp(t2, "ja")) { Serial.println("[FEHLER] Zum Loeschen: 'counters reset JA'"); return; }
+      if (stepper->isRunning()) { Serial.println("[FEHLER] Nicht waehrend einer Fahrt"); return; }
+      zaehlerReset();
+      Serial.println("[INFO] Zaehler zurueckgesetzt");
+      zeigeZaehler();
+    } else Serial.println("[FEHLER] counters | counters reset JA");
+  }
   else if (!strcmp(t0, "servo")) {
     int w = -1;
     if (t1 && !strcmp(t1, "flux")) w = W_FLUSS;
     else if (t1 && !strcmp(t1, "solder")) w = W_LOETEN;
     else if (t1 && !strcmp(t1, "hd")) w = W_NIEDER;
-    if (w < 0 || !t2) { Serial.println("[FEHLER] servo <flux|solder|hd> <up|down|winkel>"); return; }
+    if (w < 0 || !t2) { Serial.println("[FEHLER] servo <flux|solder|hd> <up|down|park|winkel>"); return; }
     if (!maschineMenueErlaubt()) { Serial.println("[FEHLER] Nicht waehrend einer Fahrt"); return; }
+    bool hdAus = (w == W_NIEDER && P.hd_enabled < 0.5f);
     if (!strcmp(t2, "up")) werkzeuge.heben(w);
-    else if (!strcmp(t2, "down")) werkzeuge.senken(w);
+    else if (!strcmp(t2, "down") || !strcmp(t2, "park")) {
+      if (hdAus) { Serial.println("[FEHLER] Niederhalter abgeschaltet (hd_enabled = 0), nur 'up' oder Winkel"); return; }
+      if (!strcmp(t2, "down")) werkzeuge.senken(w); else werkzeuge.parken(w);
+    }
     else if (zahl(t2, &v) && v >= 0 && v <= 180) werkzeuge.vorschau(w, v);
-    else { Serial.println("[FEHLER] up, down oder Winkel 0..180"); return; }
+    else { Serial.println("[FEHLER] up, down, park oder Winkel 0..180"); return; }
     Serial.printf("[INFO] Servo %s -> %s\n", t1, t2);
   }
   else if (!strcmp(t0, "motor")) {
@@ -844,6 +901,7 @@ void setup() {
   Serial.println("Hinweis: keine Sicherheitsfunktion - NOT-AUS ist hartverdrahtet.");
 
   paramLade();
+  zaehlerLade();
   eingaengeBegin();
   encoderBegin();
   werkzeuge.begin();               // alle Werkzeuge oben
@@ -877,6 +935,7 @@ void loop() {
   jogTick();
   manuellTick();
   serialTick();
+  zaehlerTick(!stepper->isRunning());
   werkzeuge.update();
   anzeigeUpdate();
   delay(1);

@@ -2,6 +2,14 @@
 
 Projekt: Nachlötmaschine für Solarzellenstrings (NLM-10, „10 Ribbons gleichzeitig“)
 Stand: 2026-11-30 · Status: abgeschlossen, Grundlage der Detailkonstruktion
+
+> **Hinweis Revision B:** Nach dem unabhängigen Design-Review 2 wurden einige hier getroffene Detailentscheidungen geändert:
+> - Hubeinheit mit MGN12-Profilschiene statt Gleitführung,
+> - Lötwalze in Edelstahl-Bandschellen, Stege 8 mm, Werkstoff CuTeP,
+> - Niederhaltermodul im ersten Prototyp gestrichen,
+> - Aluminium-Flussmitteltank.
+>
+> Siehe [05_DR2_Umsetzung.md](05_DR2_Umsetzung.md). Die Konzeptentscheidungen E1–E5 und E7–E8 bleiben gültig. E6 (Niederhalter) ist zurückgestellt.
 Zahlenwerte: siehe [02_Auslegung_Berechnungen.md](02_Auslegung_Berechnungen.md) (erzeugt mit `docs/calc/auslegung.py`)
 
 ---
@@ -48,7 +56,7 @@ Ein fertig verlöteter String (bis 14 M10-Halbzellen, 182,2 × 94 mm, 2 mm Spalt
    → **Bedienregel:** Der String wird so eingelegt, dass die Werkzeuge vom verlöteten zum freien Ende hin laufen. Beim Wenden wird er „Ende über Ende“ gedreht, damit das auch auf der Rückseite gilt (siehe Montage- und Bedienanleitung). Die runde Walze (R = 15 mm) läuft zusätzlich gutmütig über Kanten.
 7. **Reihenfolge Flussmittel → (Vorwärmen) → Löten → Niederhalten.**
    Alle Werkzeuge an *einem* Hubmechanismus geht nicht: Am Stringanfang muss das Flussmittel 110 mm vor der Walze schon aufsetzen, am Ende muss es vor ihr abheben.
-   → **Entscheidung:** Jedes Modul hat einen **eigenen Hub (Servo)**. Die Steuerung senkt und hebt positionsabhängig. Handbetrieb läuft über Tasten. Fällt der Strom aus oder wird der Not-Halt betätigt, hebt die Firmware die Walze an, damit sie nicht auf einer Zelle verweilt.
+   → **Entscheidung:** Jedes Modul hat einen **eigenen Hub (Servo)**. Die Steuerung senkt und hebt positionsabhängig. Handbetrieb läuft über Tasten. Wird der NOT-HALT betätigt, hebt die Firmware die Walze an (die Servos bleiben bewusst versorgt), damit sie nicht auf einer Zelle verweilt. *Korrektur nach DR2 (R2-33):* Bei Netzausfall sind auch die Servos stromlos, die Werkzeuge fallen auf den String. Restrisiko: eine Zelle.
 8. **Vorwärmung (Heißluft auf dem Wagen).**
    Hauptproblem: Unter der Zelle liegt das Bett als Wärmesenke (Luftspalt ≈ 0,25 mm → h ≈ 120 W/m²K). Lokale Vorwärmung muss dagegen ankämpfen. Heißluft kann das (h ≈ 100–300 W/m²K), bläst aber Flussmittel und Lösemittel auf und kühlt die Walze an. Drei Geräte auf dem Wagen bringen Gewicht und dicke Kabel in die Energiekette.
    IR-Halogenstrahler (R7s, 189 mm) wären gleichmäßig und billig. Der Kolben wird aber > 400 °C heiß und liegt damit im Bereich der Zündtemperatur von Isopropanol-Dämpfen: nicht ohne Weiteres.

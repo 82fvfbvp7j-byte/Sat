@@ -17,6 +17,7 @@
 #include "eingaenge.h"
 #include "encoder.h"
 #include "werkzeuge.h"
+#include "zaehler.h"
 #include "maschine.h"
 
 static U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE);
@@ -35,7 +36,7 @@ void anzeigeMeldung(const char* text) {
 }
 
 // ---- Menuedefinition ---------------------------------------------------------
-enum MenuTyp : uint8_t { MT_ZURUECK, MT_UNTER, MT_PARAM, MT_TOGGLE, MT_AKTION, MT_WERKZEUG };
+enum MenuTyp : uint8_t { MT_ZURUECK, MT_UNTER, MT_PARAM, MT_TOGGLE, MT_AKTION, MT_WERKZEUG, MT_ZAEHLER };
 enum AktionId : uint8_t { AK_ALLE_AUF, AK_TEACH_START, AK_TEACH_PARK, AK_MOTOR_FREI,
                           AK_WERKSEINST, AK_SPEICHERN, AK_REINIGEN };
 enum MenuId : uint8_t { M_ROOT = 0, M_OFFSETS, M_SERVO, M_REINIG, M_ANZAHL };
@@ -60,6 +61,8 @@ static const MenuEintrag MENU_ROOT[] = {
   { "Offsets",            MT_UNTER,  M_OFFSETS, false },
   { "Servo-Winkel",       MT_UNTER,  M_SERVO, false },
   { "Reinigung",          MT_UNTER,  M_REINIG, false },
+  { "Zaehler",            MT_ZAEHLER, 0, false },
+  { "Niederh. aktiv",     MT_TOGGLE, P_hd_enabled, false },
   { "Temp-Freigabe",      MT_TOGGLE, P_temp_ok_required, false },
   { "Motor frei",         MT_AKTION, AK_MOTOR_FREI, true },
   { "Werkseinstellung",   MT_AKTION, AK_WERKSEINST, true },
@@ -75,10 +78,13 @@ static const MenuEintrag MENU_SERVO[] = {
   { "<< Zurueck",         MT_ZURUECK, 0, false },
   { "Wi. Fluss auf",      MT_PARAM, P_ang_flux_up, false },
   { "Wi. Fluss ab",       MT_PARAM, P_ang_flux_down, false },
+  { "Wi. Fluss park",     MT_PARAM, P_ang_flux_park, false },
   { "Wi. Loeten auf",     MT_PARAM, P_ang_solder_up, false },
   { "Wi. Loeten ab",      MT_PARAM, P_ang_solder_down, false },
+  { "Wi. Loeten park",    MT_PARAM, P_ang_solder_park, false },
   { "Wi. Niederh. auf",   MT_PARAM, P_ang_hd_up, false },
   { "Wi. Niederh. ab",    MT_PARAM, P_ang_hd_down, false },
+  { "Wi. Niederh. park",  MT_PARAM, P_ang_hd_park, false },
 };
 static const MenuEintrag MENU_REINIG[] = {
   { "<< Zurueck",         MT_ZURUECK, 0, false },
@@ -107,8 +113,8 @@ static uint32_t s_tBestaetigen = 0;
 static uint32_t s_tAktiv = 0;
 static uint32_t s_tDrehen = 0;
 
-static bool istWinkelParam(int idx) { return idx >= P_ang_flux_up && idx <= P_ang_hd_down; }
-static uint8_t winkelWerkzeug(int idx) { return (uint8_t)((idx - P_ang_flux_up) / 2); }
+static bool istWinkelParam(int idx) { return idx >= P_ang_flux_up && idx <= P_ang_hd_park; }
+static uint8_t winkelWerkzeug(int idx) { return (uint8_t)((idx - P_ang_flux_up) / 3); }
 
 static const MenuEintrag& aktuellerEintrag() { return MENUS[s_menu].e[s_idx]; }
 
@@ -195,7 +201,10 @@ static void tasteBetaetigt() {
     }
     case MT_WERKZEUG:
       if (werkzeuge.istUnten(e.arg)) werkzeuge.heben(e.arg);
+      else if (e.arg == W_NIEDER && P.hd_enabled < 0.5f) maschineMeldung("Niederh. abgeschaltet");
       else werkzeuge.senken(e.arg);
+      break;
+    case MT_ZAEHLER:                                     // nur Anzeige
       break;
     case MT_AKTION:
       if (e.bestaetigen && !s_bestaetigen) { s_bestaetigen = true; s_tBestaetigen = millis(); }
@@ -246,7 +255,10 @@ static void zeile4Text(char* buf, size_t n) {
       snprintf(buf, n, "%s: %s", e.text, w);
       break;
     case MT_WERKZEUG:
-      snprintf(buf, n, "%s [%s]", e.text, werkzeuge.istUnten(e.arg) ? "ab" : "auf");
+      snprintf(buf, n, "%s [%s]", e.text, werkzeuge.zustandText(e.arg));
+      break;
+    case MT_ZAEHLER:
+      snprintf(buf, n, "Zaehler: %lu Laeufe", (unsigned long)zaehlerLaeufe());
       break;
     case MT_UNTER:
       snprintf(buf, n, "%s >", e.text);
@@ -273,9 +285,9 @@ static void zeichne() {
   // Zeile 3: Werkzeuge + Temperatur (kleinere Schrift, damit alles passt)
   u8g2.setFont(u8g2_font_5x8_tr);
   snprintf(buf, sizeof(buf), "F:%s L:%s N:%s T:%s",
-           werkzeuge.istUnten(W_FLUSS) ? "ab" : "auf",
-           werkzeuge.istUnten(W_LOETEN) ? "ab" : "auf",
-           werkzeuge.istUnten(W_NIEDER) ? "ab" : "auf",
+           werkzeuge.zustandText(W_FLUSS),
+           werkzeuge.zustandText(W_LOETEN),
+           werkzeuge.zustandText(W_NIEDER),
            maschineTempOk() ? "OK" : "--");
   u8g2.drawStr(0, 43, buf);
 
