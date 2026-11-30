@@ -43,8 +43,8 @@ mu_bar = 0.35           # Reibung Walze/verzinntes Ribbon (mit Flussmittel, teil
 mu_felt = 0.5           # Filz auf Zelle - Annahme
 mu_bed = 0.15           # Zelle/Ribbon auf PTFE-Glasgewebe - Annahme (ungünstig)
 F_bar = 8.0             # Anpresskraft Loetwalze gesamt [N]
-F_felt = 3.0            # Flussmittelmodul gesamt [N]
-F_hd = 10.0             # Niederhalter gesamt (10 x 1 N) [N]
+F_felt = 6.4            # Flussmittelmodul gesamt [N] (Rev B: Alu-Tank, ohne Feder)
+F_hd = 0.0              # Niederhalter (Rev B: entfaellt im ersten Prototyp)
 c_roll = 0.02           # Rollwiderstandsbeiwert Niederhalterrollen
 
 # Portal / Antrieb

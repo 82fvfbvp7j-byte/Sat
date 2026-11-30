@@ -558,7 +558,8 @@ BAR = F("NLM-401", "Loetwalze (Stegwalze) Kupfer", "fert", "CuTeP CW118C (Varian
         notes="10 Lotstege Ø32 x 8, KALT-Teilung 17.895 (warm 18.00 bei 370 degC, Festpunkt vordere Schelle). "
               "Grundkoerper Ø26 (Freistich 3 mm, NICHT verzinnen). Heizpatronenbohrung Ø12.5 H7 (Istmass Patrone) "
               "x 221 von +Y, Ausdrueckbohrung Ø5 von -Y. TC-Bohrung radial Ø3.1 bei Y -115 (3 Uhr) bis r = 4. PE: "
-              "Helicoil M4 Edelstahl in Stirnseite vorn (r = 8, 9 Uhr). Keine tragenden Gewinde im Kupfer.",
+              "Helicoil M4 Edelstahl in Stirnseite vorn (r = 8, 9 Uhr): Bohrung Ø4.2 = Kernloch HELICOIL M4 (Sondergewindebohrer), "
+              "NICHT M5. Keine tragenden Gewinde im Kupfer.",
         dims=["Ø32/Ø26 x 240", "Stege 10x Ø32 x 8, kalt Teilung 17.895", "Ø12.5 H7 x 221", "Ø5 Ausdrueckbohrung",
               "Rz <= 6.3 auf Stegen"])
 

@@ -30,17 +30,17 @@ Erzeugt mit `docs/calc/auslegung.py`. Alle Werte sind Abschaetzungen fuer die Ko
 | Groesse | Wert | Einheit | Bemerkung |
 |---|---|---|---|
 | Kraft je Ribbon Loetwalze | 0.80 | N |  |
-| Schleppkraft Werkzeuge auf String | 4.5 | N |  |
-| Haftreibung String/Bett unter den Werkzeugen | 3.1 | N | mu_Bett=0.15 |
-| Sicherheit gegen Rutschen ohne Klemmung | 0.70 | - | <1.5 -> Stringklemme erforderlich |
-| Zugkraft je Ribbon an der Klemmung (worst case) | 0.45 | N | unkritisch |
+| Schleppkraft Werkzeuge auf String | 6.0 | N |  |
+| Haftreibung String/Bett unter den Werkzeugen | 2.2 | N | mu_Bett=0.15 |
+| Sicherheit gegen Rutschen ohne Klemmung | 0.36 | - | <1.5 -> Stringklemme erforderlich |
+| Zugkraft je Ribbon an der Klemmung (worst case) | 0.60 | N | unkritisch |
 
 ## 3 Vorschubantrieb
 
 | Groesse | Wert | Einheit | Bemerkung |
 |---|---|---|---|
-| Vorschubkraft (Prozess + Rollen + Beschl.) | 8.9 | N |  |
-| erforderl. Motormoment | 0.057 | Nm | Sicherheit 8x ggue. 0.45 Nm |
+| Vorschubkraft (Prozess + Rollen + Beschl.) | 10.4 | N |  |
+| erforderl. Motormoment | 0.066 | Nm | Sicherheit 7x ggue. 0.45 Nm |
 | Riemensteifigkeit worst case | 5.9 | N/mm |  |
 | Eigenfrequenz Portal am Riemen | 4.6 | Hz |  |
 | Positionsversatz bei Lastsprung 5 N | 0.84 | mm | fuer Prozess unkritisch |
@@ -94,7 +94,11 @@ Folgerung: Federwege > ~40 mm passen nicht in die Hubeinheit (Federlaenge ~80 mm
 
 | Modul | Feder | Einstellung |
 |---|---|---|
-| Lötmodul | Zugfeder L0 45–50 mm inkl. Ösen, Ø 9–10, R ≈ 0,3 N/mm, zul. Federweg ≥ 50 mm (F_max ≥ 16 N). Alternativ zwei Federn 0,15–0,2 N/mm parallel | Rändelmutter Augenschraube: 8 N Anpresskraft ≈ 35 mm Federweg (≈ 10,5 N Federkraft) |
-| Flussmittelmodul | **ohne Feder** (Federbrücke vorhanden, Feder nachrüstbar) | Eigengewicht 6,4 N → 0,64 N je Docht. Wenn die Dochte zu stark schleppen: Feder wie Lötmodul mit ≈ 4 N |
+| Lötmodul | 2 Zugfedern parallel (je RS PRO L 44,6 / AD 9 / 0,19 N/mm, zusammen ≈ 0,38 N/mm) oder eine Feder L0 45–50, R ≈ 0,3–0,4 N/mm, F_max ≥ 16 N | Rändelmutter Augenschraube: 8 N Anpresskraft ≈ 10,5 N Federkraft (≈ 28 mm Federweg bei 0,38 N/mm) |
+| Flussmittelmodul | **ohne Feder** (Federbrücke vorhanden, Feder nachrüstbar) | Eigengewicht 6,4 N → 0,64 N je Docht. Wenn die Dochte zu stark schleppen: Feder mit ≈ 4 N |
 
 Hinweis: Der Tiefenanschlag begrenzt nur die Abwärtsbewegung (Schutz des Betts ohne String). Die Anpresskraft eines aufliegenden Moduls ist immer Gewicht minus Federkraft. Mit der MGN12-Wälzführung ist die Reibhysterese vernachlässigbar (< 0,2 N).
+
+### Stringklemmung (Rev B)
+
+Schleppkraft ≈ 6 N (Walze 2,8 N + Dochte 3,2 N), Haftreibung unter den Werkzeugen ≈ 2,2 N → Klemmleiste zwingend. Ziel-Auszugskraft der Klemmleiste ≥ 10 N (Prüfung mit Federwaage in der Inbetriebnahme). Zugkraft je Ribbon ≈ 0,6 N, unkritisch.
