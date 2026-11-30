@@ -94,7 +94,7 @@ def sheet1(total=4):
     s.ln([(nx, 106), (222, 106)], BL, 1.2); s.dot(nx, 106, BL)
 
     # A1
-    a1 = s.dev(222, 190, 262, 242, "-A1", "PID Lötbalken\nOmron E5CC-QX2ASM-800\nTyp K · SP 370 °C",
+    a1 = s.dev(222, 190, 262, 242, "-A1", "PID Lötwalze\nOmron E5CC-QX2ASM-800\nTyp K · SP 370 °C",
                ports=[("L", "L", 236, "L (1)"), ("N", "L", 200, "N (2)"),
                       ("O1", "R", 205, "OUT1 +"), ("O2", "R", 198, "OUT1 −"),
                       ("AL1", "B", 230, "AL1"), ("AL2", "B", 238, "AL2"),
@@ -163,7 +163,7 @@ def sheet1(total=4):
     s.t(hx + 3, 144, "W5: Silikon 3G1,0 (Schleppkette)", 4.6, "left")
     s.term(hx, 130, "X4:1", 3.5, 0, "left")
     s.ln([(hx, 130), (hx, 122)], BR, 1.4)
-    s.dev(290, 95, 310, 122, "-E1", "500 W\nHeizpatrone", ty=117, tsize=7.0, ssize=5.0)
+    s.dev(290, 95, 310, 122, "-E1", "800 W\nHeizpatrone", ty=117, tsize=7.0, ssize=5.0)
     s.ln([(hx, 95), (hx, 88)], BL, 1.4)
     s.term(hx, 88, "X4:2", 3.5, 0, "left")
     s.ln([(hx, 88), (hx, yNb)], BL, 1.4)
@@ -175,8 +175,8 @@ def sheet1(total=4):
     s.term(322, 76, "X1:22", 3.5, 0, "left")
     s.dot(322, yPb, GN)
     s.t(304.5, 108.5, "PE", 5, "left")
-    s.t(302, 79.5, "Lötbalken-Körper\n(Kontakt blank/Zahnscheibe)", 4.6, "right", va="center") if False else None
-    s.t(320.5, 96, "PE Lötbalken\n+ Portal (W6)", 4.8, "right", "center") if False else None
+    s.t(302, 79.5, "Lötwalze-Körper\n(Kontakt blank/Zahnscheibe)", 4.6, "right", va="center") if False else None
+    s.t(320.5, 96, "PE Lötwalze\n+ Portal (W6)", 4.8, "right", "center") if False else None
 
     # ---- Heizbettkreis (optional) ----
     bx = 372

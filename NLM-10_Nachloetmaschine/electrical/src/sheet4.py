@@ -71,13 +71,13 @@ def sheet4(total=4):
     box(294, 224, 312, 262, "", fill="#ffffff")
     s.t(303, 243, "-X4 Klemmkasten\n(Keramikklemmen)", 5.0, w="bold", rot=90)
     box(316, 224, 346, 240, "-M2/-M3/-M4", "3 Servos", fill="#ffffff", tsize=4.9, ssize=4.6)
-    box(316, 243, 346, 263, "-E1 500 W", "Lötbalken (PE)\n+ -B3 TC Typ K", fill="#ffffff", tsize=4.9, ssize=4.4)
+    box(316, 243, 346, 263, "-E1 800 W", "Lötwalze (PE)\n+ -B3 TC Typ K", fill="#ffffff", tsize=4.9, ssize=4.4)
     s.t(320, 276.0, "", 4)
     s.t(352, 218.5, "POM-Laufrollen\n(elektrisch isolierend)", 4.6, "left", c=RD)
     # PE-Konzept
     s.rect(356, 224, 408, 266, fill="#f4fbf4", ls="--", lw=0.8, c=GN)
     s.t(358, 262.5, "PE-Konzept", 5.8, "left", w="bold", c=GN)
-    s.t(358, 259, "Rahmen ↔ PE-Schiene (W14)\nPortalbleche ↔ PE nur über\nW6 (POM isoliert!)\nLötbalken ↔ -X4:3 (W5)\nHeizbettplatte ↔ W15\nJeder Metallteil explizit\nan PE anschließen", 4.5, "left", "top")
+    s.t(358, 259, "Rahmen ↔ PE-Schiene (W14)\nPortalbleche ↔ PE nur über\nW6 (POM isoliert!)\nLötwalze ↔ -X4:3 (W5)\nHeizbettplatte ↔ W15\nJeder Metallteil explizit\nan PE anschließen", 4.5, "left", "top")
 
     # Schleppkette
     s.rect(225, 222, 290, 250, fill="#f0f0f0", ls="--", lw=0.8, c=GY)

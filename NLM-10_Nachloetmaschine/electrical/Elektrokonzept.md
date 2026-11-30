@@ -6,7 +6,7 @@ Zugehörige Unterlagen: `NLM10_Schaltplan.pdf` (4 Blätter, A3 quer), Einzelblä
 
 | Blatt | Inhalt |
 |---|---|
-| 1/4 | 230-V-Leistungskreise (Einspeisung, Heizkreis Lötbalken, Option Heizbett / Heißluft, Netzteile, PID-Versorgung) |
+| 1/4 | 230-V-Leistungskreise (Einspeisung, Heizkreis Lötwalze, Option Heizbett / Heißluft, Netzteile, PID-Versorgung) |
 | 2/4 | 24-V-Steuer- und Sicherheitskreis (NOT-HALT, -K1 Heizungsfreigabe, -K2 Antriebsfreigabe, ESTOP_OK, TEMP_OK, -G2) |
 | 3/4 | ESP32 (-A3), TMC2209 (-A4), Motor, Servos, Taster/Geber, OLED, Pull-ups |
 | 4/4 | Übersicht/Blockschaltbild: Schaltschrank, Bedienfeld, Portal-Klemmkasten, Schleppkette, Leitungen, PE-Konzept |
@@ -15,7 +15,7 @@ Zugehörige Unterlagen: `NLM10_Schaltplan.pdf` (4 Blätter, A3 quer), Einzelblä
 
 ## 1 Konzeptbeschreibung
 
-Die NLM-10 fährt einen Portalwagen (V-Rollen aus POM, Zahnriemen, NEMA17-Schrittmotor) entlang eines 2 m langen Aluminium-Profilrahmens. Auf dem Wagen sitzt der Lötbalken (Stahlbalken mit Heizpatrone 230 V / 500 W, 370 °C, Thermoelement Typ K) und drei Hobby-Servos für die Werkzeugmodule Flux, Lot und Niederhalter.
+Die NLM-10 fährt einen Portalwagen (V-Rollen aus POM, Zahnriemen, NEMA17-Schrittmotor) entlang eines 2 m langen Aluminium-Profilrahmens. Auf dem Wagen sitzt der Lötwalze (Kupfer-Stegwalze mit Heizpatrone Ø12,5 × 200, 230 V / 800 W, 370 °C, Thermoelement Typ K) und drei Hobby-Servos für die Werkzeugmodule Flux, Lot und Niederhalter.
 
 **Aufteilung**
 
@@ -28,8 +28,8 @@ Die NLM-10 fährt einen Portalwagen (V-Rollen aus POM, Zahnriemen, NEMA17-Schrit
 
 * Netz 230 V AC (1~ N PE, Schuko 16 A) → `-X0` → `-Q1` (Hauptschalter 2-polig, abschließbar) → `-F1` (RCBO C16, 30 mA) → Verteilung `-X1`.
 * `-F2` (2 A T) → `-G1` (24 V DC / 150 W, Mean Well HDR-150-24).
-* `-F5` (1 A T) → Versorgung der PID-Regler `-A1` (Lötbalken) und `-A2` (Heizbett, optional).
-* Heizkreis Lötbalken: L → `-F3` (6,3 A T) → `-K1` Pol 1 → `-U1` (SSR, Lastseite) → `-E1` (Heizpatrone 500 W) → N. PE von `-E1`/Lötbalkenkörper an PE.
+* `-F5` (1 A T) → Versorgung der PID-Regler `-A1` (Lötwalze) und `-A2` (Heizbett, optional).
+* Heizkreis Lötwalze: L → `-F3` (6,3 A T) → `-K1` Pol 1 → `-U1` (SSR, Lastseite) → `-E1` (Heizpatrone 800 W) → N. PE von `-E1`/Lötwalzekörper an PE.
 * Option Heizbett: L → `-F4` (6,3 A T) → `-K1` Pol 2 → `-U2` (SSR) → `-F6` (Bimetall-Thermostat 130 °C, Öffner) → `-E2` (4 × 250 W parallel) → N.
 * Alternative Heißluft: `-K1` Pol 2 schaltet statt des Heizbetts eine Steckdose `-X5` für bis zu 3 Heißluftstationen (je bis 700 W); `-F4` ist dann ein Leitungsschutzschalter 16 A. **Heizbett oder Heißluft – nie beides gleichzeitig** (Leistung, Pol 2 und -F4 sind nur für eine Variante ausgelegt).
 * `-H1` (Leuchtmelder „Heizung aktiv“) liegt parallel hinter `-K1` Pol 1.
@@ -70,29 +70,29 @@ GPIO34/35/36/39 sind reine Eingänge ohne internen Pull-up, daher die externen 1
 ### 2.2 Übertemperaturschutz unabhängig vom SSR
 * Der PID-Regler `-A1` führt zwei Alarmausgänge. **AL1** (absolute Obergrenze **420 °C** plus Fühlerbruch) liegt als Schließer in der Haltekette von `-K1`. Er ist als „öffnet im Alarm“ zu konfigurieren (Relais im Normalbetrieb angezogen, daher fällt es auch bei Ausfall der Reglerversorgung ab).
 * Ein im Durchlasszustand ausgefallenes SSR (Standardfehlerbild: Kurzschluss) kann den Regler nicht mehr abschalten. Die Temperatur steigt, AL1 öffnet bei 420 °C, `-K1` fällt ab und unterbricht den Heizkreis **vor** dem SSR (Kontakt `-K1` Pol 1 liegt zwischen `-F3` und `-U1`). Der Schutz ist damit unabhängig von SSR-Ausfall, Firmware und Regelalgorithmus.
-* **Restrisiko:** Fällt der Regler selbst so aus, dass er weder regelt noch AL1 öffnet (z. B. Firmware-Hänger mit weiter geschlossenem Alarmrelais), greift nur noch der Hauptschalter/NOT-HALT. Empfehlung: zusätzlich einen vom Regler unabhängigen Übertemperaturschutz am Lötbalken (Temperatursicherung/STB, z. B. 450 °C, in Reihe in der L-Zuleitung der Heizpatrone, Auslösung irreversibel oder mit Handrückstellung). Für das Heizbett ist dies bereits durch `-F6` (130 °C, in Reihe mit `-E2`) umgesetzt.
+* **Restrisiko:** Fällt der Regler selbst so aus, dass er weder regelt noch AL1 öffnet (z. B. Firmware-Hänger mit weiter geschlossenem Alarmrelais), greift nur noch der Hauptschalter/NOT-HALT. Empfehlung: zusätzlich einen vom Regler unabhängigen Übertemperaturschutz am Lötwalze (Temperatursicherung/STB, z. B. 450 °C, in Reihe in der L-Zuleitung der Heizpatrone, Auslösung irreversibel oder mit Handrückstellung). Für das Heizbett ist dies bereits durch `-F6` (130 °C, in Reihe mit `-E2`) umgesetzt.
 * Zweite Alarmfunktion AL2 (Band ±10 K) ist reine Betriebsmeldung (TEMP_OK) und keine Sicherheitsfunktion.
 
 ### 2.3 Begründung: 5-V-Servoversorgung nicht über NOT-HALT
-`-G2` bleibt nach NOT-HALT versorgt (nur Hauptschalter `-Q1` trennt alles). Grund: Die Servos halten die Werkzeugmodule; nach NOT-HALT ist der heiße Lötbalken (bis 370 °C) noch am Produkt (Solarzellen-String). Die Firmware kann – solange der ESP32 läuft – die Servos ansteuern und den Balken abheben. Die Servokräfte sind klein (Hobby-Servos, Hebelarm klein), eine Quetsch- oder Schergefahr entsteht nicht in sicherheitsrelevanter Größenordnung. Die gefährliche Energie (Heizung 230 V, Schrittmotor 24 V) ist abgeschaltet. Dies ist eine bewusste Entwurfsentscheidung und in der Risikobeurteilung zu dokumentieren; sie ist hinfällig, wenn Servomodule mit größeren Kräften verwendet werden.
+`-G2` bleibt nach NOT-HALT versorgt (nur Hauptschalter `-Q1` trennt alles). Grund: Die Servos halten die Werkzeugmodule; nach NOT-HALT ist der heiße Lötwalze (bis 370 °C) noch am Produkt (Solarzellen-String). Die Firmware kann – solange der ESP32 läuft – die Servos ansteuern und den Balken abheben. Die Servokräfte sind klein (Hobby-Servos, Hebelarm klein), eine Quetsch- oder Schergefahr entsteht nicht in sicherheitsrelevanter Größenordnung. Die gefährliche Energie (Heizung 230 V, Schrittmotor 24 V) ist abgeschaltet. Dies ist eine bewusste Entwurfsentscheidung und in der Risikobeurteilung zu dokumentieren; sie ist hinfällig, wenn Servomodule mit größeren Kräften verwendet werden.
 
 ### 2.4 Fehlerstromschutz (RCD)
 `-F1` ist ein RCBO (1P+N, C16, 30 mA, Typ A empfohlen wegen der Gleichanteile von Netzteilen und SSR; Typ F/B nur bei Bedarf). 30 mA schützt auch den Bediener bei Berühren der PE-gebundenen Metallteile gegen Isolationsfehler der Heizpatrone. Hinweis: Entstörkondensatoren der Netzteile sowie SSR-Leckströme (typ. 1–10 mA) addieren sich; bei Fehlauslösungen Ableitströme messen.
 
 ### 2.5 PE-Konzept inklusive POM-Rollen-Problem
-* **Alle** berührbaren Metallteile werden explizit mit dem Schutzleiter verbunden: Schaltschrankgehäuse bzw. Montageplatte, Kühlkörper der SSR, Bedienfeldblende (falls Metall), Alu-Profilrahmen, Portalwagenplatten, Lötbalken (Heizpatrone) und Heizbettplatte.
+* **Alle** berührbaren Metallteile werden explizit mit dem Schutzleiter verbunden: Schaltschrankgehäuse bzw. Montageplatte, Kühlkörper der SSR, Bedienfeldblende (falls Metall), Alu-Profilrahmen, Portalwagenplatten, Lötwalze (Heizpatrone) und Heizbettplatte.
 * **POM-Laufrollen sind elektrisch isolierend.** Der Portalwagen hat daher über Rollen/Schienen keinerlei PE-Verbindung. Er wird deshalb über einen eigenen, flexiblen **PE-Ausgleichsleiter** (W6, 1 × 2,5 mm² grün-gelb, hochflexibel, in der Schleppkette) an `-X4:4` und den PE-Punkt `-X1:13` angeschlossen. Die Heizerleitung W5 führt zusätzlich einen PE-Leiter (`-X4:3`); beide PE-Klemmen im Klemmkasten sind gebrückt (Redundanz).
 * Der Rahmen wird über W14 (1 × 4 mm² grün-gelb, Ringkabelschuh, Zahnscheibe) an `-X1:12` angeschlossen. Eloxierte Alu-Profile isolieren: Anschlusspunkt blank machen oder Kontaktscheibe/Schneidmutter verwenden; Rahmenteile untereinander durch Zahnscheiben/Verbindungsleitung überbrücken.
-* Lötbalken: PE über Ring-/Gabelkabelschuh unmittelbar am Balkenkörper (nicht über die Heizpatrone allein); Durchgang vom Balken bis `-X1` PE messen.
+* Lötwalze: PE über Ring-/Gabelkabelschuh unmittelbar am Balkenkörper (nicht über die Heizpatrone allein); Durchgang vom Balken bis `-X1` PE messen.
 * Thermoelement: ungeerdet (isoliertes Mantelthermoelement) einbauen oder Isolation Messstelle/Balken sicherstellen; Eingangs-Potentialtrennung des Reglers laut Herstellerangabe prüfen.
 * Im Klemmkasten -X4 sind 230-V-Klemmen (keramisch, Kriech-/Luftstrecken beachten) räumlich von den Kleinspannungsklemmen (Servo, TC) getrennt (Trennsteg/≥ 6 mm); Deckel mit Berührschutz, Zugentlastungen an allen Leitungen.
 
 ### 2.6 Restrisiken
 | Restrisiko | Maßnahme / Hinweis |
 |---|---|
-| Heiße Oberflächen (Lötbalken 370 °C, Heizbett, Heißluftdüsen) | Warnkennzeichnung (heiße Oberfläche), Abkühlzeit abwarten; Abdeckung/Schutzhaube prüfen |
+| Heiße Oberflächen (Lötwalze 370 °C, Heizbett, Heißluftdüsen) | Warnkennzeichnung (heiße Oberfläche), Abkühlzeit abwarten; Abdeckung/Schutzhaube prüfen |
 | Verbrennungsgefahr beim Zugriff nach NOT-HALT (Balken bleibt heiß) | Servo-Abheben nach NOT-HALT (siehe 2.3); Restwärmeanzeige am Regler; Unterweisung |
-| Lot-/Flussmitteldämpfe | **Absaugung dringend empfohlen** (Punktabsaugung am Lötbalken, Aktivkohle/HEPA-Filter), Arbeitsplatzbewertung |
+| Lot-/Flussmitteldämpfe | **Absaugung dringend empfohlen** (Punktabsaugung am Lötwalze, Aktivkohle/HEPA-Filter), Arbeitsplatzbewertung |
 | Einzugs-/Quetschstellen Portal/Riemen | mechanische Risikobeurteilung (nicht Teil dieses Dokuments), Endschalter, Not-Halt erreichbar |
 | Berühren 230-V-Teile bei geöffnetem Schrank / Klemmkasten | Berührschutz, Abdeckungen, Schloss/Werkzeug zum Öffnen, `-Q1` abschließbar |
 | Single-Channel-Auslegung pro Funktion (Heizen: Kanal 1/-K1; Antrieb: Kanal 2/-K2; keine Rückführung/Überwachung der Kontakte) | Für höhere Anforderungen nach EN ISO 13849-1 Kategorie/PL ermitteln, ggf. Sicherheitsrelais mit Rückführkreis |
@@ -108,7 +108,7 @@ GPIO34/35/36/39 sind reine Eingänge ohne internen Pull-up, daher die externen 1
 
 | Verbraucher | Leistung | Strom bei 230 V | Basis | Option Heizbett | Option Heißluft |
 |---|---|---|---|---|---|
-| `-E1` Heizpatrone Lötbalken | 500 W | 2,17 A | x | x | x |
+| `-E1` Heizpatrone Lötwalze | 800 W | 3,48 A | x | x | x |
 | Steuerung (G1 ≈ 60 W DC → ≈ 70 W AC, G2 im G1-Strom enthalten, A1 ≈ 5 VA, K1/K2/H1) | ≈ 90 W | ≈ 0,4 A | x | x | x |
 | `-E2` Heizmatten 4 × 250 W | 1000 W | 4,35 A | – | x | – |
 | 3 Heißluftstationen à ≤ 700 W | 2100 W | 9,13 A | – | – | x |
@@ -139,7 +139,7 @@ Alle Varianten bleiben unter 16 A / 3,68 kW (Netzstecker, `-F1` C16, `-Q1`, Netz
 | -Q1 | Hauptschalter 2-polig, abschließbar | ≥ 20 A, trennt L und N |
 | -F1 | RCBO 1P+N, C16, 30 mA | Typ A, Schaltvermögen ≥ 6 kA |
 | -F2 | Feinsicherung 2 A T | Eingang -G1 |
-| -F3 | Feinsicherung 6,3 A T | Heizkreis Lötbalken |
+| -F3 | Feinsicherung 6,3 A T | Heizkreis Lötwalze |
 | -F4 | Feinsicherung 6,3 A T (Heizbett) oder LS-Schalter B16 (Heißluft) | Variante A / B |
 | -F5 | Feinsicherung 1 A T | Versorgung -A1/-A2 |
 | -F6 | Bimetall-Thermostat 130 °C, Öffner, ≥ 10 A / 250 V | in Reihe zu -E2 (Heizbett), auf Bettplatte |
@@ -148,19 +148,19 @@ Alle Varianten bleiben unter 16 A / 3,68 kW (Netzstecker, `-F1` C16, `-Q1`, Netz
 | -F9 | Sicherung 5 A T | 5-V-Zweig (ESP32 + Servos) |
 | -G1 | Netzteil 24 V DC / 150 W | Mean Well HDR-150-24 |
 | -G2 | DC/DC 24 V → 5 V, 10 A | Mean Well DDR-60G-5 |
-| -K1 | Installationsschütz 2 S + Hilfskontakt 1 S, Spule 24 V DC, ≥ 16 A AC-1 | Heizungsfreigabe; Pol 1 Lötbalken, Pol 2 Heizbett/-X5, Hilfskontakt 13/14 Selbsthaltung |
+| -K1 | Installationsschütz 2 S + Hilfskontakt 1 S, Spule 24 V DC, ≥ 16 A AC-1 | Heizungsfreigabe; Pol 1 Lötwalze, Pol 2 Heizbett/-X5, Hilfskontakt 13/14 Selbsthaltung |
 | -K2 | Relais 24 V DC, 2 Schließer (13/14, 23/24), zwangsgeführt empfohlen | „Antrieb frei“ |
 | -D1, -D2 | Freilaufdioden 1N4007 | parallel zu -K1/-K2-Spule |
-| -U1 | Halbleiterrelais 25 A, Last 24–280 VAC, Eingang 4–32 VDC | Heizpatrone Lötbalken, auf Kühlkörper |
+| -U1 | Halbleiterrelais 25 A, Last 24–280 VAC, Eingang 4–32 VDC | Heizpatrone Lötwalze, auf Kühlkörper |
 | -U2 | Halbleiterrelais 25 A | Heizbett (optional), gemeinsamer Kühlkörper |
 | -A1 | PID-Regler Omron E5CC-QX2ASM-800 | TC-Eingang, SSR-Ausgang, AL1/AL2 |
 | -A2 | PID-Regler (gleicher Typ), optional | Heizbett |
 | -A3 | ESP32-DevKitC | 3,3 V Logik |
 | -A4 | Schrittmotortreiber TMC2209 | Modul, VIO 3,3 V |
 | -B1 / -B2 | Endschalter HOME / END | Öffner (Mikroschalter), Anschlüsse GND/Signal |
-| -B3 | Thermoelement Typ K im Lötbalken | ungeerdet; IEC-Farbcode + grün / − weiß |
+| -B3 | Thermoelement Typ K im Lötwalze | ungeerdet; IEC-Farbcode + grün / − weiß |
 | -B4 | Thermoelement Typ K Heizbett (optional) | |
-| -E1 | Heizpatrone 230 V / 500 W | im Lötbalken, Balkenkörper an PE |
+| -E1 | Heizpatrone 230 V / 800 W (RS 374-2460, Ø12,5 × 200) | im Lötwalze, Balkenkörper an PE |
 | -E2 | Silikon-Heizmatten 4 × 250 W, parallel (optional) | |
 | -H1 | LED-Leuchtmelder 230 V „Heizung aktiv“ | Bedienfeld |
 | -M1 | Schrittmotor NEMA17 | Spulen A1/A2 und B1/B2 |
@@ -200,9 +200,9 @@ Alle Varianten bleiben unter 16 A / 3,68 kW (Netzstecker, `-F1` C16, `-Q1`, Netz
 | 13 ● | PE Portal | W6 (1 × 2,5 mm²) → -X4:4 | grün-gelb |
 | 14 ● | PE -G1 / -G2 / Bedienfeldgehäuse | | grün-gelb |
 | 15 ● | PE Reserve | | |
-| 20 | L' Lötbalken (nach -U1) | W5 braun → -X4:1 | 1,0 mm² |
-| 21 | N Lötbalken | W5 blau → -X4:2 | 1,0 mm² |
-| 22 ● | PE Lötbalken | W5 grün-gelb → -X4:3 | 1,0 mm² |
+| 20 | L' Lötwalze (nach -U1) | W5 braun → -X4:1 | 1,0 mm² |
+| 21 | N Lötwalze | W5 blau → -X4:2 | 1,0 mm² |
+| 22 ● | PE Lötwalze | W5 grün-gelb → -X4:3 | 1,0 mm² |
 | 23 | L' Heizbett (nach -U2), Option | W15 braun | 1,0 mm² |
 | 24 | N Heizbett, Option | W15 blau | 1,0 mm² |
 | 25 ● | PE Heizbett, Option | W15 grün-gelb | 1,0 mm² |
@@ -258,7 +258,7 @@ Thermoleitung W7 (Typ K) wird ohne Klemmenzwischenstufe direkt an `-A1` (TC+/TC�
 |---|---|---|
 | 1 | L' Heizpatrone (Keramik) | W5 braun → -E1 |
 | 2 | N Heizpatrone (Keramik) | W5 blau → -E1 |
-| 3 ● | PE Lötbalken | W5 grün-gelb → Balkenkörper |
+| 3 ● | PE Lötwalze | W5 grün-gelb → Balkenkörper |
 | 4 ● | PE Portalbleche | W6 → Wagenplatten (mit 3 gebrückt) |
 | 5 | TC+ (grün) | W7 → -B3 (Thermo-Buchse Typ K) |
 | 6 | TC− (weiß) | W7 → -B3 |
@@ -300,10 +300,10 @@ Spannungsabfall Servoleitung (3 × 0,5 mm², 3,5 m hin/zurück ≈ 0,25 Ω): ≈
 
 ## 7 SSR-Kühlkörper-Dimensionierung
 
-* `-U1`: Laststrom `I = P / U = 500 W / 230 V = 2,17 A`. Durchlassverlust ≈ `1,5 V × 2,17 A ≈ 3,3 W`.
+* `-U1`: Laststrom `I = P / U = 800 W / 230 V = 3,48 A`. Durchlassverlust ≈ `1,5 V × 3,48 A ≈ 5,2 W`.
 * `-U2` (Option): `I = 1000 W / 230 V = 4,35 A`, Verlust ≈ `1,5 V × 4,35 A ≈ 6,5 W`. Beide zusammen ≈ 9,8 W.
 * Annahme: Schaltschrank-Innentemperatur 45 °C, zulässige Gehäuse-/Bodenplattentemperatur des SSR mit Reserve 80 °C → ΔT = 35 K.
-  * nur `-U1`: `R_th,ges ≤ 35 K / 3,3 W ≈ 10,6 K/W`, abzüglich Übergang SSR–Kühlkörper (Wärmeleitpaste ≈ 0,2 K/W) → Kühlkörper ≤ ≈ 10 K/W.
+  * nur `-U1`: `R_th,ges ≤ 35 K / 5,2 W ≈ 6,7 K/W`, abzüglich Übergang SSR–Kühlkörper (Wärmeleitpaste ≈ 0,2 K/W) → Kühlkörper ≤ ≈ 6,5 K/W (gewählter Crydom HS501DR: ca. 1,5 K/W – ausreichend).
   * `-U1` + `-U2` auf gemeinsamem Kühlkörper: `35 K / 9,8 W ≈ 3,6 K/W` → Kühlkörper ≤ ≈ 3,3 K/W.
 * **Empfehlung:** Kühlkörper ≤ 2,5 K/W (z. B. Profil ≈ 100 × 80 mm mit Rippen, senkrecht montiert, freie Konvektion; ggf. kleiner Lüfter), mit Wärmeleitpaste, Anzugsmoment lt. Datenblatt, Kühlkörper an PE. Die 25-A-Typen sind weit überdimensioniert (Reserve für Lastkurzschluss-Anlauf, Verschleiß); SSR-Datenblatt mit Derating-Kurve gegenprüfen.
 * Das SSR (Nullspannungsschalter) erzeugt im Betrieb Oberschwingungen im Burst-Mode; Steuerperiode ≈ 2 s (siehe 8).
@@ -326,7 +326,7 @@ Spannungsabfall Servoleitung (3 × 0,5 mm², 3,5 m hin/zurück ≈ 0,25 Ω): ≈
 | Alarm 2 (AL2) | Typ **Abweichungsband** (Deviation range) ±**10 K** um SP; der Kontakt (Schließer) muss **innerhalb** des Bandes geschlossen sein (je nach Typ „Upper/Lower limit range“ mit „schließt im Alarm“ bzw. „Upper/Lower limit“ mit „öffnet im Alarm“ – nach Handbuch wählen), Standby-Sequenz aktiv (kein TEMP_OK vor erstem Erreichen) |
 | Sensorfehlerverhalten | Stellgröße bei Fühlerbruch auf 0 % (MV at error) |
 
-**Autotuning-Ablauf (Lötbalken)**
+**Autotuning-Ablauf (Lötwalze)**
 1. Mechanik fertig montiert (Balken in Betriebslage, Haube/Absaugung wie später), Umgebung ruhig, SP = 370 °C.
 2. Hauptschalter ein, `-S1` drücken (Heizung frei, `-K1` angezogen), Regler im Run-Mode.
 3. Autotuning starten („AT Execute“; bei kleinen Massen bevorzugt „40 % AT“ bzw. 100 % AT laut Handbuch), dabei Balken nicht berühren/verändern, Überschwinger beobachten (AL1 bei 420 °C bleibt als Hardwaregrenze aktiv).
@@ -340,7 +340,7 @@ Spannungsabfall Servoleitung (3 × 0,5 mm², 3,5 m hin/zurück ≈ 0,25 Ω): ≈
 Nur durch Elektrofachkraft; Prüfmittel und Verfahren nach DIN VDE 0100-600, DIN EN 60204-1 (Abschn. 18) bzw. DIN EN 50699 / VDE 0701-0702 anwenden; Messwerte protokollieren.
 
 1. **Sichtprüfung:** Verdrahtung gegen Schaltplan, Aderfarben, Klemmenbeschriftung, Zugentlastungen, Quetschstellen in der Schleppkette, Sicherungswerte (F1…F9), Berührschutz, Beschriftungen/Warnschilder (heiß, 230 V).
-2. **Durchgängigkeit des Schutzleiters** (spannungsfrei): von `-X0` PE zu Schaltschrankgehäuse/Montageplatte, Kühlkörper, Bedienfeldblende, Alu-Rahmen, **Portalwagenplatten** (über W6, Rollen nicht mitzählen!), Lötbalken, Heizbettplatte, Gehäuse `-X5`; Richtwert < 0,3 Ω bzw. Spannungsfallgrenze nach Prüfnorm. Alle bewegten Positionen des Portals prüfen (Kette in beiden Endlagen).
+2. **Durchgängigkeit des Schutzleiters** (spannungsfrei): von `-X0` PE zu Schaltschrankgehäuse/Montageplatte, Kühlkörper, Bedienfeldblende, Alu-Rahmen, **Portalwagenplatten** (über W6, Rollen nicht mitzählen!), Lötwalze, Heizbettplatte, Gehäuse `-X5`; Richtwert < 0,3 Ω bzw. Spannungsfallgrenze nach Prüfnorm. Alle bewegten Positionen des Portals prüfen (Kette in beiden Endlagen).
 3. **Isolationswiderstand** (500 V DC): L+N gegen PE ≥ 1 MΩ (Elektronik/Netzteile/SSR nach Herstellerangabe abklemmen oder Ableitstrommessung); Heizpatrone gegen Balkenkörper/PE ≥ 1 MΩ (kalt, ggf. Heizpatrone trocknen/Ausheizen), Heizmatten gegen Platte ≥ 1 MΩ.
 4. **Spannungsfreier Funktionstest:** Schaltstellung `-Q1`, Verdrahtung der Hilfsstromkreise (NOT-HALT-Kette durchgängig bei nicht gedrücktem -S0), keine Kurzschlüsse 24 V/0 V, 5 V/0 V.
 5. **Erstes Einschalten stufenweise:** zuerst nur Steuerteil (`-G1`, `-G2`, ESP32, Regler; Heizerleitungen abgeklemmt oder -F3/-F4 gezogen): Spannungen 24 V ± 5 %, 5 V ± 5 % (ggf. justieren), 3,3 V am ESP32.
@@ -361,4 +361,4 @@ Nur durch Elektrofachkraft; Prüfmittel und Verfahren nach DIN VDE 0100-600, DIN
 * Die Maschinenrichtlinie 2006/42/EG wird durch die **Verordnung (EU) 2023/1230 (Maschinenverordnung)** ersetzt, die ab **20. Januar 2027** gilt. Für ein **selbst gebautes Gerät** gelten – abhängig davon, ob es nur im eigenen Betrieb eingesetzt oder in Verkehr gebracht wird – je nach Rolle (Hersteller / Betreiber) Pflichten zur **Risikobeurteilung**, zur Einhaltung der grundlegenden Sicherheits- und Gesundheitsanforderungen, zur technischen Dokumentation und ggf. zur Konformitätserklärung/CE-Kennzeichnung.
 * Elektrische Betriebsmittel unterliegen der **Niederspannungsrichtlinie 2014/35/EU** (hier 230 V AC) und der **EMV-Richtlinie 2014/30/EU**; für die Elektrik von Maschinen ist **DIN EN 60204-1** maßgeblich (u. a. Schutzmaßnahmen, NOT-HALT, Stopp-Kategorien, Prüfungen). Für Steuerungsfunktionen mit Sicherheitsbezug ggf. **DIN EN ISO 13849-1**, für NOT-HALT **DIN EN ISO 13850**.
 * Beim Einsatz im Betrieb zusätzlich Betriebssicherheitsverordnung und Unfallverhütungsvorschriften (z. B. DGUV Vorschrift 3: regelmäßige Prüfung elektrischer Anlagen), Gefahrstoffbewertung (Lötdämpfe/Flussmittel, Absaugung).
-* **Empfehlung:** vor Inbetriebnahme eine dokumentierte **Risikobeurteilung** (Gefährdungen Elektrik, Wärme, Mechanik, Dämpfe, Brand) durchführen und die Annahmen dieses Entwurfs (Stopp-Kategorie 0, Servoversorgung, Single-Channel-NOT-HALT je Funktion, fehlender Zweitschutz am Lötbalken) bewusst bewerten. Dieses Dokument ersetzt weder die Prüfung durch eine Elektrofachkraft noch eine Konformitätsbewertung; alle Normen-/Rechtsangaben sind vom Anwender auf Aktualität zu prüfen.
+* **Empfehlung:** vor Inbetriebnahme eine dokumentierte **Risikobeurteilung** (Gefährdungen Elektrik, Wärme, Mechanik, Dämpfe, Brand) durchführen und die Annahmen dieses Entwurfs (Stopp-Kategorie 0, Servoversorgung, Single-Channel-NOT-HALT je Funktion, fehlender Zweitschutz am Lötwalze) bewusst bewerten. Dieses Dokument ersetzt weder die Prüfung durch eine Elektrofachkraft noch eine Konformitätsbewertung; alle Normen-/Rechtsangaben sind vom Anwender auf Aktualität zu prüfen.

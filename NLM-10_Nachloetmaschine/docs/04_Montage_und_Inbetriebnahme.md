@@ -182,7 +182,7 @@ Anzugsmomente (Richtwerte): M3 1 Nm · M4 2 Nm · M5 in Alu/Nutenstein 4 Nm · M
 2. Tiefenanschlagschraube so einstellen, dass das Werkzeug ohne String **0,5 mm tiefer** als auf dem String stehen bleibt. So kann die Walze nie auf das PTFE fallen. Kontern.
 3. **Anpresskraft** mit der Küchenwaage auf dem Bett (Werkzeug kalt):
    - Rändelmutter der Augenschraube verstellen,
-   - Startwerte: Lötwalze 8 N (0,8 N je Ribbon), Flussmittel 2–3 N, Niederhalter 10 N (1 N je Rolle, über Federleiste).
+   - Startwerte: Lötwalze 8 N (0,8 N je Ribbon; Lötmodul wiegt ≈ 17,9 N → Feder ≈ 10 N), Flussmittel 2–3 N (Modul ≈ 3,4 N, sehr weiche oder keine Feder), Niederhalter ohne Ausgleichsfeder ≈ 7 N (≈ 0,7 N je Rolle; mehr Kraft durch Zusatzgewicht auf dem Träger).
 4. Gleichmäßigkeit: Waage nur unter der linken, dann unter der rechten Walzenhälfte. Abweichung ≤ 15 %, sonst Pendel auf Leichtgängigkeit prüfen.
 
 ### 4.5 Heizung
