@@ -13,13 +13,13 @@ lassen. Werte mit (!) muessen vor der Fertigung am realen String bzw. an der gel
 
 # ----------------------------------------------------------------------------- String / Zelle
 CELL_W = 182.2          # Zellbreite (quer, Y)
-CELL_L = 94.0           # Zelllaenge (laengs, X)
+CELL_L = 183.75 / 2     # Zelllaenge (laengs, X): Suniva ARTisun M10R 10BB (183.75) halbiert = 91.875
 CELL_T = 0.18           # Zelldicke
 CELL_GAP = 2.0          # Zellabstand
 N_CELLS = 14
-STRING_L = N_CELLS * CELL_L + (N_CELLS - 1) * CELL_GAP   # 1342
+STRING_L = N_CELLS * CELL_L + (N_CELLS - 1) * CELL_GAP   # 1312.25
 N_BB = 10               # Busbars / Ribbons
-BB_PITCH = 18.0         # (!) Ribbonteilung - am realen String messen
+BB_PITCH = 17.30        # Busbarteilung Suniva ARTisun M10R 10BB (Datenblatt; Rand 12.49 bezogen auf 180.68, symmetrisch)
 RIB_W = 0.9             # (!) Ribbonbreite (Flachribbon); Runddraht ~0.3 Durchmesser
 RIB_T = 0.25            # Ribbondicke inkl. Lot
 TAIL_L = 10.0           # (!) Ribbonueberstand an den Stringenden

@@ -59,14 +59,14 @@ Bei Ooznest die Profile **mit M5-Stirngewinde** bestellen:
 - ohne Gewinde: fünf Rahmen-Quertraeger 270 mm.
 
 **Vorher prüfen:**
-- Ribbonteilung am realen String messen (Standard 18,00 mm). Falls abweichend: `cad/src/nlm10/params.py` (`BB_PITCH`) anpassen und Walze, Tank und Zeichnungen neu erzeugen.
+- Busbarteilung am realen String nachmessen (Suniva ARTisun M10R: 17,30 mm). Falls abweichend: `cad/src/nlm10/params.py` (`BB_PITCH`) anpassen und Walze, Tank und Zeichnungen neu erzeugen.
 - Heizpatrone: Durchmesser messen, unbeheizte Endzone ≤ 8 mm.
 
 ### 2.2 Teilefertigung
 - **CNC-Frästeile:** STEP-Datei (`cad/step/teile`) ist maßgebend, Zeichnung und Bohrungstabelle dienen der Kontrolle.
 - **Lötwalze NLM-401:**
   - Werkstoff CuTeP (CW118C).
-  - Stegpositionen **kalt** nach Zeichnung bzw. Tabelle in `cad/kollisionspruefung.md`. Teilung 17,895 mm; warm liegen die Stege auf 18,00 mm.
+  - Stegpositionen **kalt** nach Zeichnung bzw. Tabelle in `cad/kollisionspruefung.md`. Teilung 17,199 mm; warm liegen die Stege auf 17,30 mm.
   - Heizpatronenbohrung erst nach Lieferung der Patrone auf deren Istmaß reiben, Spiel 0,02–0,08 mm, Reibahle Ø12,5 in Überlänge.
   - Ausdrückbohrung Ø5 von vorn. Radiale TC-Bohrung Ø3,1 im massiven Vorderende.
   - Helicoil M4 (Edelstahl) in der vorderen Stirnseite für den PE-Anschluss.

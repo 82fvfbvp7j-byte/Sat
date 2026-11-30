@@ -27,7 +27,7 @@ Das Modell ist **vollständig parametrisch in Python (CadQuery 2.x)** aufgebaut.
 python -m venv venv && source venv/bin/activate
 pip install cadquery openpyxl reportlab svglib pypdf
 # Parameter ändern, z. B. Ribbonteilung oder Walzendurchmesser:
-nano src/nlm10/params.py          # BB_PITCH = 18.0 -> Istmaß
+nano src/nlm10/params.py          # z. B. BB_PITCH = 17.30 (Suniva M10R) -> andere Zelle
 python src/build_all.py --all     # STEP + STL + Render-Meshes (~1-2 min)
 python src/check_collisions.py    # Kollisionsprüfung (~1 min)
 python src/make_drawings.py       # Zeichnungen (~20 s)

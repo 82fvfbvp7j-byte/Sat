@@ -16,7 +16,7 @@ Zahlenwerte: siehe [02_Auslegung_Berechnungen.md](02_Auslegung_Berechnungen.md) 
 
 ## 1 Aufgabe in einem Satz
 
-Ein fertig verlöteter String (bis 14 M10-Halbzellen, 182,2 × 94 mm, 2 mm Spalt, ≈ 1342 mm) soll in **einem kontinuierlichen Durchlauf** auf allen zehn Ribbons gleichzeitig mit Flussmittel benetzt und mit einer verzinnten, temperaturgeregelten Lötfläche nachgelötet werden. So wird der bewährte manuelle Prozess (Flussmittelstift, dann Lötkolben bei ≈ 370 °C) nachgebildet.
+Ein fertig verlöteter String (bis 14 M10-Halbzellen, laut Auftrag 182,2 × 94 mm, 2 mm Spalt, ≈ 1342 mm; umgesetzt für Suniva ARTisun M10R 10BB halbiert: 182,2 × 91,9 mm, ≈ 1312 mm) soll in **einem kontinuierlichen Durchlauf** auf allen zehn Ribbons gleichzeitig mit Flussmittel benetzt und mit einer verzinnten, temperaturgeregelten Lötfläche nachgelötet werden. So wird der bewährte manuelle Prozess (Flussmittelstift, dann Lötkolben bei ≈ 370 °C) nachgebildet.
 
 ## 2 Was der manuelle Prozess eigentlich leistet (und die Maschine nachbilden muss)
 
@@ -143,7 +143,7 @@ Zeigt die Stegwalze unlösbare Probleme beim Höhenausgleich, wird auf die zweit
 
 | Nr. | Annahme | Wirkung, falls falsch |
 |---|---|---|
-| A1 | Busbar-/Ribbonteilung **18,0 mm** (gleichmäßig, Rand 10,1 mm) | Stegpositionen der Walze und Dochtpositionen ändern (ein Parameter `BB_PITCH` im CAD) |
+| A1 | Busbarteilung **17,30 mm** (Suniva ARTisun M10R 10BB, Datenblatt: Rand 12,49 mm bezogen auf 180,68 mm, symmetrisch; ursprüngliche Annahme 18,0 mm) | Stegpositionen der Walze und Dochtpositionen ändern (ein Parameter `BB_PITCH` im CAD) |
 | A2 | Flachribbon ≈ 0,9 × 0,25 mm. Bei Runddraht (≈ 0,3 mm) bleibt der Steg 5 mm breit | keine Änderung, ggf. Stegbreite 4 mm |
 | A3 | Ribbonüberstand am Stringanfang ≥ 8 mm (Klemmfläche) | sonst Klemmung auf erster Zelle mit PTFE-Kufe (Variante beschrieben) |
 | A4 | Lot SnPb oder SAC, Sollwert 370 °C (Kupferwalze ≈ Lötkolben) | bei SnBi-Niedertemperaturlot ≈ 250–280 °C |

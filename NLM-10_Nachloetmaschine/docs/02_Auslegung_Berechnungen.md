@@ -46,7 +46,7 @@ Erzeugt mit `docs/calc/auslegung.py`. Alle Werte sind Abschaetzungen fuer die Ko
 | Positionsversatz bei Lastsprung 5 N | 0.84 | mm | fuer Prozess unkritisch |
 | Schritte/mm (1/8 Mikroschritt) | 40.0 | 1/mm |  |
 | Schrittfrequenz bei 10 / 60 mm/s | 400 / 2400 | Hz |  |
-| Taktzeit je Seite (10 mm/s, Eilgang 60 mm/s) | 2.9 | min |  |
+| Taktzeit je Seite (10 mm/s, Eilgang 60 mm/s) | 2.8 | min |  |
 
 ## 4 Schwebeeinheit Loetmodul (MGN12-Waelzfuehrung + Feder-Gewichtsausgleich)
 

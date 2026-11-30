@@ -18,7 +18,7 @@ Status: ✅ umgesetzt · 🟡 teilweise / im Versuch zu bestätigen · ➖ bewus
    - thermisch entkoppelt, keine tragenden Gewinde im Kupfer.
    Walzenwerkstoff:
    - CuTeP (zerspanbar), Stege Ø32 × 8 mm, Freistiche 3 mm tief,
-   - Stegteilung kalt 17,895 mm, damit die Stege bei 370 °C genau auf 18,00 mm liegen,
+   - Stegteilung kalt 17,199 mm, damit die Stege bei 370 °C genau auf der Busbarteilung 17,30 mm (Suniva M10R) liegen,
    - Ausdrückbohrung für die Patrone, kurzes radiales Thermoelement.
 3. **Niederhaltermodul entfällt** im ersten Prototyp (ein Drittel weniger Fertigungsteile). Die Schnittstelle (−X-Seite des Löt-Quertraegers, dritter Servokanal in Firmware und Elektrik) bleibt frei.
 4. **Elektrische Sicherheit:**
@@ -49,7 +49,7 @@ Status: ✅ umgesetzt · 🟡 teilweise / im Versuch zu bestätigen · ➖ bewus
 | R2-09 | hoch | ✅ | Helicoil M4 (Edelstahl) in der vorderen Stirnseite, Ni-Kabelschuh, Ni/Glasseide-Leitung bis Keramikklemme am Träger, Träger separat geerdet. PE-Prüfung monatlich. |
 | R2-10 | hoch | ✅ | AL1 395 °C, SP-Grenze 390 °C. Tank aus Aluminium (gefräst), Füllung ≤ 40 ml, dicht verschraubt mit Silikonschnur. Brandschutzhinweise (CO₂-Löscher, Löschdecke, kalt befüllen). |
 | R2-11 | hoch | 🟡 | Vollsilikon 1 mm (60 Shore A) unter dem PTFE als erste Versuchsvariante in Stückliste und Versuchsplan. Plan B (Einzelspitzen) bleibt beschrieben. |
-| R2-12 | hoch | ✅ | Stege 8 mm, Freistiche 10 mm, Kaltteilung 17,895 mm mit Festpunkt vordere Schelle (Tabelle in der Kollisionsprüfung). Seitenanschlag NLM-112 (FR4 1,2 mm). Längsanschlag = Klemmleiste. |
+| R2-12 | hoch | ✅ | Stege 8 mm, Freistiche 10 mm, Kaltteilung 17,199 mm (warm 17,30) mit Festpunkt vordere Schelle (Tabelle in der Kollisionsprüfung). Seitenanschlag NLM-112 (FR4 1,2 mm). Längsanschlag = Klemmleiste. |
 | R2-13 | hoch | ✅ / 🟡 | Freistiche 3 mm tief, nicht verzinnen. Walze in den Schellen weiterdrehbar (frische Stegzone). Standzeitversuch und Beschichtungsvarianten in `06`. |
 | R2-14 | hoch | ✅ | Siehe R2-01: formschlüssige Klemmschelle statt Stift mit Kupfergewinde. Klemmschraube von der Seite zugänglich. |
 | R2-15 | hoch | ✅ | Heizleiter auf Keramikklemme am Walzenträger (Zugentlastung), TC Ø3 × 50 mit flexibler Leitung auf TC-Kupplung am Träger. Von dort freie Schlaufe hochflexibel zum Klemmenkasten. |

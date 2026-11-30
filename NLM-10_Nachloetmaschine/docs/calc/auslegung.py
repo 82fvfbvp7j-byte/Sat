@@ -153,7 +153,7 @@ line("Positionsversatz bei Lastsprung 5 N", f"{5/k_belt_worst*1e3:.2f}", "mm", "
 spm = 200 * 8 / (2 * math.pi * r_pulley * 1e3)
 line("Schritte/mm (1/8 Mikroschritt)", f"{spm:.1f}", "1/mm")
 line("Schrittfrequenz bei 10 / 60 mm/s", f"{spm*10:.0f} / {spm*60:.0f}", "Hz")
-t_cycle = (1342 + 103 + 33 + 20) / 10 + 2 * (1342 + 200) / 60 / 2
+t_cycle = (1312 + 115 + 10 + 20) / 10 + 2 * (1312 + 200) / 60 / 2
 line("Taktzeit je Seite (10 mm/s, Eilgang 60 mm/s)", f"{t_cycle/60:.1f}", "min")
 print()
 

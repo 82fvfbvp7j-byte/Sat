@@ -82,7 +82,7 @@
 #define DEF_X_MAX               1720.0f // Softgrenze oben (CAD: Portal XG 1850)
 #define DEF_X_PARK              10.0f   // CAD: Portal XG 140 (Referenzschalter bei XG ~130)
 #define DEF_X_STRING_START      160.0f  // Maschinen-x der ersten Zellkante (CAD: X 290) - per Teach pruefen
-#define DEF_STRING_LENGTH       1342.0f
+#define DEF_STRING_LENGTH       1312.0f  // 14 Halbzellen Suniva M10R (91.875) + 13 x 2 mm
 #define DEF_OFF_FLUX            115.0f  // Kontaktpunkt-Offset relativ zu x (CAD, ueberarbeitete Mechanik)
 #define DEF_OFF_SOLDER          -10.0f
 #define DEF_OFF_HD              -60.0f  // nur wirksam mit hd_enabled = 1

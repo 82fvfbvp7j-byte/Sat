@@ -3,7 +3,7 @@
 ## Zweck
 
 Firmware fuer den Prototyp der **NLM-10 Nachloetmaschine**. Die Maschine loetet die 10 Zellverbinder
-(Ribbons) eines Solarzellen-Strings (14 Halbzellen, ca. 1342 mm) nach. Ein Portal (Gantry) faehrt auf
+(Ribbons) eines Solarzellen-Strings (14 Halbzellen Suniva ARTisun M10R, ca. 1312 mm) nach. Ein Portal (Gantry) faehrt auf
 V-Rollen entlang des Bettes (NEMA17 + GT2-Riemen, 20 Zaehne = 40 mm/Umdrehung). Am Portal haengen drei
 Werkzeugmodule mit eigener Vertikalfuehrung, jedes von einem Servo gehoben bzw. freigegeben:
 
@@ -113,7 +113,7 @@ Referenzfahrt noetig.
 | `x_max` | 1720 | 100 .. 3000 | Softlimit oben (x max) mm |
 | `x_park` | 10 | 0 .. 3000 | Parkposition mm |
 | `x_string_start` | 160 | 0 .. 3000 | Maschinen-x des Stringanfangs mm |
-| `string_length` | 1342 | 10 .. 3000 | Stringlaenge mm |
+| `string_length` | 1312 | 10 .. 3000 | Stringlaenge mm |
 | `off_flux` | 115 | -500 .. 500 | Offset Kontaktpunkt Flussmittel mm |
 | `off_solder` | -10 | -500 .. 500 | Offset Kontaktpunkt Loetbalken mm |
 | `off_hd` | -60 | -500 .. 500 | Offset Kontaktpunkt Niederhalter mm (nur mit `hd_enabled = 1`) |
@@ -156,7 +156,7 @@ das bisherige Verhalten (Niederhalter wird abgesenkt/angehoben, Prozessende nach
 
 **Pruefung `x_bereit`:** `x_bereit = x_string_start - off_flux - 10` muss >= 0,5 sein. Mit den Standardwerten
 (160 - 115 - 10) ergibt sich 35 mm, in Ordnung. Prozessende mit den Standardwerten (hd_enabled = 0):
-160 + 1342 + 10 + 10 = 1522 mm <= `x_max` 1720; mit `hd_enabled = 1`: 160 + 1342 + 10 + 60 = 1572 mm.
+160 + 1312 + 10 + 10 = 1492 mm <= `x_max` 1720; mit `hd_enabled = 1`: 160 + 1312 + 10 + 60 = 1542 mm.
 
 Zur Vorhaltezeit: Das Absenken eines Werkzeugs wird um `v_process * t_servo_ms` vorgezogen. `t_servo_ms`
 sollte die gemessene Zeit vom Absenkbefehl bis zum Aufsetzen sein (inklusive `lower_ramp_ms`).

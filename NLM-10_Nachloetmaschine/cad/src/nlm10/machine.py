@@ -555,12 +555,13 @@ def _bar():
 
 BAR = F("NLM-401", "Loetwalze (Stegwalze) Kupfer", "fert", "CuTeP CW118C (Variante Cu-ETP / C15)",
         "Drehen; Bohrungen auf Drehmaschine", "copper", _bar,
-        notes="10 Lotstege Ø32 x 8, KALT-Teilung 17.895 (warm 18.00 bei 370 degC, Festpunkt vordere Schelle). "
+        notes=f"10 Lotstege Ø32 x 8, KALT-Teilung {P.BB_PITCH / P.BAR_HOT_K:.3f} (warm {P.BB_PITCH:.2f} bei 370 degC, Festpunkt vordere Schelle; "
+              "Stegpositionen in cad/kollisionspruefung.md). "
               "Grundkoerper Ø26 (Freistich 3 mm, NICHT verzinnen). Heizpatronenbohrung Ø12.5 H7 (Istmass Patrone) "
               "x 221 von +Y, Ausdrueckbohrung Ø5 von -Y. TC-Bohrung radial Ø3.1 bei Y -115 (3 Uhr) bis r = 4. PE: "
               "Helicoil M4 Edelstahl in Stirnseite vorn (r = 8, 9 Uhr): Bohrung Ø4.2 = Kernloch HELICOIL M4 (Sondergewindebohrer), "
               "NICHT M5. Keine tragenden Gewinde im Kupfer.",
-        dims=["Ø32/Ø26 x 240", "Stege 10x Ø32 x 8, kalt Teilung 17.895", "Ø12.5 H7 x 221", "Ø5 Ausdrueckbohrung",
+        dims=["Ø32/Ø26 x 240", f"Stege 10x Ø32 x 8, kalt Teilung {P.BB_PITCH / P.BAR_HOT_K:.3f}", "Ø12.5 H7 x 221", "Ø5 Ausdrueckbohrung",
               "Rz <= 6.3 auf Stegen"])
 
 
@@ -690,9 +691,9 @@ def _tank():
 
 TANK = F("NLM-501", "Flussmitteltank (Aluminium)", "fert", "EN AW-6082 Flachstange 40x20", "CNC-Fraesen", "alu",
          _tank, notes="Tasche 26 x 206 x 10.5 (ca. 55 ml, Fuellung max. 40 ml, R2-10). 10 Dochtroehrchen Ø9 x 8.5 "
-                      "mit Bohrung Ø5 auf Ribbonteilung (kalt 18.0) - Tankboden liegt so ueber der Klemmleiste. "
+                      f"mit Bohrung Ø5 auf Ribbonteilung {P.BB_PITCH:.2f} (Tank bleibt kalt) - Tankboden liegt so ueber der Klemmleiste. "
                       "10x M3 fuer Deckel, Silikonschnur Ø2 als Dichtung. Aus Flachstange 40x25 fraesen.",
-         dims=["36 x 214 x 14.5 + Roehrchen Ø9 x 8.5", "Tasche 26 x 206 x 10.5", "10x Ø5 Teilung 18.0"])
+         dims=["36 x 214 x 14.5 + Roehrchen Ø9 x 8.5", "Tasche 26 x 206 x 10.5", f"10x Ø5 Teilung {P.BB_PITCH:.2f}"])
 
 
 def _lid():

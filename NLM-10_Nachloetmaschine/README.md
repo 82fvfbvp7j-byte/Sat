@@ -1,6 +1,6 @@
 # NLM-10 – Nachlötmaschine für Solarzellenstrings
 
-Fertigungspaket für eine einfache, schnell zu bauende Maschine zur Nacharbeit verlöteter Strings aus M10-Halbzellen (182,2 × 94 mm, 10 Busbars, bis 14 Zellen / 1342 mm). Alle zehn Ribbons werden in **einem Durchlauf** zuerst mit Flussmittel benetzt und dann mit einer verzinnten, auf 370 °C geregelten **Kupfer-Stegwalze** nachgelötet. Revision B nach unabhängigem Design-Review; das Niederhaltermodul ist im ersten Prototyp zurückgestellt. Vorder- und Rückseite werden nacheinander bearbeitet; der String wird dazwischen Ende über Ende gewendet.
+Fertigungspaket für eine einfache, schnell zu bauende Maschine zur Nacharbeit verlöteter Strings aus M10-Halbzellen, ausgelegt für **Suniva ARTisun M10R 10BB, halbiert** (182,2 × 91,9 mm, 10 Busbars, Teilung 17,30 mm, bis 14 Zellen / 1312 mm; andere Zellen über einen Parameter). Alle zehn Ribbons werden in **einem Durchlauf** zuerst mit Flussmittel benetzt und dann mit einer verzinnten, auf 370 °C geregelten **Kupfer-Stegwalze** nachgelötet. Revision B nach unabhängigem Design-Review; das Niederhaltermodul ist im ersten Prototyp zurückgestellt. Vorder- und Rückseite werden nacheinander bearbeitet; der String wird dazwischen Ende über Ende gewendet.
 
 ![NLM-10](renders/final/hero.png)
 
@@ -41,7 +41,7 @@ Fertigungspaket für eine einfache, schnell zu bauende Maschine zur Nacharbeit v
 
 ## Schnellstart für die Werkstatt
 
-1. Bestellen: `bom/NLM-10_Stueckliste.xlsx`, Blätter „Lieferant A/B/C/S“. Vorher Ribbonteilung am realen String messen; Standard ist 18,0 mm, ggf. in `cad/src/nlm10/params.py` anpassen und neu erzeugen.
+1. Bestellen: `bom/NLM-10_Stueckliste.xlsx`, Blätter „Lieferant A/B/C/S“. Die Busbarteilung ist auf 17,30 mm (Suniva M10R) eingestellt; für andere Zellen in `cad/src/nlm10/params.py` anpassen und neu erzeugen.
 2. Fertigen: Frästeile nach STEP + Zeichnung, Lötwalze drehen, Druckteile nach Tabelle in der Montageanleitung.
 3. Montieren und in Betrieb nehmen: `docs/04_Montage_und_Inbetriebnahme.md`.
 4. Prozess einfahren: `docs/06_Prozessoptimierung.md`.
@@ -51,7 +51,7 @@ Fertigungspaket für eine einfache, schnell zu bauende Maschine zur Nacharbeit v
 | Größe | Wert |
 |---|---|
 | Außenmaße (L × B × H) | ca. 2150 × 420 × 330 mm (+ Schaltschrank, Bedienpult) |
-| Stringlänge / -breite | bis 1342 mm (+ Überstände) / 182,2 mm |
+| Stringlänge / -breite | 1312 mm (14 × Suniva M10R halb), max. ≈ 1350 mm (+ Überstände) / 182,2 mm |
 | Vorschub | 0,5–40 mm/s (Prozess typ. 5–15 mm/s), Eilgang 60 mm/s |
 | Taktzeit je Seite | ≈ 3 min bei 10 mm/s |
 | Löttemperatur | 200–450 °C regelbar (Start 370 °C) |
@@ -61,4 +61,4 @@ Fertigungspaket für eine einfache, schnell zu bauende Maschine zur Nacharbeit v
 
 ## Annahmen, die vor der Fertigung zu prüfen sind
 
-Ribbonteilung (18,0 mm), Ribbontyp (Flach 0,9 × 0,25 / Runddraht), Ribbonüberstand am Stringanfang (≥ 8 mm für die Klemmleiste), Lotlegierung (Sollwert), Flussmitteltyp (Tankwerkstoff PETG): siehe DR1 Kap. 7.
+Busbarteilung 17,30 mm laut Suniva-Datenblatt (am String nachmessen), Ribbontyp (Flach 0,9 × 0,25 / Runddraht), Ribbonüberstand am Stringanfang (≥ 8 mm für die Klemmleiste), Lotlegierung (Sollwert), Flussmitteltyp (Tankwerkstoff PETG): siehe DR1 Kap. 7.
