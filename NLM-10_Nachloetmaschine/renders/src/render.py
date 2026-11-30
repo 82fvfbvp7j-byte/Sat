@@ -241,10 +241,23 @@ SHOTS = {
     "head_back": dict(set="work", cam=(1000, 560, 380), tgt=(640, 40, 110), lens=40),
     "solder_detail": dict(set="work", cam=(860, -420, 190), tgt=(640, -40, 80), lens=55, hide=("gantry_f",)),
     "top": dict(set="work", cam=(950, -60, 3300), tgt=(950, 0, 0), lens=32),
-    "explode": dict(set="explode", cam=(-900, -2100, 1500), tgt=(900, 40, 80), lens=30),
-    "explode_solder": dict(set="explode_solder", cam=(980, -720, 420), tgt=(640, 0, 40), lens=42),
+    "explode": dict(set="explode", cam=(-700, -2300, 1700), tgt=(850, 40, 230), lens=30),
+    "explode_solder": dict(set="explode_solder", cam=(1150, -900, 720), tgt=(640, 0, 330), lens=36),
     "options": dict(set="work", cam=(300, -700, 380), tgt=(640, 0, 100), lens=42, hide=("gantry_f",), extra="options"),
     "park": dict(set="work", cam=(-120, -520, 330), tgt=(220, 0, 60), lens=45),
+    # Montageschritte (kumulativ)
+    "m1_rahmen": dict(set="work", cam=(-650, -1500, 1000), tgt=(900, 0, 0), lens=30, only=("frame",)),
+    "m2_bett": dict(set="work", cam=(-650, -1500, 1000), tgt=(900, 0, 0), lens=30, only=("frame", "bed")),
+    "m3_antrieb": dict(set="work", cam=(-380, 520, 260), tgt=(-10, 160, 20), lens=40, only=("frame", "bed", "drive")),
+    "m4_portal": dict(set="work", cam=(150, -900, 650), tgt=(640, 0, 90), lens=38,
+                      only=("frame", "bed", "drive", "gantry", "gantry_f")),
+    "m5_hubeinheit": dict(set="explode_solder", cam=(1150, -900, 720), tgt=(640, 0, 330), lens=36,
+                          only=("he_solder", "lever_solder")),
+    "m6_module": dict(set="work", cam=(300, -700, 380), tgt=(640, 0, 100), lens=42,
+                      only=("frame", "bed", "drive", "gantry", "he_solder", "he_flux", "he_hd", "lever_solder",
+                            "lever_flux", "lever_hd", "float_solder", "float_flux", "float_hd")),
+    "m7_park": dict(set="work", cam=(-120, -520, 330), tgt=(220, 0, 60), lens=45, hide=("string",)),
+    "m8_komplett": dict(set="work", cam=(-420, -1500, 820), tgt=(900, 20, 40), lens=30),
     # Pruefansichten (orthografisch)
     "ortho_side": dict(set="work", cam=(650, -2000, 120), tgt=(650, 0, 120), ortho=420, hide=("gantry_f", "elec")),
     "ortho_side_zoom": dict(set="work", cam=(640, -2000, 75), tgt=(640, 0, 75), ortho=130, hide=("gantry_f", "elec")),
@@ -257,7 +270,8 @@ def shot(name, out, samples, res):
     man = json.load(open(os.path.join(MESH, "manifest.json")))
     reset()
     d = SHOTS[name]
-    objs = import_set(d["set"], man, skip_groups=d.get("hide", ()))
+    objs = import_set(d["set"], man, only_groups=set(d["only"]) if d.get("only") else None,
+                      skip_groups=d.get("hide", ()))
     if d.get("extra"):
         import_set(d["extra"], man)
     setup_world(0.8)
@@ -361,15 +375,18 @@ def animate(out, nframes, samples, res, start=1, end=None):
         piv.parent = emp["gantry"]
         piv.location = mm(*ax)
         for ob in objs[g]:
-            mw = ob.matrix_world.copy()
+            # Mesh liegt in Weltkoordinaten (Portal bei x=0): lokal um -Achse verschieben -> Drehung um Servoachse
             ob.parent = piv
-            ob.matrix_parent_inverse = piv.matrix_world.inverted()
+            ob.matrix_parent_inverse.identity()
+            ob.location = (-ax[0] * S, -ax[1] * S, -ax[2] * S)
         lever_piv[k] = piv
     co, sp = chain_objects(man)
     setup_world(0.8)
     standard_lights()
     add_floor(p["Z_TABLE"])
     cam = camera(mm(-380, -1450, 760), mm(900, 20, 40), 30)
+    if os.environ.get("NLM_CAMBACK"):
+        cam = camera(mm(1100, 1300, 600), mm(1100, 150, 60), 35)
     render_settings(res, samples)
     sc = bpy.context.scene
     # Zeitplan (Frames): 0-10% Park, 10-20% Eilgang zur Startpos, 20-85% Prozess (geraffte Geschwindigkeit),
@@ -427,6 +444,16 @@ def animate(out, nframes, samples, res, start=1, end=None):
         pts = chain_points(man, xg)
         for i, q in enumerate(pts):
             sp.points[i].co = (q[0] * S, q[1] * S, q[2] * S, 1.0)
+        co.data.update_tag()
+        bpy.context.view_layer.update()
+        if os.environ.get("NLM_DEBUG"):
+            ev = bpy.data.objects["chain"].evaluated_get(bpy.context.evaluated_depsgraph_get())
+            me = ev.to_mesh()
+            xs = [v.co.x for v in me.vertices]
+            mw = bpy.data.objects["chain"].matrix_world
+            print("CHAIN", len(me.vertices), min(xs) if xs else None, max(xs) if xs else None, tuple(mw.translation),
+                  bpy.data.objects["chain"].parent, flush=True)
+            ev.to_mesh_clear()
         sc.render.filepath = f"{out}{f:04d}.png"
         bpy.ops.render.render(write_still=True)
         print("frame", f, "xg", round(xg), flush=True)

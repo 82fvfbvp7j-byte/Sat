@@ -1,0 +1,41 @@
+﻿pn;name;kind;material;process;qty
+NLM-101;Stirnplatte Motorseite;fert;EN AW-5083 Gussplatte 8 mm;CNC-Fraesen 2D;1
+NLM-102;Stirnplatte Spannseite;fert;EN AW-5083 Gussplatte 8 mm;CNC-Fraesen 2D;1
+NLM-103;Fussadapter;fert;EN AW-5083/6082 8 mm;Saegen + Bohren;6
+NLM-104;Bettplatte;fert;EN AW-5083 Gussplatte 8 mm, beidseitig plangefraest;Saegen, Bohren mit Schablone/Bohrstaender (kein CNC noetig);1
+NLM-105;Isolierklotz;fert;FR4 / Hgw 2372, 3 mm;Saegen + Bohren;15
+NLM-106;Motorhalter;fert;EN AW-6082 (Winkelprofil 50x50x6 oder Block);CNC-Fraesen;1
+NLM-107;Umlenkrollenhalter mit Spannlangloch;fert;EN AW-6082;CNC-Fraesen;1
+NLM-109;Stahleinsatz Magnetklemme;fert;S235JR;Drehen;2
+NLM-110;Stuetzklotz Kettenauflage;druck;PC;3D-Druck 60 %;1
+NLM-201;Portalseitenplatte;fert;EN AW-5083 Gussplatte 8 mm;CNC-Fraesen 2D;2
+NLM-202;Riemenklemme;druck;PC;3D-Druck 100 % (Zahnprofil in Schlitz);1
+NLM-203;Energiekettenhalter Portal;fert;EN AW-6082 Winkel 50x30x6;Saegen + Bohren;1
+NLM-301;HE-Grundplatte;fert;EN AW-6082 8 mm;CNC-Fraesen 2D;3
+NLM-302;HE-Fuehrungsblock;fert;EN AW-6082;CNC-Fraesen;3
+NLM-303;HE-Schlitten mit Pendelgabel;fert;EN AW-6082;CNC-Fraesen;3
+NLM-304;HE-Kopfleiste mit Hubnase und Tiefenanschlag;fert;EN AW-6082;CNC-Fraesen;3
+NLM-305;HE-Federbruecke;druck;PC;3D-Druck 60 %, 4 Perimeter;3
+NLM-306;Servohalter;druck;PC;3D-Druck 60 %, 4 Perimeter;3
+NLM-307;Hubhebel (auf Servohorn);druck;PC;3D-Druck 100 %;3
+NLM-401;Loetwalze (Stegwalze) Kupfer;fert;Cu-ETP CW004A (Variante: C15 / Reineisen);"Drehen; Bohrungen auf Drehmaschine/Fraese";1
+NLM-402;Walzentraeger;fert;EN AW-6082 Flachstange 40x8;Saegen + Bohren;1
+NLM-403;Walzentraeger-Wange vorn (Festlager);fert;EN AW-6082 6 mm;CNC-Fraesen;1
+NLM-404;Walzentraeger-Wange hinten (Loslager);fert;EN AW-6082 6 mm;CNC-Fraesen;1
+NLM-405;Pendelbock;fert;EN AW-6082;CNC-Fraesen / Bohren;3
+NLM-406;Hitzeschild;blech;Edelstahl 1.4301, 0.5 mm;Laserschneiden/Schere + Abkanten 2x90 Grad;1
+NLM-407;Stuetzstift;fert;Edelstahl 1.4305;Drehen;2
+NLM-501;Flussmitteltank;druck;PETG (alternativ PP);3D-Druck 100 % Boden/Waende, 0.2 mm;1
+NLM-502;Tankdeckel mit Pendelbock-Sockel;druck;PETG;3D-Druck 60 %;1
+NLM-503;Filzdocht 5x5x40;fert;Polyester-/Wollfilz 5 mm;Zuschneiden (Cuttermesser);10
+NLM-504;Faserwatte (Kapillarspeicher);fert;Polyesterwatte;zuschneiden;1
+NLM-601;Niederhalter-Traeger;fert;EN AW-6082 Flachstange 40x8;Saegen + Bohren;1
+NLM-602;Niederhalter-Seitenplatte;fert;EN AW-6082 6 mm;CNC-Fraesen 2D;2
+NLM-603;Niederhalter-Wippe;fert;EN AW-6082 6 mm;CNC-Fraesen 2D / Wasserstrahl;10
+NLM-605;Niederhalter-Federleiste;fert;EN AW-6082 12x10;Saegen + Bohren;1
+NLM-606;Distanzhuelse 12 (Wippenteilung);druck;PC;3D-Druck 100 %;9
+NLM-607;Distanzhuelse 6;druck;PC;3D-Druck 100 %;1
+NLM-608;Distanzhuelse 18;druck;PC;3D-Druck 100 %;1
+NLM-701;Reinigungswanne Messingwolle;fert;EN AW-6082;CNC-Fraesen;1
+NLM-702;Dochtkappe (Feuchthaltung);druck;PETG / PP;3D-Druck 100 %;1
+NLM-703;Stringklemmleiste (magnetisch);fert;EN AW-6082 16x10;Saegen + Bohren;1

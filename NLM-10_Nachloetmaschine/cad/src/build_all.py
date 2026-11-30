@@ -111,9 +111,17 @@ def export_meshes(R, tag, explode=None):
             continue
         s = located(inst)
         if explode == "machine":
-            s = s.translate(cq.Vector(*inst.explode))
+            g = inst.group
+            lift = 0.0
+            if g.startswith(("gantry", "he_", "float_", "lever_")) or g == "chain":
+                lift = 430.0
+            ex = inst.explode
+            if g.startswith(("he_", "float_", "lever_")):
+                ex = (ex[0] * 0.6, ex[1] * 0.6, ex[2] * 0.6)
+            s = s.translate(cq.Vector(ex[0], ex[1], ex[2] + lift))
         elif explode == "module":
-            s = s.translate(cq.Vector(*inst.explode_mod))
+            ex = inst.explode_mod
+            s = s.translate(cq.Vector(ex[0], ex[1], ex[2] + 230.0))   # ganzes Modul ueber die Werkbank heben
         key = (inst.group, inst.pdef.rmat)
         buckets.setdefault(key, []).append(s)
     objs = []
