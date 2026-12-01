@@ -39,6 +39,14 @@ Fertigungspaket für eine einfache, schnell zu bauende Maschine zur Nacharbeit v
 | **Software** (ESP32-Firmware, Arduino) | [firmware/README.md](firmware/README.md), `firmware/NLM10_Steuerung/` |
 | **Renderings, Explosionsansichten, Animation** | `renders/final/` (Bilder), `renders/final/NLM-10_Animation.mp4` |
 
+## Vereinfachte Variante NLM-10 Lite
+
+Im Ordner [`lite/`](lite/README.md) liegt eine stark vereinfachte Variante **ohne Fräs- und Drehteile**:
+- Eine handelsübliche Heizpatrone Ø10 × 250 mm, nur an den zehn Ribbonpositionen verzinnt, ersetzt die Kupferwalze.
+- Das Portal besteht aus Kaufplatten und Profilen; der Rest sind Druckteile und einfache Säge- und Bohrteile.
+- Elektrik und Firmware sind gleich, die Firmware hat einen Variantenschalter.
+- Materialkosten ≈ 2,2 k€ statt 2,9 k€, Bauzeit einige Tage. Empfohlen als erster Prototyp zur Ermittlung des Prozessfensters.
+
 ## Schnellstart für die Werkstatt
 
 1. Bestellen: `bom/NLM-10_Stueckliste.xlsx`, Blätter „Lieferant A/B/C/S“. Die Busbarteilung ist auf 17,30 mm (Suniva M10R) eingestellt; für andere Zellen in `cad/src/nlm10/params.py` anpassen und neu erzeugen.

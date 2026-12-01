@@ -40,6 +40,9 @@ OUT = os.path.join(CAD, "drawings")
 DATE = "2026-11-30"
 PROJECT = "NLM-10 Nachlötmaschine"
 KINDS = ("fert", "druck", "blech")
+PDF_NAME = "NLM-10_Fertigungszeichnungen.pdf"
+INDEX_TITLE = "NLM-10 Nachlötmaschine – Fertigungszeichnungen (Eigenfertigung)"
+THREADS = ((3.3, "M4"), (4.2, "M5"), (6.8, "M8"), (2.05, "M2.5"), (2.1, "M2.5"))
 AXN = "XYZ"
 SCALES = [10, 5, 2, 1, 0.5, 0.4, 0.2, 0.1, 0.05, 0.025]
 FONT, FONTB = "Helvetica", "Helvetica-Bold"
@@ -194,7 +197,7 @@ def find_holes(shape):
 
 
 def thread_remark(d, kind):
-    for dd, t in ((3.3, "M4"), (4.2, "M5"), (6.8, "M8"), (2.05, "M2.5"), (2.1, "M2.5")):
+    for dd, t in THREADS:
         if abs(d - dd) < 0.04:
             return f"{t} (Gewinde)"
     if kind == "druck":
@@ -805,7 +808,7 @@ def make_index(path, entries, rows_per_page=27):
     total_pages = max(1, math.ceil(len(entries) / rows_per_page))
     for pg in range(total_pages):
         draw_frame(pen, W, H)
-        pen.text(14, H - 18, "NLM-10 Nachlötmaschine – Fertigungszeichnungen (Eigenfertigung)", 14, True)
+        pen.text(14, H - 18, INDEX_TITLE, 14, True)
         pen.text(14, H - 24, f"Index – Stand {DATE} – Seite {pg + 1}/{total_pages} – Maße in mm, Allgemeintoleranzen "
                              f"ISO 2768-mK, Maßgebend: STEP-Dateien cad/step/teile/", 6.5)
         y = H - 30
@@ -888,7 +891,7 @@ def main():
     for fp in [idx_path] + sheet_files:
         for pg in PdfReader(fp).pages:
             wr.add_page(pg)
-    out_all = os.path.join(OUT, "NLM-10_Fertigungszeichnungen.pdf")
+    out_all = os.path.join(OUT, PDF_NAME)
     with open(out_all, "wb") as fh:
         wr.write(fh)
     shutil.rmtree(tmp, ignore_errors=True)

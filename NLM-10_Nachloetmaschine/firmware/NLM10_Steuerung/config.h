@@ -7,7 +7,22 @@
 // ============================================================================
 #pragma once
 
+// ---------------------------------------------------------------------------
+//  Maschinenvariante: 0 = NLM-10 Rev B (Cu-Stegwalze, Standard)
+//                     1 = NLM-10 Lite (Heizpatrone, Hubhebel mit Rolle, siehe lite/)
+//  Umschalten hier oder beim Kompilieren: --build-property "build.extra_flags=-DNLM_VARIANTE_LITE=1"
+//  Es aendern sich nur Standardwerte (Geometrie-Offsets, Servowinkel). Gespeicherte Parameter (NVS)
+//  bleiben erhalten -> nach Variantenwechsel im Menue "Werkseinstellung" laden.
+// ---------------------------------------------------------------------------
+#ifndef NLM_VARIANTE_LITE
+#define NLM_VARIANTE_LITE 0
+#endif
+
+#if NLM_VARIANTE_LITE
+#define FW_VERSION "NLM10L v1.1"
+#else
 #define FW_VERSION "NLM10 v1.1"
+#endif
 
 // ---------------------------------------------------------------------------
 //  Pinbelegung ESP32-DevKitC (WROOM-32E)
@@ -79,20 +94,39 @@
 #define DEF_V_HOME              15.0f
 #define DEF_ACCEL_PROCESS       200.0f  // mm/s^2
 #define DEF_ACCEL_RAPID         400.0f
+#if NLM_VARIANTE_LITE
+#define DEF_X_MAX               1680.0f // Lite: Portal XG 1878 (Umlenkrollenhalter ab X 1960)
+#define DEF_X_PARK              10.0f   // Lite: Portal XG 208 (Patrone ueber Messingwolle), Referenz XG ~198
+#define DEF_X_STRING_START      147.0f  // Lite: erste Zellkante X 345 - per Teach pruefen
+#else
 #define DEF_X_MAX               1720.0f // Softgrenze oben (CAD: Portal XG 1850)
 #define DEF_X_PARK              10.0f   // CAD: Portal XG 140 (Referenzschalter bei XG ~130)
 #define DEF_X_STRING_START      160.0f  // Maschinen-x der ersten Zellkante (CAD: X 290) - per Teach pruefen
+#endif
 #define DEF_STRING_LENGTH       1312.0f  // 14 Halbzellen Suniva M10R (91.875) + 13 x 2 mm
+#if NLM_VARIANTE_LITE
+#define DEF_OFF_FLUX            85.0f   // Lite: Dochtlinie 85 mm vor Portalmitte
+#define DEF_OFF_SOLDER          -83.0f  // Lite: Heizpatrone 83 mm hinter Portalmitte
+#else
 #define DEF_OFF_FLUX            115.0f  // Kontaktpunkt-Offset relativ zu x (CAD, ueberarbeitete Mechanik)
 #define DEF_OFF_SOLDER          -10.0f
+#endif
 #define DEF_OFF_HD              -60.0f  // nur wirksam mit hd_enabled = 1
 #define DEF_MARGIN_IN           3.0f    // mm innerhalb des Strings absenken
 #define DEF_MARGIN_OUT          3.0f    // mm vor dem Stringende anheben
 #define DEF_T_SERVO_MS          400     // Servo-Absenkzeit (Vorhalt = v * t)
+#if NLM_VARIANTE_LITE
+// Lite: Servo 90 Grad = Hebel waagrecht; Hebel 25 mm, +/-32.7 Grad = 25 mm Hub (Drehsinn per Teach-in pruefen)
+#define DEF_ANG_UP              123     // Hebel +33 Grad: Werkzeug 25 mm angehoben
+#define DEF_ANG_DOWN            57      // Hebel -33 Grad: Rolle 2 mm unter dem Hubstift (frei, = Tiefenanschlag)
+#define DEF_ANG_FLUX_PARK       80      // Dochte 2 mm im Schwamm (7 mm Hub)
+#define DEF_ANG_SOLDER_PARK     80      // Patrone liegt in der Messingwolle (7 mm Hub)
+#else
 #define DEF_ANG_UP              30      // Servowinkel oben (Hebel senkrecht, Totpunkt) - Teach-in
 #define DEF_ANG_DOWN            150     // Servowinkel unten (Hebel -30 Grad, frei) - Teach-in
 #define DEF_ANG_FLUX_PARK       150     // Parkwinkel Fluss: Dochte in der Kappe (= unten)
 #define DEF_ANG_SOLDER_PARK     120     // Parkwinkel Loeten: schwebt knapp ueber der Messingwolle
+#endif
 #define DEF_ANG_HD_PARK         30      // Parkwinkel Niederhalter: oben
 #define DEF_LOWER_RAMP_MS       500     // langsames Absenken
 #define DEF_TEMP_OK_REQUIRED    1

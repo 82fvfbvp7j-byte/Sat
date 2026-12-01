@@ -29,6 +29,12 @@ if os.path.exists(_RB):
 
 SUPPLIER = {"A": "Ooznest (UK) – V-Slot/Bewegung", "B": "RS Components DE", "C": "Gemmel Metalle",
             "S": "Sonstige (Amazon/Fachhandel/Werkstatt)"}
+# Ausgabe-Konfiguration (wird von lite/bom/make_bom_lite.py ueberschrieben)
+NAME = "NLM-10"
+TITLE = "NLM-10 Nachloetmaschine"
+GENERATOR = "bom/make_bom.py"
+DRAW_PDF = "cad/drawings/NLM-10_Fertigungszeichnungen.pdf"
+KIND_LABEL = {"fert": "CNC/Drehteil", "druck": "3D-Druck", "blech": "Blechteil", "halbzeug": "Halbzeug"}
 
 # ------------------------------------------------------------------------------------------------
 # Kuratierte Endauswahl. Felder: id, Benennung, Menge (Zahl oder 'cad:<bomid>'), Einheit, Gruppe(A/B/C/S),
@@ -239,8 +245,7 @@ def build_rows():
     for pn, pd in sorted(R.parts.items()):
         if pd.kind in ("kauf",) or pn.startswith("S-"):
             continue
-        own.append({"Teilenummer": pn, "Benennung": pd.name, "Art": {"fert": "CNC/Drehteil", "druck": "3D-Druck",
-                    "blech": "Blechteil", "halbzeug": "Halbzeug"}.get(pd.kind, pd.kind), "Werkstoff": pd.material,
+        own.append({"Teilenummer": pn, "Benennung": pd.name, "Art": KIND_LABEL.get(pd.kind, pd.kind), "Werkstoff": pd.material,
                     "Verfahren": pd.process, "Menge": counts.get(pn, 0),
                     "STEP": f"cad/step/teile/{pn}_*.step", "Zeichnung": f"cad/drawings/{pn}_*.pdf" if pd.drawing else "-",
                     "Hinweis": pd.notes})
@@ -286,7 +291,7 @@ def write_outputs(rows, own):
     # Uebersicht
     ws = wb.active
     ws.title = "Uebersicht"
-    ws.append(["NLM-10 Nachloetmaschine – Stueckliste (Stand 2026-11-30)"])
+    ws.append([f"{TITLE} – Stueckliste (Stand 2026-11-30)"])
     ws["A1"].font = Font(bold=True, size=14)
     ws.append(["Preise netto EUR; 'Schaetzung' = nicht auf Produktseite gelesen bzw. Konfigurator/Angebot. "
                "Ooznest: GBP->EUR 1,15, ohne Einfuhrumsatzsteuer/Versand. Preise vor Bestellung pruefen."])
@@ -318,15 +323,15 @@ def write_outputs(rows, own):
         sheet(wb.create_sheet(f"Lieferant {g}"), [r for r in rows if r["Gruppe"] == g], cols, widths)
     ocols = ["Teilenummer", "Benennung", "Art", "Werkstoff", "Verfahren", "Menge", "STEP", "Zeichnung", "Hinweis"]
     sheet(wb.create_sheet("Eigenfertigung"), own, ocols, [11, 40, 14, 30, 30, 7, 30, 28, 70])
-    out = os.path.join(HERE, "NLM-10_Stueckliste.xlsx")
+    out = os.path.join(HERE, f"{NAME}_Stueckliste.xlsx")
     wb.save(out)
 
-    with open(os.path.join(HERE, "NLM-10_Stueckliste_Kaufteile.csv"), "w", newline="", encoding="utf-8") as f:
+    with open(os.path.join(HERE, f"{NAME}_Stueckliste_Kaufteile.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols + ["Gruppe"], delimiter=";")
         w.writeheader()
         for r in rows:
             w.writerow(r)
-    with open(os.path.join(HERE, "NLM-10_Stueckliste_Eigenfertigung.csv"), "w", newline="", encoding="utf-8") as f:
+    with open(os.path.join(HERE, f"{NAME}_Stueckliste_Eigenfertigung.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=ocols, delimiter=";")
         w.writeheader()
         for r in own:
@@ -334,9 +339,9 @@ def write_outputs(rows, own):
 
     # Zusammenfassung
     with open(os.path.join(HERE, "Zusammenfassung.md"), "w") as f:
-        f.write("# NLM-10 – Stückliste: Zusammenfassung\n\n")
-        f.write("Vollständige Liste mit Links: [`NLM-10_Stueckliste.xlsx`](NLM-10_Stueckliste.xlsx) "
-                "(Blätter je Lieferant, Eigenfertigung). Erzeugt mit `bom/make_bom.py`.\n\n")
+        f.write(f"# {NAME} – Stückliste: Zusammenfassung\n\n")
+        f.write(f"Vollständige Liste mit Links: [`{NAME}_Stueckliste.xlsx`]({NAME}_Stueckliste.xlsx) "
+                f"(Blätter je Lieferant, Eigenfertigung). Erzeugt mit `{GENERATOR}`.\n\n")
         f.write("| Lieferant | Grundmaschine netto € | davon geschätzt € | Optionen netto € | Positionen |\n|---|---|---|---|---|\n")
         for g, gname in SUPPLIER.items():
             base = sum(r["Summe netto EUR"] or 0 for r in rows if r["Gruppe"] == g and not r["Option"])
@@ -349,7 +354,7 @@ def write_outputs(rows, own):
         f.write("Nicht enthalten: Einfuhrumsatzsteuer und Versand Ooznest (UK), Versand/Zuschnitt RS und Gemmel, "
                 "Flussmittel/Lot, Werkstattverbrauch, Arbeitszeit.\n\n")
         f.write(f"Eigenfertigungsteile: {len(own)} Positionen / {sum(o['Menge'] for o in own)} Stück "
-                "(Zeichnungen: `cad/drawings/NLM-10_Fertigungszeichnungen.pdf`).\n")
+                f"(Zeichnungen: `{DRAW_PDF}`).\n")
     print("BOM ->", out, f"Grundmaschine {tot_b:.0f} EUR, Optionen {tot_o:.0f} EUR netto")
 
 
