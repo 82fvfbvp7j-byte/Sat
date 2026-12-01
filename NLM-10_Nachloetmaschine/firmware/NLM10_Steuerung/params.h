@@ -31,8 +31,8 @@ enum ParamTyp : uint8_t { PT_FLOAT = 0, PT_INT = 1, PT_BOOL = 2 };
   X(margin_in,         PT_FLOAT, DEF_MARGIN_IN,        -20.0f,    50.0f,  0.5f, 1, "Absenken so weit im String mm") \
   X(margin_out,        PT_FLOAT, DEF_MARGIN_OUT,       -20.0f,    50.0f,  0.5f, 1, "Anheben so weit vor Stringende mm") \
   X(t_servo_ms,        PT_INT,   DEF_T_SERVO_MS,         0.0f,  3000.0f, 10.0f, 0, "Servo-Absenkzeit ms (Vorhalt v*t)") \
-  X(ang_flux_up,       PT_INT,   DEF_ANG_UP,             0.0f,   180.0f,  1.0f, 0, "Servo Fluss oben Grad") \
-  X(ang_flux_down,     PT_INT,   DEF_ANG_DOWN,           0.0f,   180.0f,  1.0f, 0, "Servo Fluss unten Grad") \
+  X(ang_flux_up,       PT_INT,   DEF_ANG_FLUX_UP,             0.0f,   180.0f,  1.0f, 0, "Servo Fluss oben Grad") \
+  X(ang_flux_down,     PT_INT,   DEF_ANG_FLUX_DOWN,           0.0f,   180.0f,  1.0f, 0, "Servo Fluss unten Grad") \
   X(ang_flux_park,     PT_INT,   DEF_ANG_FLUX_PARK,      0.0f,   180.0f,  1.0f, 0, "Servo Fluss Park Grad") \
   X(ang_solder_up,     PT_INT,   DEF_ANG_UP,             0.0f,   180.0f,  1.0f, 0, "Servo Loeten oben Grad") \
   X(ang_solder_down,   PT_INT,   DEF_ANG_DOWN,           0.0f,   180.0f,  1.0f, 0, "Servo Loeten unten Grad") \

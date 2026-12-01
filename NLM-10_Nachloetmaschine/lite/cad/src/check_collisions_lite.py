@@ -17,30 +17,29 @@ from nlm10l import machine as M  # noqa
 from nlm10l import params as P  # noqa
 
 ALLOW = {frozenset(x) for x in [
-    ("L-503", "L-501"), ("L-503", "L-504"), ("L-503", "K-F34"), ("L-504", "L-501"),    # Dochte/Speicher im Tank
+    ("L-505", "L-501"), ("L-505", "L-506"), ("L-505", "K-F34"), ("L-506", "L-501"),    # Dochte/Speicher im Tank
     ("K-L01", "S-BAND"), ("K-L01", "K-L22"), ("S-BAND", "K-L22"),                       # Verzinnung, TC auf Mantel
-    ("K-L01", "K-L14"), ("K-L01", "K-L18"), ("K-L01", "L-402"),                         # Patrone in Haltern
+    ("K-L01", "K-L14"), ("K-L01", "K-L18"), ("K-L01", "L-402"), ("K-L18", "K-L22"),     # Patrone in Haltern/Schelle
     ("K-F42", "K-F43"),
     ("K-F04", "K-F05"), ("K-F04", "K-F06"), ("K-F04", "K-N02"), ("K-F05", "K-N02"), ("K-F06", "K-N02"),
     ("K-N02", "K-L04"),
     ("K-F12", "K-F11"), ("K-F12", "L-105"), ("K-F11", "L-105"), ("K-F14", "K-F12"), ("K-F14", "K-F13"),
     ("K-F14", "L-201"), ("K-F13", "L-106"),
     ("K-F30", "L-303"), ("K-L21", "L-301"), ("K-L15", "L-301"), ("K-L15", "K-L15w"), ("K-L15", "L-401"),
-    ("K-L15", "L-501"),
     ("K-H08", "K-L01"), ("K-H08", "S-BAND"), ("K-H08", "L-103"),                         # Reinigung in Messingwolle
     ("K-F34", "L-104"),
-    ("K-F26", "L-302"), ("K-F26", "L-303"),
+    ("K-F26", "L-302"), ("K-F26", "L-304"), ("K-F26", "K-F26h"), ("K-F26h", "L-303"), ("K-F26h", "L-503"),
     ("K-L17", "K-F02"),                                                                   # Fuss im Nutenstein
     ("K-L16", "L-101"), ("K-L16", "L-102"), ("K-L16", "K-H16"), ("K-H16", "S-RIB"),       # Klemmung
     ("S-CELL", "S-RIB"), ("K-L19", "K-L16"), ("S-BAND", "S-RIB"),
 ]}
 CONTACT_OK = ALLOW | {frozenset(x) for x in [
     ("K-F04", "K-F01"), ("K-F30", "K-L21"), ("K-F43", "L-301"), ("K-L15w", "L-301"), ("K-L15w", "L-401"),
-    ("K-L15w", "L-501"), ("L-503", "S-RIB"), ("L-503", "S-CELL"), ("S-BAND", "S-RIB"), ("K-L01", "S-RIB"),
-    ("K-L01", "S-CELL"), ("S-BAND", "S-CELL"), ("L-401", "L-402"), ("L-402", "K-L14"), ("K-F41", "L-401"),
-    ("L-501", "L-502"), ("L-503", "K-L19"), ("L-503", "L-101"),
-    ("L-101", "K-L01"), ("K-L19", "K-L01"), ("L-101", "S-BAND"), ("K-L19", "S-BAND"),   # Patrone liegt auf dem String
-    ("K-H08", "K-L22"),                                                                 # Fuehler in der Messingwolle
+    ("L-505", "S-RIB"), ("L-505", "S-CELL"), ("S-BAND", "S-CELL"), ("K-L01", "S-RIB"), ("K-L01", "S-CELL"),
+    ("L-401", "L-402"), ("L-402", "K-L14"), ("K-F41", "L-401"), ("L-501", "L-503"), ("L-505", "K-L19"),
+    ("L-505", "L-101"), ("L-101", "K-L01"), ("K-L19", "K-L01"), ("L-101", "S-BAND"), ("K-L19", "S-BAND"),
+    ("L-503", "L-506"),
+    ("K-F26", "L-303"), ("K-F26", "L-503"),        # auf der Servowelle montiert (dreht nur um die Welle)
 ]}
 MOVING = ("gantry", "he_", "float_", "lever_")
 
@@ -108,7 +107,9 @@ def main():
         ("Beide angehoben, Pendel +1.5 Grad", xm, {"flux": 1, "solder": 1}, 1.5),
         ("Patrone angehoben, Pendel -1.5 Grad", xm, {"flux": 0, "solder": 1}, -1.5),
         ("Beide angehoben", xm, {"flux": 1, "solder": 1}, 0.0),
-        ("Fluss unten / Patrone oben (Stringanfang)", P.X_S0 + 5 - P.X_FL_REL, {"flux": 0, "solder": 1}, 0.0),
+        ("Fluss setzt auf (Stringanfang)", P.X_S0 + P.MARGIN_IN - P.X_FL_REL, {"flux": 0, "solder": 1}, 0.0),
+        ("Patrone setzt auf (Stringanfang)", P.X_S0 + P.MARGIN_IN - P.X_HT_REL, {"flux": 0, "solder": 0}, 0.0),
+        ("Fluss halb angehoben ueber Klemmleiste", P.CLAMP_X0 - P.X_FL_REL, {"flux": 0.5, "solder": 1}, 0.0),
         ("Fluss oben / Patrone unten (Stringende)", P.X_S0 + P.STRING_L - 40 - P.X_HT_REL, {"flux": 1, "solder": 0}, 0.0),
         ("Angehoben ueber Klemmleiste, Pendel +1.5", P.CLAMP_X0 + 5 - P.X_HT_REL, {"flux": 1, "solder": 1}, 1.5),
         ("Angehoben Prozessende", P.XG_END, {"flux": 1, "solder": 1}, 0.0),

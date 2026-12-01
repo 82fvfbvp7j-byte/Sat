@@ -160,9 +160,9 @@
     "parent": null
    },
    {
-    "file": "bed__alu.stl",
+    "file": "bed__steel.stl",
     "group": "bed",
-    "material": "alu",
+    "material": "steel",
     "parent": null
    },
    {
@@ -280,78 +280,6 @@
     "parent": null
    },
    {
-    "file": "he_flux__alu_profile.stl",
-    "group": "he_flux",
-    "material": "alu_profile",
-    "parent": "gantry"
-   },
-   {
-    "file": "he_flux__alu_dark.stl",
-    "group": "he_flux",
-    "material": "alu_dark",
-    "parent": "gantry"
-   },
-   {
-    "file": "he_flux__steel.stl",
-    "group": "he_flux",
-    "material": "steel",
-    "parent": "gantry"
-   },
-   {
-    "file": "he_flux__pc_print.stl",
-    "group": "he_flux",
-    "material": "pc_print",
-    "parent": "gantry"
-   },
-   {
-    "file": "he_flux__black.stl",
-    "group": "he_flux",
-    "material": "black",
-    "parent": "gantry"
-   },
-   {
-    "file": "lever_flux__pc_print.stl",
-    "group": "lever_flux",
-    "material": "pc_print",
-    "parent": "gantry"
-   },
-   {
-    "file": "lever_flux__steel.stl",
-    "group": "lever_flux",
-    "material": "steel",
-    "parent": "gantry"
-   },
-   {
-    "file": "float_flux__steel_dark.stl",
-    "group": "float_flux",
-    "material": "steel_dark",
-    "parent": "gantry"
-   },
-   {
-    "file": "float_flux__steel.stl",
-    "group": "float_flux",
-    "material": "steel",
-    "parent": "gantry"
-   },
-   {
-    "file": "float_flux__white_fiber.stl",
-    "group": "float_flux",
-    "material": "white_fiber",
-    "parent": "gantry"
-   },
-   {
-    "file": "float_flux__petg_blue.stl",
-    "group": "float_flux",
-    "material": "petg_blue",
-    "parent": "gantry"
-   },
-   {
-    "file": "float_flux__felt.stl",
-    "group": "float_flux",
-    "material": "felt",
-    "parent": "gantry"
-   },
-   {
     "file": "he_solder__alu_profile.stl",
     "group": "he_solder",
     "material": "alu_profile",
@@ -379,6 +307,12 @@
     "file": "he_solder__black.stl",
     "group": "he_solder",
     "material": "black",
+    "parent": "gantry"
+   },
+   {
+    "file": "lever_solder__alu.stl",
+    "group": "lever_solder",
+    "material": "alu",
     "parent": "gantry"
    },
    {
@@ -427,6 +361,48 @@
     "file": "float_solder__solder.stl",
     "group": "float_solder",
     "material": "solder",
+    "parent": "gantry"
+   },
+   {
+    "file": "he_flux__pc_print.stl",
+    "group": "he_flux",
+    "material": "pc_print",
+    "parent": "gantry"
+   },
+   {
+    "file": "he_flux__black.stl",
+    "group": "he_flux",
+    "material": "black",
+    "parent": "gantry"
+   },
+   {
+    "file": "float_flux__alu.stl",
+    "group": "float_flux",
+    "material": "alu",
+    "parent": "gantry"
+   },
+   {
+    "file": "float_flux__pc_print.stl",
+    "group": "float_flux",
+    "material": "pc_print",
+    "parent": "gantry"
+   },
+   {
+    "file": "float_flux__petg_blue.stl",
+    "group": "float_flux",
+    "material": "petg_blue",
+    "parent": "gantry"
+   },
+   {
+    "file": "float_flux__felt.stl",
+    "group": "float_flux",
+    "material": "felt",
+    "parent": "gantry"
+   },
+   {
+    "file": "float_flux__white_fiber.stl",
+    "group": "float_flux",
+    "material": "white_fiber",
     "parent": "gantry"
    },
    {
@@ -474,9 +450,9 @@
     "parent": null
    },
    {
-    "file": "bed__alu.stl",
+    "file": "bed__steel.stl",
     "group": "bed",
-    "material": "alu",
+    "material": "steel",
     "parent": null
    },
    {
@@ -594,78 +570,6 @@
     "parent": null
    },
    {
-    "file": "he_flux__alu_profile.stl",
-    "group": "he_flux",
-    "material": "alu_profile",
-    "parent": "gantry"
-   },
-   {
-    "file": "he_flux__alu_dark.stl",
-    "group": "he_flux",
-    "material": "alu_dark",
-    "parent": "gantry"
-   },
-   {
-    "file": "he_flux__steel.stl",
-    "group": "he_flux",
-    "material": "steel",
-    "parent": "gantry"
-   },
-   {
-    "file": "he_flux__pc_print.stl",
-    "group": "he_flux",
-    "material": "pc_print",
-    "parent": "gantry"
-   },
-   {
-    "file": "he_flux__black.stl",
-    "group": "he_flux",
-    "material": "black",
-    "parent": "gantry"
-   },
-   {
-    "file": "lever_flux__pc_print.stl",
-    "group": "lever_flux",
-    "material": "pc_print",
-    "parent": "gantry"
-   },
-   {
-    "file": "lever_flux__steel.stl",
-    "group": "lever_flux",
-    "material": "steel",
-    "parent": "gantry"
-   },
-   {
-    "file": "float_flux__steel_dark.stl",
-    "group": "float_flux",
-    "material": "steel_dark",
-    "parent": "gantry"
-   },
-   {
-    "file": "float_flux__steel.stl",
-    "group": "float_flux",
-    "material": "steel",
-    "parent": "gantry"
-   },
-   {
-    "file": "float_flux__white_fiber.stl",
-    "group": "float_flux",
-    "material": "white_fiber",
-    "parent": "gantry"
-   },
-   {
-    "file": "float_flux__petg_blue.stl",
-    "group": "float_flux",
-    "material": "petg_blue",
-    "parent": "gantry"
-   },
-   {
-    "file": "float_flux__felt.stl",
-    "group": "float_flux",
-    "material": "felt",
-    "parent": "gantry"
-   },
-   {
     "file": "he_solder__alu_profile.stl",
     "group": "he_solder",
     "material": "alu_profile",
@@ -693,6 +597,12 @@
     "file": "he_solder__black.stl",
     "group": "he_solder",
     "material": "black",
+    "parent": "gantry"
+   },
+   {
+    "file": "lever_solder__alu.stl",
+    "group": "lever_solder",
+    "material": "alu",
     "parent": "gantry"
    },
    {
@@ -744,6 +654,48 @@
     "parent": "gantry"
    },
    {
+    "file": "he_flux__pc_print.stl",
+    "group": "he_flux",
+    "material": "pc_print",
+    "parent": "gantry"
+   },
+   {
+    "file": "he_flux__black.stl",
+    "group": "he_flux",
+    "material": "black",
+    "parent": "gantry"
+   },
+   {
+    "file": "float_flux__alu.stl",
+    "group": "float_flux",
+    "material": "alu",
+    "parent": "gantry"
+   },
+   {
+    "file": "float_flux__pc_print.stl",
+    "group": "float_flux",
+    "material": "pc_print",
+    "parent": "gantry"
+   },
+   {
+    "file": "float_flux__petg_blue.stl",
+    "group": "float_flux",
+    "material": "petg_blue",
+    "parent": "gantry"
+   },
+   {
+    "file": "float_flux__felt.stl",
+    "group": "float_flux",
+    "material": "felt",
+    "parent": "gantry"
+   },
+   {
+    "file": "float_flux__white_fiber.stl",
+    "group": "float_flux",
+    "material": "white_fiber",
+    "parent": "gantry"
+   },
+   {
     "file": "string__cell.stl",
     "group": "string",
     "material": "cell",
@@ -788,9 +740,9 @@
     "parent": null
    },
    {
-    "file": "bed__alu.stl",
+    "file": "bed__steel.stl",
     "group": "bed",
-    "material": "alu",
+    "material": "steel",
     "parent": null
    },
    {
@@ -896,78 +848,6 @@
     "parent": null
    },
    {
-    "file": "he_flux__alu_profile.stl",
-    "group": "he_flux",
-    "material": "alu_profile",
-    "parent": "gantry"
-   },
-   {
-    "file": "he_flux__alu_dark.stl",
-    "group": "he_flux",
-    "material": "alu_dark",
-    "parent": "gantry"
-   },
-   {
-    "file": "he_flux__steel.stl",
-    "group": "he_flux",
-    "material": "steel",
-    "parent": "gantry"
-   },
-   {
-    "file": "he_flux__pc_print.stl",
-    "group": "he_flux",
-    "material": "pc_print",
-    "parent": "gantry"
-   },
-   {
-    "file": "he_flux__black.stl",
-    "group": "he_flux",
-    "material": "black",
-    "parent": "gantry"
-   },
-   {
-    "file": "lever_flux__pc_print.stl",
-    "group": "lever_flux",
-    "material": "pc_print",
-    "parent": "gantry"
-   },
-   {
-    "file": "lever_flux__steel.stl",
-    "group": "lever_flux",
-    "material": "steel",
-    "parent": "gantry"
-   },
-   {
-    "file": "float_flux__steel_dark.stl",
-    "group": "float_flux",
-    "material": "steel_dark",
-    "parent": "gantry"
-   },
-   {
-    "file": "float_flux__steel.stl",
-    "group": "float_flux",
-    "material": "steel",
-    "parent": "gantry"
-   },
-   {
-    "file": "float_flux__white_fiber.stl",
-    "group": "float_flux",
-    "material": "white_fiber",
-    "parent": "gantry"
-   },
-   {
-    "file": "float_flux__petg_blue.stl",
-    "group": "float_flux",
-    "material": "petg_blue",
-    "parent": "gantry"
-   },
-   {
-    "file": "float_flux__felt.stl",
-    "group": "float_flux",
-    "material": "felt",
-    "parent": "gantry"
-   },
-   {
     "file": "he_solder__alu_profile.stl",
     "group": "he_solder",
     "material": "alu_profile",
@@ -995,6 +875,12 @@
     "file": "he_solder__black.stl",
     "group": "he_solder",
     "material": "black",
+    "parent": "gantry"
+   },
+   {
+    "file": "lever_solder__alu.stl",
+    "group": "lever_solder",
+    "material": "alu",
     "parent": "gantry"
    },
    {
@@ -1046,6 +932,48 @@
     "parent": "gantry"
    },
    {
+    "file": "he_flux__pc_print.stl",
+    "group": "he_flux",
+    "material": "pc_print",
+    "parent": "gantry"
+   },
+   {
+    "file": "he_flux__black.stl",
+    "group": "he_flux",
+    "material": "black",
+    "parent": "gantry"
+   },
+   {
+    "file": "float_flux__alu.stl",
+    "group": "float_flux",
+    "material": "alu",
+    "parent": "gantry"
+   },
+   {
+    "file": "float_flux__pc_print.stl",
+    "group": "float_flux",
+    "material": "pc_print",
+    "parent": "gantry"
+   },
+   {
+    "file": "float_flux__petg_blue.stl",
+    "group": "float_flux",
+    "material": "petg_blue",
+    "parent": "gantry"
+   },
+   {
+    "file": "float_flux__felt.stl",
+    "group": "float_flux",
+    "material": "felt",
+    "parent": "gantry"
+   },
+   {
+    "file": "float_flux__white_fiber.stl",
+    "group": "float_flux",
+    "material": "white_fiber",
+    "parent": "gantry"
+   },
+   {
     "file": "string__cell.stl",
     "group": "string",
     "material": "cell",
@@ -1087,6 +1015,12 @@
     "file": "he_solder__black.stl",
     "group": "he_solder",
     "material": "black",
+    "parent": "gantry"
+   },
+   {
+    "file": "lever_solder__alu.stl",
+    "group": "lever_solder",
+    "material": "alu",
     "parent": "gantry"
    },
    {

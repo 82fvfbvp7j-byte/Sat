@@ -46,6 +46,7 @@ Im Ordner [`lite/`](lite/README.md) liegt eine stark vereinfachte Variante **ohn
 - Das Portal besteht aus Kaufplatten und Profilen; der Rest sind Druckteile und einfache Säge- und Bohrteile.
 - Elektrik und Firmware sind gleich, die Firmware hat einen Variantenschalter.
 - Materialkosten ≈ 2,2 k€ statt 2,9 k€, Bauzeit einige Tage. Empfohlen als erster Prototyp zur Ermittlung des Prozessfensters.
+- Das unabhängige Review hat sie freigegeben, mit Auflagen: Revision L1, Tischversuch vor dem Bau. Prozessgeschwindigkeit 3–5 mm/s statt bis 15 mm/s.
 
 ## Schnellstart für die Werkstatt
 

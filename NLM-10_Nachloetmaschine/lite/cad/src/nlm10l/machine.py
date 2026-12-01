@@ -117,13 +117,14 @@ MGN_RAIL = K("K-F42", "Profilschiene MGN12 L=100", "F42", "steel", _mgn12_rail)
 MGN_CAR = K("K-F43", "Fuehrungswagen MGN12H", "F43", "steel_dark", lambda: _mgn12h(0.0))
 SWITCH = K("K-F20", "Endschalter Omron SS-5GL2 (Rollenhebel)", "F20", "black", _switch)
 BEAR623 = K("K-F30", "Kugellager 623-2Z (Laufrolle Hubhebel)", "F30", "steel", lambda: bearing(3, 10, 4))
-PIN6 = K("K-L21", "Zylinderstift ISO 8734 Ø6 m6 x 20 (Hubstift)", "L21", "steel",
+PIN6 = K("K-L21", "Zylinderstift ISO 8734 Ø6 m6 x 20 (Hubstift, eingeklebt)", "L21", "steel",
          lambda: cyl(P.PIN_D, 20.0, "Y", base=(0, P.PIN_OUT - 20.0, 0)))
-SHSCREW = K("K-L15", "Passschulterschraube ISO 7379 Ø6x8 M5 (Pendelachse)", "L15", "steel_dark",
-            lambda: shoulder_screw(6.0, 8.0, 5.0, 9.5, 10.0, 4.5))
+SHSCREW = K("K-L15", "Passschulterschraube ISO 7379 Ø6x10 M5 (Pendelachse)", "L15", "steel_dark",
+            lambda: shoulder_screw(6.0, 10.0, 5.0, 9.5, 10.0, 4.5))
+HORN = K("K-F26h", "Alu-Rundhorn 25T Ø25 (Servo-Zubehoer)", "F26", "alu", lambda: cyl(25, P.HORN_T, "Y"))
 WASHER_PTFE = K("K-L15w", "PTFE-Scheibe 6,2x12x1", "L15", "white_fiber", lambda: tube(12, 6.2, 1.0))
 JBOX = K("K-E20", "Klemmenkasten Hammond 1590B (Portal)", "E20", "alu_cast", lambda: box(112, 31, 60, x0=-56, y0=0, z0=0))
-BIMETAL = K("K-F41", "Bimetall-Temperaturschalter NC (Zweitschutz)", "F41", "steel",
+BIMETAL = K("K-F41", "Bimetall-Temperaturschalter NC, Keramikgehaeuse (Zweitschutz)", "F41", "steel",
             lambda: solid(cyl(16, 4).union(box(28, 8, 1.5, center=(0, 0, 0.75)))))
 GPLATE = K("K-L04", "V-Slot Gantry Plate Large 127x88x3 (Ooznest VSGP-L)", "L04", "alu_dark",
            lambda: hy(box(P.GP_L, P.GP_T, P.GP_H, center=(0, P.GP_T / 2, 0)),
@@ -132,13 +133,12 @@ GPLATE = K("K-L04", "V-Slot Gantry Plate Large 127x88x3 (Ooznest VSGP-L)", "L04"
 THUMB = K("K-L16", "Zylinderschraube niedriger Kopf DIN 7984 M5x12 (Klemmleiste)", "L16", "steel_dark",
           lambda: solid(cyl(8.5, 3.5).union(cyl(5, 12, base=(0, 0, -12)))))
 SILICONE = K("K-H16", "Vollsilikon 1 mm (Klemmleiste)", "H16", "silicone_red", lambda: box(10, 182, 1.0, x0=0, y0=-91, z0=0))
-PTFE = K("K-L19", "PTFE-Glasgewebe selbstklebend 0,13-0,25 mm (2 Bahnen 100 mm)", "L19", "ptfe",
+PTFE = K("K-L19", "PTFE-Glasgewebe selbstklebend 0,25 mm (2 Bahnen 100 mm)", "L19", "ptfe",
          lambda: box(P.BED_X1 - P.PTFE_X0, P.BED_W, P.PTFE_T, x0=P.PTFE_X0, y0=-P.BED_W / 2, z0=P.Z_BED_PLATE + P.BED_T))
 BRASS = K("K-H08", "Messingwolle", "H08", "brass_wool", lambda: box(26, 176, 15, x0=-13, y0=-88, z0=0))
 SPONGE = K("K-F34", "Zellstoffschwamm (Dochtpark)", "F34", "sponge", lambda: box(24, 180, 8, x0=-12, y0=-90, z0=0))
 COLLAR = K("K-L14", "Stellring DIN 705 A10 Edelstahl", "L14", "stainless", lambda: tube(20, 10, 10, "Y"))
-HCLAMP = K("K-L18", "Mini-Schlauchschelle Edelstahl 8-12 mm (Schutzleiter an Patronenmantel)", "L18", "stainless",
-           lambda: solid(tube(13.4, 10, 7, "Y").union(box(8, 7, 6, x0=-4, y0=0, z0=5.5))))
+
 
 
 def _heater():
@@ -152,13 +152,23 @@ HEATER = K("K-L01", "Heizpatrone Ø10x250 230 V 400-500 W Edelstahlmantel (Stand
 
 
 def _tc():
-    tip = cyl(P.TC_D, 8, "Y", base=(0, -4, P.HT_D / 2 + P.TC_D / 2 - 0.1))
-    glue = box(10, 8, 2.2, x0=-5, y0=-4, z0=P.HT_D / 2 - 0.6)
-    lead = cyl(P.TC_D, 14, "Z", base=(0, 0, P.HT_D / 2 + 1.5))
-    return cq.Compound.makeCompound([solid(tip), solid(glue.cut(cyl(P.HT_D, 20, "Y", base=(0, -10, 0)))), solid(lead)])
+    y0 = P.TC_Y
+    tip = cyl(P.TC_D, 9.0, "Y", base=(0, y0 - 4.5, P.HT_D / 2 + P.TC_D / 2))
+    lead = cyl(P.TC_D, 30, "Z", base=(0, y0 + 4.5, P.HT_D / 2 + P.TC_D / 2))
+    return cq.Compound.makeCompound([solid(tip), solid(lead)])
 
 
-TC = K("K-L22", "Mantelthermoelement Typ K Ø1,5 + Keramikkleber (oben mittig)", "L22", "steel", _tc)
+TC = K("K-L22", "Mantelthermoelement Typ K Ø1,5 (unter Schelle geklemmt)", "L22", "steel", _tc)
+
+
+def _tcclamp():
+    band = tube(P.HT_D + 2 * P.TC_D + 1.6, P.HT_D, 7, "Y", base=(0, P.TC_Y - 3.5, 0))
+    housing = box(6, 7, 8, x0=-P.HT_D / 2 - P.TC_D - 6.5, y0=P.TC_Y - 3.5, z0=-4)
+    return solid(band.union(housing))
+
+
+TCCLAMP = K("K-L18", "Mini-Schlauchschelle Edelstahl 8-12 mm W4 (klemmt Thermoelement auf den Mantel)", "L18",
+            "stainless", _tcclamp)
 
 
 def _bands():
@@ -251,7 +261,7 @@ def _clamp():
     return hz(b, [(P.CLAMP_X0 + 5.0, y) for y in (-86.0, 86.0)], 5.5)
 
 
-CLAMPBAR = F("L-102", "Klemmleiste Stringanfang", "hand", "Alu-Flachstab 10x3 EN AW-6060", HAND, "alu", _clamp,
+CLAMPBAR = F("L-102", "Klemmleiste Stringanfang", "hand", "Flachstahl blank S235 10x3", HAND, "steel", _clamp,
              notes="Laenge 182, 2x Ø5.5. Unterseite 1 mm Vollsilikon aufkleben. Mit 2 Flachkopfschrauben M5 "
                    "(DIN 7984, niedriger Kopf - Werkzeuge fahren darueber) auf die rueckseitigen Ribbonenden am "
                    "Stringanfang klemmen (Haltekraft >= 10 N pruefen).",
@@ -290,7 +300,8 @@ SLED = F("L-301", "Schlittenplatte (Wagenadapter + Gewicht)", "hand", "Flachstah
          _sled,
          notes="Laenge 80 (0,38 kg = Anpressgewicht). 4x Ø3.4 mit Senkung fuer M3 DIN 7991 (Wagen MGN12H, Lochbild "
                "20x20), 1x M5 durchgehend (Pendelachse), Bohrung Ø6.0 x 13 tief in der Seitenflaeche (Zylinderstift "
-               "mit Fuegekleber z. B. Loctite 648 einkleben, steht 7 mm vor), oben M6 x 15 (Zusatzgewicht/Feder). Gleichteil 2x.",
+               "mit Fuegekleber z. B. Loctite 648 einkleben, steht 7 mm vor), oben M6 x 15 (Zusatzgewicht/Feder). Senkschrauben M3x12 "
+               "(Senkung 1.7 tief, Einschraubtiefe im Wagen ca. 3.5 mm pruefen).",
          dims=["80 x 60 x 10", "4x Ø3.4 Senkung 90° (20x20)", "M5 durch (Pendel)", "Ø6.0 x 13 seitlich (Stift einkleben)", "M6 x 15 oben"])
 
 
@@ -325,13 +336,16 @@ def _leg():
     b = b.cut(cyl(10.3, 20, "Y", base=(c, -5, 10.0))).cut(cyl(10.3, 20, "X", base=(-5, c, 10.0)))
     for z in (39.07, 55.07):
         b = b.cut(cyl(4.5, 20, "Y", base=(c, -5, z))).cut(cyl(4.5, 20, "X", base=(-5, c, z)))
+    b = b.cut(cyl(3.4, 20, "Y", base=(c + 6, -5, 16.0))).cut(cyl(3.4, 20, "X", base=(-5, c + 6, 16.0)))
     return b
 
 
 LEG = F("L-402", "Patronenhalter (Gleichteil 2x)", "hand", "Edelstahl-Winkel 25x25x3 1.4301", HAND, "stainless", _leg,
         notes="Laenge 60. BEIDE Schenkel gleich bohren (dann links/rechts gleich): Ø10.3 auf Istmass der Patrone "
-              "(+0.2..0.4), 10 von unten; 2x Ø4.5 oben. Grat innen sauber entfernen, Patrone muss leicht gleiten.",
-        dims=["L 25x25x3, Laenge 60", "je Schenkel Ø10.3 (10 von unten)", "je Schenkel 2x Ø4.5"])
+              "(+0.2..0.4; Stufenbohrer + Rundfeile, Schneidoel), 10 von unten; Ø3.4 diagonal daneben (M3-Schraube in den "
+              "Stellring = Festpunkt, Verdrehsicherung, Schutzleiteranschluss); 2x Ø4.5 oben. Grat entfernen.",
+        dims=["L 25x25x3, Laenge 60", "je Schenkel Ø10.3 (10 von unten)", "je Schenkel Ø3.4 (+6/+6 zur Ø10.3)",
+              "je Schenkel 2x Ø4.5"])
 
 
 # =============================================================================================
@@ -354,26 +368,29 @@ def _motorholder():
     return b
 
 
-MOTORHOLDER = F("L-105", "Motorhalter", "druck", "PC (alternativ PETG)", PRINT_PC, "pc_print", _motorholder,
+MOTORHOLDER = F("L-105", "Motorhalter", "druck", "PC (kein PETG: Riemenzug + Motorwaerme)", PRINT_PC, "pc_print", _motorholder,
                 notes="Mit 2x M5 + Nutenstein an die Aussenseite der +Y-Laufschiene (Ende Motorseite). Motor mit 4x M3x10.")
 
 
 def _idlerholder():
     zc = P.Z_BELT_UP - P.PULLEY_PD / 2
     yb = P.BELT_Y - 6.5
-    base = box(40, yb - 5 - (P.RAIL_Y + 10), 40, x0=1960, y0=P.RAIL_Y + 10, z0=0)
+    base = box(48, yb - 5 - (P.RAIL_Y + 10), 40, x0=1960, y0=P.RAIL_Y + 10, z0=0)
+    tab = box(8, 15, 30, x0=2000, y0=P.RAIL_Y - 5, z0=5)              # Spannlasche vor der Schienenstirn
     arm1 = box(85, 4.5, 37, x0=1960, y0=yb - 5, z0=0)
     arm2 = box(45, 4.5, 37, x0=2000, y0=yb + 13.5, z0=0)
     bridge = box(5, 23, 37, x0=2040, y0=yb - 5, z0=0)
-    b = base.union(arm1).union(arm2).union(bridge)
+    b = base.union(tab).union(arm1).union(arm2).union(bridge)
     b = b.cut(cyl(5.3, 40, "Y", base=(P.IDLER_X, yb - 10, zc)))
+    b = b.cut(cyl(4.2, 20, "X", base=(1995, P.RAIL_Y + 2.5, 20.0)))      # M5 Spannschraube drueckt auf die Schienenstirn
     b = hy(b, [(1980, 10), (1980, 30)], 5.5)
     return b
 
 
-IDLERHOLDER = F("L-106", "Umlenkrollenhalter", "druck", "PC (alternativ PETG)", PRINT_PC, "pc_print", _idlerholder,
-                notes="Mit 2x M5 + Nutenstein an die +Y-Laufschiene (Ende Spannseite). Riemen spannen: Halter in der Nut "
-                      "nach +X ziehen, festschrauben. Achse M5x40 + Sicherungsmutter.")
+IDLERHOLDER = F("L-106", "Umlenkrollenhalter", "druck", "PC (kein PETG: Dauerzug)", PRINT_PC, "pc_print", _idlerholder,
+                notes="Mit 2x M5 + Nutenstein an die +Y-Laufschiene (Ende Spannseite). Spannen: Nutensteinschrauben leicht "
+                      "loesen, Spannschraube M5x20 (Gewinde in die Lasche schneiden) gegen die Schienenstirn drehen, "
+                      "festschrauben. Achse M5x40 + Sicherungsmutter.")
 
 
 def _switchholder():
@@ -454,59 +471,96 @@ def _servoholder():
     return b
 
 
-SERVOHOLDER = F("L-302", "Servohalter", "druck", "PC (alternativ PETG)", PRINT_PC, "pc_print", _servoholder,
-                notes="An die Seitenflaeche des Hubtraegers (2x M5 + Nutenstein). Servo mit 4x M4x12. Gleichteil 2x.")
+SERVOHOLDER = F("L-302", "Servohalter Patrone", "druck", "PC", PRINT_PC, "pc_print", _servoholder,
+                notes="An die Seitenflaeche des Hubtraegers (2x M5 + Nutenstein). Servo mit 4x M4x12.")
 
 
 def _lever():
-    hub = cyl(14, 4, "Y", base=(0, -2, 0))
-    arm = box(P.LEV_R, 4, 8, x0=0, y0=-2, z0=-4)
-    tip = cyl(10, 4, "Y", base=(P.LEV_R, -2, 0))
+    t = P.LEV_T
+    hub = cyl(24, t, "Y", base=(0, -t / 2, 0))
+    arm = box(P.LEV_R, t, 9, x0=0, y0=-t / 2, z0=-4.5)
+    tip = cyl(10, t, "Y", base=(P.LEV_R, -t / 2, 0))
     b = hub.union(arm).union(tip)
-    b = b.cut(cyl(3.2, 10, "Y", base=(P.LEV_R, -5, 0)))
+    b = b.cut(cyl(3.2, 10, "Y", base=(P.LEV_R, -5, 0))).cut(cyl(9.0, 10, "Y", base=(0, -5, 0)))
+    for a in (45, 135, 225, 315):
+        b = b.cut(cyl(3.2, 10, "Y", base=(8 * math.cos(math.radians(a)), -5, 8 * math.sin(math.radians(a)))))
     return b
 
 
 LEVER = F("L-303", "Hubhebel (auf Servohorn)", "druck", "PC", PRINT_PC, "pc_print", _lever,
-          notes="Auf das runde Alu-Servohorn schrauben (2x M3). Laufrolle 623-2Z auf M3-Schraube an der Spitze. "
-                "Der Hebel hebt nur (Rolle unter dem Hubstift), in Arbeitsstellung 2 mm Luft = Tiefenanschlag.")
+          notes="Nabe Ø24 mit 4x Ø3.2 auf Lochkreis Ø16 (vor dem Druck mit dem gelieferten Alu-Rundhorn abgleichen), "
+                "Mitte Ø9 frei fuer die Hornschraube. Laufrolle 623-2Z auf M3-Schraube an der Spitze. Der Hebel hebt nur; "
+                "in Arbeitsstellung 0.5 mm Luft unter dem Hubstift = Tiefenanschlag (haelt die Patrone ohne String ueber "
+                "dem PTFE). Nur PC drucken.")
 
 
-# ---------------------------------------------------------------------------- Flussmittel
+# ---------------------------------------------------------------------------- Flussmittel (Schwenkarm am Servo, RL-34)
 def _tank():
-    x0 = P.X_TOOL0
-    fl = box(6, 60, P.Z_PIV + 15 - P.Z_TANK0, x0=x0, y0=-30, z0=P.Z_TANK0)
-    fl = fl.cut(cyl(6.2, 20, "X", base=(x0 - 5, 0, P.Z_PIV)))
-    body = box(P.TANK_D, P.TANK_LEN, P.TANK_H, x0=x0 + 6, y0=-P.TANK_LEN / 2, z0=P.Z_TANK0)
-    body = body.cut(box(P.TANK_D - 5, P.TANK_LEN - 5, P.TANK_H, x0=x0 + 8.5, y0=-P.TANK_LEN / 2 + 2.5, z0=P.Z_TANK0 + 2.5))
-    b = fl.union(body)
+    x0 = P.TANK_X0
+    b = box(P.TANK_D, P.TANK_LEN, P.TANK_H, x0=x0, y0=-P.TANK_LEN / 2, z0=P.Z_TANK0)
+    b = b.cut(box(P.TANK_D - 5, P.TANK_LEN - 5, P.TANK_H, x0=x0 + 2.5, y0=-P.TANK_LEN / 2 + 2.5, z0=P.Z_TANK0 + 2.5))
+    for y in (-(P.TANK_LEN / 2 - 5.5), P.TANK_LEN / 2 - 5.5):           # Schraubsaeulen fuer Deckel/Arm
+        b = b.union(cyl(7, P.TANK_H - 2.5, base=(x0 + P.TANK_D / 2, y, P.Z_TANK0 + 2.5)))
+        b = b.cut(cyl(2.5, 10, base=(x0 + P.TANK_D / 2, y, P.Z_TANK0 + P.TANK_H - 10)))
     for y in BB:
         b = b.union(cyl(P.WICK_BOSS_D, P.Z_TANK0 - P.Z_WICKBOSS + 1.0, base=(P.X_FL_LOC, y, P.Z_WICKBOSS)))
         b = b.cut(cyl(P.WICK_D, 30, base=(P.X_FL_LOC, y, P.Z_WICKBOSS - 2)))
-    for y in (-P.TANK_LEN / 2 + 8, P.TANK_LEN / 2 - 8):
-        b = b.cut(cyl(2.5, 6, base=(x0 + 6 + P.TANK_D / 2, y, P.Z_TANK0 + P.TANK_H - 6)))
     return b
 
 
-TANK = F("L-501", "Flussmitteltank mit Pendelflansch", "druck", "PETG (isopropanolbestaendig), 100 % Waende",
-         "FDM-Druck PETG, Waende >= 2.5 mm, 5 Perimeter, Dichtheit mit Isopropanol pruefen", "petg_blue", _tank,
-         notes="10 Dochtroehrchen Ø9 mit Bohrung Ø5 auf Teilung 17.30 (Tankboden liegt ueber der Klemmleiste). Fuellmenge <= 40 ml; innen Faserspeicher (Markerkern-"
-               "Watte) einlegen, damit nichts tropft. Deckel mit Silikonschnur + 4 Schrauben M2.5 (Gewinde in die "
-               "Augen schneiden).")
+TANK = F("L-501", "Flussmitteltank", "druck", "PETG (isopropanolbestaendig)",
+         "FDM-Druck PETG, Waende >= 2.5 mm, 5 Perimeter, Boden 100 %; Dichtheit 24 h mit Isopropanol pruefen", "petg_blue",
+         _tank,
+         notes="10 Dochtroehrchen Ø9 mit Bohrung Ø5 auf Teilung 17.30 (Tankboden liegt ueber der Klemmleiste). Fuellmenge "
+               "<= 20 ml (RL-11); innen Faserspeicher (Markerkern-Watte), damit nichts tropft. 2 Saeulen mit Ø2.5 fuer "
+               "M3-Blechschrauben (Arm/Deckel). Isopropanol-Flussmittel: Tank nie ueber 40 °C, nicht ueber der Patrone.")
 
 
-def _lid():
-    x0 = P.X_TOOL0 + 6
-    b = box(P.TANK_D, P.TANK_LEN, 3, x0=x0, y0=-P.TANK_LEN / 2, z0=P.Z_TANK0 + P.TANK_H)
-    b = b.cut(cyl(10, 10, base=(x0 + P.TANK_D / 2, 0, P.Z_TANK0 + P.TANK_H - 1)))
-    b = b.cut(cyl(1.5, 10, base=(x0 + P.TANK_D / 2, 60, P.Z_TANK0 + P.TANK_H - 1)))
-    for y in (-P.TANK_LEN / 2 + 8, P.TANK_LEN / 2 - 8):
-        b = b.cut(cyl(2.8, 10, base=(x0 + P.TANK_D / 2, y, P.Z_TANK0 + P.TANK_H - 1)))
+def _armlid():
+    x0, zt = P.TANK_X0, P.Z_TANK0 + P.TANK_H
+    t = P.FL_ARM_T
+    lid = box(P.TANK_D, P.TANK_LEN, P.LID_T, x0=x0, y0=-P.TANK_LEN / 2, z0=zt)
+    for xr in (x0 + 1.0, x0 + P.TANK_D - 3.5):
+        lid = lid.union(box(2.5, P.TANK_LEN - 10, 4, x0=xr, y0=-P.TANK_LEN / 2 + 5, z0=zt + P.LID_T))
+    zl = zt + P.LID_T
+    px, pz = P.FL_PIV_X, P.FL_PIV_Z
+    web = cq.Workplane("XZ").polyline([(px - 8, pz - 9), (px + 9, pz + 8), (x0 + P.TANK_D - 2, zl),
+                                       (x0 + 2, zl)]).close().extrude(t / 2, both=True)
+    hub = cyl(24, t, "Y", base=(px, -t / 2, pz))
+    b = lid.union(web).union(hub)
+    b = b.cut(cyl(9.0, 20, "Y", base=(px, -10, pz)))
+    for a in (45, 135, 225, 315):
+        b = b.cut(cyl(3.2, 20, "Y", base=(px + 8 * math.cos(math.radians(a)), -10, pz + 8 * math.sin(math.radians(a)))))
+    xc = x0 + P.TANK_D / 2
+    b = b.cut(cyl(10, 20, base=(xc, 40.0, zt - 5))).cut(cyl(1.5, 20, base=(xc, 60.0, zt - 5)))
+    for y in (-(P.TANK_LEN / 2 - 5.5), P.TANK_LEN / 2 - 5.5):
+        b = b.cut(cyl(3.4, 20, base=(xc, y, zt - 5)))
     return b
 
 
-LID = F("L-502", "Tankdeckel", "druck", "PETG", PRINT_PC, "petg_blue", _lid,
-        notes="Einfuelloeffnung Ø10 mit Silikonstopfen, Belueftung Ø1.5.")
+ARMLID = F("L-503", "Schwenkarm mit Tankdeckel", "druck", "PC", PRINT_PC, "pc_print", _armlid,
+           notes="Deckel und Arm in einem Teil (Druck liegend, Deckel auf dem Bett). Nabe Ø24 auf das Alu-Rundhorn "
+                 "(4x M3, Lochkreis vor dem Druck am gelieferten Horn abgleichen). Mit 2 Blechschrauben M3 auf die "
+                 "Tanksaeulen, dazwischen Silikonschnur Ø2. Einfuelloeffnung Ø10 mit Silikonstopfen, Belueftung Ø1.5. "
+                 "Der Servo haelt den Tank in Arbeitsstellung so, dass die Dochte 0.5-1 mm angedrueckt werden (Teach-in).")
+
+
+def _flservoholder():
+    yf = P.FL_SERVO_Y
+    px, pz = P.FL_PIV_X, P.FL_PIV_Z
+    foot = box(5, 45 - yf, pz + 14 - P.BEAM_Z0, x0=0, y0=yf, z0=P.BEAM_Z0)
+    plate = box(58, 5, 28, x0=0, y0=yf - 5, z0=pz - 14)
+    b = foot.union(plate)
+    b = b.cut(box(40.5, 20, 20.5, x0=px - 10.25, y0=yf - 10, z0=pz - 10.25))
+    for dx in (-14.0, 35.5):
+        for dz in (-5.0, 5.0):
+            b = b.cut(cyl(4.5, 20, "Y", base=(px + dx, yf - 10, pz + dz)))
+    b = hx(b, [(25.0, P.BEAM_Z0 + P.BEAM_H / 2), (40.0, P.BEAM_Z0 + P.BEAM_H / 2)], 5.5)
+    return b
+
+
+FLSERVOHOLDER = F("L-304", "Servohalter Flussmittel", "druck", "PC", PRINT_PC, "pc_print", _flservoholder,
+                  notes="An die Vorderseite (+X) des Portal-Quertraegers (2x M5 + Nutenstein). Servo mit 4x M4x12.")
 
 
 def _wicks():
@@ -514,16 +568,16 @@ def _wicks():
     return cq.Compound.makeCompound(s)
 
 
-WICKS = F("L-503", "Filzdochte Ø5 x 24 (10 Stk)", "hand", "Polyester-/Wollfilz Ø5 (Markerspitzen-Rohling)",
+WICKS = F("L-505", "Filzdochte Ø5 x 28 (10 Stk)", "hand", "Polyester-/Wollfilz Ø5 (Markerspitzen-Rohling)",
           "ablaengen", "felt", _wicks, drawing=False)
 
 
 def _wadding():
-    x0 = P.X_TOOL0 + 8.5
+    x0 = P.TANK_X0 + 2.5
     return box(P.TANK_D - 5, P.TANK_LEN - 5, P.TANK_H - 4, x0=x0, y0=-P.TANK_LEN / 2 + 2.5, z0=P.Z_TANK0 + 2.5)
 
 
-WADDING = F("L-504", "Faserspeicher (Markerkern/Watte)", "hand", "Polyesterfaser", "zuschneiden", "white_fiber",
+WADDING = F("L-506", "Faserspeicher (Markerkern/Watte)", "hand", "Polyesterfaser", "zuschneiden", "white_fiber",
             _wadding, drawing=False)
 
 
@@ -566,14 +620,14 @@ RIBBONS = K("S-RIB", "Ribbons - Werkstueck", "-", "ribbon", lambda: _str(1))
 # GESAMTBAUGRUPPE
 # =============================================================================================
 def unit_loc(side, xg):
-    """Hubeinheit: 'flux' vor dem Portal (+X), 'solder' dahinter (-X, um 180 Grad gedreht)."""
+    """Einheiten-KS: 'flux' vor dem Portal (+X), 'solder' dahinter (-X, um 180 Grad gedreht)."""
     if side == "flux":
         return L((xg + P.BEAM_W / 2, 0, 0))
     return L((xg - P.BEAM_W / 2, 0, 0), 180.0)
 
 
 def lever_angle(lift_mm):
-    """Hebelwinkel (Grad, + = Spitze hoch) fuer Hub lift_mm (0 = Arbeitsstellung, Rolle 2 mm frei)."""
+    """Hebelwinkel (Grad, + = Spitze hoch) fuer Hub lift_mm (0 = Arbeitsstellung, Rolle GAP_FREE frei)."""
     zr = P.PIN_Z + lift_mm - (P.PIN_D + P.ROLL_D) / 2 - (P.GAP_FREE if lift_mm < 1e-6 else 0.0)
     s = max(-1.0, min(1.0, (zr - P.SERVO_Z) / P.LEV_R))
     return math.degrees(math.asin(s))
@@ -643,53 +697,62 @@ def build(xg=P.XG_PARK + 520.0, lift=None, with_string=True, chain=True, tilt=0.
     R.put(CHAINMOUNT, L((xg, 0, 0)), g, explode=(0, 60, 30))
     R.put(JBOX, L((xg + 15.5, 116.0, P.BEAM_Z0 + P.BEAM_H), 90), g, explode=(0, 0, 80))
 
-    # ------------------------------------------------------------------ Hubeinheiten
-    for side in ("flux", "solder"):
-        U = unit_loc(side, xg)
-        sgn = 1 if side == "flux" else -1
-        lf = lift.get(side, 0.0) * P.LIFT
-        he, fl, lv = f"he_{side}", f"float_{side}", f"lever_{side}"
+    # ------------------------------------------------------------------ Hubeinheit Loetwerkzeug (MGN12, Pendel)
+    U = unit_loc("solder", xg)
+    lf = lift.get("solder", 0.0) * P.LIFT
+    he, fl, lv = "he_solder", "float_solder", "lever_solder"
 
-        def put(pd, loc, grp, ex=(0, 0, 0)):
-            R.put(pd, U * loc, grp, explode=(ex[0] * sgn, ex[1] * sgn, ex[2]))
+    def put(pd, loc, grp, ex=(0, 0, 0)):
+        R.put(pd, U * loc, grp, explode=(-ex[0], -ex[1], ex[2]))
 
-        put(HTR, L((10.0, 0, P.HT_Z0)), he, (0, 0, 40))
-        for sy in (-1, 1):
-            put(BRACKET, bracket_loc((0, sy * 10.0, P.BEAM_Z0), (0, sy, 0), (1, 0, 0), (0, 0, 1)), he, (0, sy * 30, 30))
-        put(MGN_RAIL, L((45.0, 0, P.RAIL_Z0 - 20.0)), he, (30, 0, 40))
-        put(SERVOHOLDER, L(), he, (0, 60, 40))
-        put(SERVO, LP((P.SERVO_X, P.SERVO_Y, P.SERVO_Z), (1, 0, 0), (0, -1, 0)), he, (0, 90, 40))
-        put(LEVER, L((P.SERVO_X, P.LEV_Y, P.SERVO_Z)) * LR((0, 0, 0), (0, 1, 0), -lever_angle(lf)), lv, (0, 70, 40))
-        put(BEAR623, L((P.SERVO_X, P.LEV_Y, P.SERVO_Z)) * LR((0, 0, 0), (0, 1, 0), -lever_angle(lf))
-            * LR((P.LEV_R, -4.0, 0), (1, 0, 0), 90), lv, (0, 70, 40))
-        # schwimmender Teil
-        F0 = L((0, 0, lf))
-        put(MGN_CAR, F0 * L((45.0, 0, P.Z_CAR)), fl, (50, 0, 40))
-        put(SLED, F0, fl, (80, 0, 40))
-        put(PIN6, F0 * L((P.X_CARTOP + P.SP_T / 2, P.SP_W / 2, P.PIN_Z)), fl, (80, 30, 40))
-        put(WASHER_PTFE, F0 * LR((P.X_CARTOP + P.SP_T, 0, P.Z_PIV), (0, 1, 0), 90), fl, (100, 0, 40))
-        put(SHSCREW, F0 * LR((P.X_TOOL0 + 7.0, 0, P.Z_PIV), (0, 1, 0), -90), fl, (170, 0, 40))
-        tl = tilt if lf > 0.5 else 0.0          # aufliegendes Werkzeug folgt dem String (keine freie Neigung)
-        T = F0 * LR((0, 0, P.Z_PIV), (1, 0, 0), tl) * L((0, 0, -P.Z_PIV))   # Pendel
-        if side == "solder":
-            put(CROSSBAR, T, fl, (120, 0, 40))
-            yl = P.LEG_Y
-            put(LEG, T * L((P.X_TOOL0 + P.CB_T, yl, P.LEG_Z0)), fl, (140, 40, 0))
-            put(LEG, T * L((P.X_TOOL0 + P.CB_T, -yl, P.LEG_Z0), -90), fl, (140, -40, 0))
-            xh = P.X_HT_LOC
-            # Einheit ist um 180 Grad gedreht: lokale -y-Seite = Welt +Y (Rueckseite) -> Litzen, Festpunkt, PE dort
-            put(HEATER, T * L((xh, 0, P.Z_HT), 180), fl, (140, 0, -40))
-            put(BANDS_SOLDER, T * L((xh, 0, P.Z_HT), 180), fl, (140, 0, -40))
-            put(TC, T * L((xh, 0, P.Z_HT)), fl, (140, 0, -10))
-            put(COLLAR, T * L((xh, -yl, P.Z_HT)), fl, (140, -25, -40))                       # Festpunkt
-            put(COLLAR, T * L((xh, yl - 10.0 - P.COLLAR_PLAY, P.Z_HT)), fl, (140, 25, -40))  # 2 mm Luft
-            put(HCLAMP, T * L((xh, -(yl + P.LEG_T + 0.8 + 7.0), P.Z_HT)), fl, (140, -45, -40))
-            put(BIMETAL, T * LR((P.X_TOOL0 + P.CB_T, 70.0, P.Z_PIV), (0, 1, 0), 90), fl, (150, 0, 20))
-        else:
-            put(TANK, T, fl, (120, 0, 0))
-            put(LID, T, fl, (120, 0, 60))
-            put(WICKS, T, fl, (120, 0, -50))
-            put(WADDING, T, fl, (120, 0, 30))
+    put(HTR, L((10.0, 0, P.HT_Z0)), he, (0, 0, 40))
+    for sy in (-1, 1):
+        put(BRACKET, bracket_loc((0, sy * 10.0, P.BEAM_Z0), (0, sy, 0), (1, 0, 0), (0, 0, 1)), he, (0, sy * 30, 30))
+    put(MGN_RAIL, L((45.0, 0, P.RAIL_Z0 - 20.0)), he, (30, 0, 40))
+    put(SERVOHOLDER, L(), he, (0, 60, 40))
+    put(SERVO, LP((P.SERVO_X, P.SERVO_Y, P.SERVO_Z), (1, 0, 0), (0, -1, 0)), he, (0, 90, 40))
+    la = lever_angle(lf)
+    LV = L((P.SERVO_X, P.LEV_Y, P.SERVO_Z)) * LR((0, 0, 0), (0, 1, 0), -la)
+    put(HORN, L((P.SERVO_X, P.LEV_Y + P.LEV_T / 2, P.SERVO_Z)), lv, (0, 80, 40))
+    put(LEVER, LV, lv, (0, 70, 40))
+    put(BEAR623, LV * LR((P.LEV_R, -(P.LEV_T / 2 + 2.0), 0), (1, 0, 0), 90), lv, (0, 70, 40))
+    F0 = L((0, 0, lf))
+    put(MGN_CAR, F0 * L((45.0, 0, P.Z_CAR)), fl, (50, 0, 40))
+    put(SLED, F0, fl, (80, 0, 40))
+    put(PIN6, F0 * L((P.X_CARTOP + P.SP_T / 2, P.SP_W / 2, P.PIN_Z)), fl, (80, 30, 40))
+    put(WASHER_PTFE, F0 * LR((P.X_CARTOP + P.SP_T, 0, P.Z_PIV), (0, 1, 0), 90), fl, (100, 0, 40))
+    put(SHSCREW, F0 * LR((P.X_TOOL0 + 9.0, 0, P.Z_PIV), (0, 1, 0), -90), fl, (170, 0, 40))
+    tl = tilt if lf > 0.5 else 0.0          # aufliegendes Werkzeug folgt dem String (keine freie Neigung)
+    T = F0 * LR((0, 0, P.Z_PIV), (1, 0, 0), tl) * L((0, 0, -P.Z_PIV))   # Pendel
+    put(CROSSBAR, T, fl, (120, 0, 40))
+    yl = P.LEG_Y
+    put(LEG, T * L((P.X_TOOL0 + P.CB_T, yl, P.LEG_Z0)), fl, (140, 40, 0))
+    put(LEG, T * L((P.X_TOOL0 + P.CB_T, -yl, P.LEG_Z0), -90), fl, (140, -40, 0))
+    xh = P.X_HT_LOC
+    # Einheit ist um 180 Grad gedreht: Patronen-KS (180 Grad zurueck) = Welt-Y. Litzen, Festpunkt, TC auf Welt +Y.
+    H = T * L((xh, 0, P.Z_HT), 180)
+    put(HEATER, H, fl, (140, 0, -40))
+    put(BANDS_SOLDER, H, fl, (140, 0, -40))
+    put(TC, H, fl, (140, 0, -10))
+    put(TCCLAMP, H, fl, (140, 25, -40))
+    put(COLLAR, T * L((xh, -yl, P.Z_HT)), fl, (140, -25, -40))       # Festpunkt, an den Halter geschraubt
+    put(BIMETAL, T * LR((P.X_TOOL0 + P.CB_T, 70.0, P.Z_PIV), (0, 1, 0), 90), fl, (150, 0, 20))
+
+    # ------------------------------------------------------------------ Flussmittel: Tank am Servo-Schwenkarm
+    UF = unit_loc("flux", xg)
+    th = P.flux_angle(lift.get("flux", 0.0) * P.LIFT) if lift.get("flux", 0.0) > 1e-6 else 0.0
+    A = LR((P.FL_PIV_X, 0, P.FL_PIV_Z), (0, 1, 0), -th) * L((-P.FL_PIV_X, 0, -P.FL_PIV_Z))
+
+    def putf(pd, loc, grp, ex=(0, 0, 0)):
+        R.put(pd, UF * loc, grp, explode=ex)
+
+    putf(FLSERVOHOLDER, L(), "he_flux", (0, 60, 40))
+    putf(SERVO, LP((P.FL_PIV_X, P.FL_SERVO_Y, P.FL_PIV_Z), (1, 0, 0), (0, -1, 0)), "he_flux", (0, 90, 40))
+    putf(HORN, L((P.FL_PIV_X, P.FL_ARM_T / 2, P.FL_PIV_Z)), "float_flux", (0, 40, 40))
+    putf(ARMLID, A, "float_flux", (80, 0, 70))
+    putf(TANK, A, "float_flux", (80, 0, 0))
+    putf(WICKS, A, "float_flux", (80, 0, -50))
+    putf(WADDING, A, "float_flux", (80, 0, 35))
 
     # ------------------------------------------------------------------ Werkstueck
     if with_string:

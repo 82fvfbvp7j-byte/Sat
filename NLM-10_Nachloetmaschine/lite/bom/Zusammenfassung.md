@@ -4,12 +4,12 @@ Vollständige Liste mit Links: [`NLM-10L_Stueckliste.xlsx`](NLM-10L_Stueckliste.
 
 | Lieferant | Grundmaschine netto € | davon geschätzt € | Optionen netto € | Positionen |
 |---|---|---|---|---|
-| Ooznest (UK) – V-Slot/Bewegung | 276 | 84 | 0 | 17 |
-| RS Components DE | 1,557 | 577 | 0 | 45 |
-| Gemmel Metalle | 118 | 118 | 0 | 6 |
-| Sonstige (Amazon/Fachhandel/Werkstatt) | 240 | 235 | 4 | 13 |
-| **Summe** | **2,190** | | **4** | 81 |
+| Ooznest (UK) – V-Slot/Bewegung | 280 | 95 | 0 | 17 |
+| RS Components DE | 1,312 | 492 | 0 | 44 |
+| Gemmel Metalle | 141 | 141 | 0 | 7 |
+| Sonstige (Amazon/Fachhandel/Werkstatt) | 499 | 495 | 19 | 19 |
+| **Summe** | **2,232** | | **19** | 87 |
 
 Nicht enthalten: Einfuhrumsatzsteuer und Versand Ooznest (UK), Versand/Zuschnitt RS und Gemmel, Flussmittel/Lot, Werkstattverbrauch, Arbeitszeit.
 
-Eigenfertigungsteile: 20 Positionen / 24 Stück (Zeichnungen: `lite/cad/drawings/NLM-10L_Fertigungszeichnungen.pdf`).
+Eigenfertigungsteile: 21 Positionen / 22 Stück (Zeichnungen: `lite/cad/drawings/NLM-10L_Fertigungszeichnungen.pdf`).
