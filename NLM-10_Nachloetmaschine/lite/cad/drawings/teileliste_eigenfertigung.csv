@@ -2,21 +2,21 @@
 L-101;Bettplatte (Stringauflage);hand;AlMg3 (EN AW-5754) Platte 10 mm, Zuschnitt 1600 x 182 vom Haendler;Saegen, Bohren (Saeulenbohrmaschine, Bohrlehre/Anriss), Gewinde von Hand;1
 L-102;Klemmleiste Stringanfang;hand;Flachstahl blank S235 10x3;Saegen, Bohren (Saeulenbohrmaschine, Bohrlehre/Anriss), Gewinde von Hand;1
 L-103;Reinigungswanne Messingwolle;hand;Alu-U-Profil 30x20x2 EN AW-6060;Saegen, Bohren (Saeulenbohrmaschine, Bohrlehre/Anriss), Gewinde von Hand;1
-L-104;Parkwanne Dochte (Schwamm);druck;PETG;FDM-Druck PC oder PETG, 4 Perimeter, 40 % Fuellung;1
-L-105;Motorhalter;druck;PC (kein PETG: Riemenzug + Motorwaerme);FDM-Druck PC oder PETG, 4 Perimeter, 40 % Fuellung;1
-L-106;Umlenkrollenhalter;druck;PC (kein PETG: Dauerzug);FDM-Druck PC oder PETG, 4 Perimeter, 40 % Fuellung;1
-L-107;Halter Referenzschalter;druck;PETG;FDM-Druck PC oder PETG, 4 Perimeter, 40 % Fuellung;1
-L-108;Kettenfestpunkt (Werkbank);druck;PETG;FDM-Druck PC oder PETG, 4 Perimeter, 40 % Fuellung;1
-L-201;Riemenklemme Portal;druck;PC (alternativ PETG);FDM-Druck PC oder PETG, 4 Perimeter, 40 % Fuellung;1
-L-202;Schaltfahne Referenzschalter;druck;PETG;FDM-Druck PC oder PETG, 4 Perimeter, 40 % Fuellung;1
-L-203;Kettenhalter Portal;druck;PETG;FDM-Druck PC oder PETG, 4 Perimeter, 40 % Fuellung;1
+L-104;Parkwanne Dochte (Schwamm);druck;PETG;FDM-Druck PETG, 4 Perimeter, 40 % Fuellung;1
+L-105;Motorhalter;druck;PC (kein PETG: Riemenzug + Motorwaerme);FDM-Druck PC, 5 Perimeter, 50 % Fuellung;1
+L-106;Umlenkrollenhalter;druck;PC (kein PETG: Dauerzug);FDM-Druck PC, 5 Perimeter, 50 % Fuellung;1
+L-107;Halter Referenzschalter;druck;PETG;FDM-Druck PETG, 4 Perimeter, 40 % Fuellung;1
+L-108;Kettenfestpunkt (Werkbank);druck;PETG;FDM-Druck PETG, 4 Perimeter, 40 % Fuellung;1
+L-201;Riemenklemme Portal;druck;PC;FDM-Druck PC, 5 Perimeter, 50 % Fuellung;1
+L-202;Schaltfahne Referenzschalter;druck;PETG;FDM-Druck PETG, 4 Perimeter, 40 % Fuellung;1
+L-203;Kettenhalter Portal;druck;PETG;FDM-Druck PETG, 4 Perimeter, 40 % Fuellung;1
 L-301;Schlittenplatte (Wagenadapter + Gewicht);hand;Flachstahl S235 blank 60x10;Saegen, Bohren (Saeulenbohrmaschine, Bohrlehre/Anriss), Gewinde von Hand;1
-L-302;Servohalter Patrone;druck;PC;FDM-Druck PC oder PETG, 4 Perimeter, 40 % Fuellung;1
-L-303;Hubhebel (auf Servohorn);druck;PC;FDM-Druck PC oder PETG, 4 Perimeter, 40 % Fuellung;1
-L-304;Servohalter Flussmittel;druck;PC;FDM-Druck PC oder PETG, 4 Perimeter, 40 % Fuellung;1
+L-302;Servohalter Patrone;druck;PC;FDM-Druck PC, 5 Perimeter, 50 % Fuellung;1
+L-303;Hubhebel (auf Servohorn);druck;PC;FDM-Druck PC, 5 Perimeter, 50 % Fuellung;1
+L-304;Servohalter Flussmittel;druck;PC;FDM-Druck PC, 5 Perimeter, 50 % Fuellung;1
 L-401;Buegeltraeger Heizpatrone;hand;Alu-Flachstab 30x5 EN AW-6060;Saegen, Bohren (Saeulenbohrmaschine, Bohrlehre/Anriss), Gewinde von Hand;1
 L-402;Patronenhalter (Gleichteil 2x);hand;Edelstahl-Winkel 25x25x3 1.4301;Saegen, Bohren (Saeulenbohrmaschine, Bohrlehre/Anriss), Gewinde von Hand;2
 L-501;Flussmitteltank;druck;PETG (isopropanolbestaendig);"FDM-Druck PETG, Waende >= 2.5 mm, 5 Perimeter, Boden 100 %; Dichtheit 24 h mit Isopropanol pruefen";1
-L-503;Schwenkarm mit Tankdeckel;druck;PC;FDM-Druck PC oder PETG, 4 Perimeter, 40 % Fuellung;1
+L-503;Schwenkarm mit Tankdeckel;druck;PC;FDM-Druck PC, 5 Perimeter, 50 % Fuellung;1
 L-505;Filzdochte Ø5 x 28 (10 Stk);hand;Polyester-/Wollfilz Ø5 (Markerspitzen-Rohling);ablaengen;1
 L-506;Faserspeicher (Markerkern/Watte);hand;Polyesterfaser;zuschneiden;1

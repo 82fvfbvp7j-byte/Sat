@@ -20,7 +20,8 @@ MD.OUT = os.path.abspath(os.path.join(HERE, "..", "drawings"))
 MD.KINDS = ("hand", "druck")
 MD.PDF_NAME = "NLM-10L_Fertigungszeichnungen.pdf"
 MD.INDEX_TITLE = "NLM-10 Lite – Fertigungszeichnungen (Handfertigung aus Halbzeug + 3D-Druck, kein CNC/Drehen)"
-MD.PROJECT = "NLM-10 Lite Nachlötmaschine"
+MD.PROJECT = "NLM-10 Lite Nachlötmaschine (Rev. L1)"
+MD.DATE = "2026-12-01"
 MD.THREADS = MD.THREADS + ((5.0, "M6"),)
 MD.THREAD_NOTE = "Gewinde von Hand schneiden: Kernloch 3.3 = M4, 4.2 = M5, 5.0 = M6"
 

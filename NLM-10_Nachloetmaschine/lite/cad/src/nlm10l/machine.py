@@ -351,7 +351,8 @@ LEG = F("L-402", "Patronenhalter (Gleichteil 2x)", "hand", "Edelstahl-Winkel 25x
 # =============================================================================================
 # EIGENFERTIGUNG - 3D-Druck
 # =============================================================================================
-PRINT_PC = "FDM-Druck PC oder PETG, 4 Perimeter, 40 % Fuellung"
+PRINT_PC = "FDM-Druck PC, 5 Perimeter, 50 % Fuellung"
+PRINT_PETG = "FDM-Druck PETG, 4 Perimeter, 40 % Fuellung"
 
 
 def _motorholder():
@@ -402,7 +403,7 @@ def _switchholder():
     return b
 
 
-SWHOLDER = F("L-107", "Halter Referenzschalter", "druck", "PETG", PRINT_PC, "pc_print", _switchholder,
+SWHOLDER = F("L-107", "Halter Referenzschalter", "druck", "PETG", PRINT_PETG, "pc_print", _switchholder,
              notes="Auf den ersten Quertraeger (oben, M5 + Nutenstein). Schalter mit 2x M2.")
 
 
@@ -411,7 +412,7 @@ def _chainfix():
         box(8, 50, 30, x0=P.CHAIN_FIX_X - 8, y0=P.CHAIN_Y - 25, z0=P.Z_TABLE))
 
 
-CHAINFIX = F("L-108", "Kettenfestpunkt (Werkbank)", "druck", "PETG", PRINT_PC, "pc_print", _chainfix,
+CHAINFIX = F("L-108", "Kettenfestpunkt (Werkbank)", "druck", "PETG", PRINT_PETG, "pc_print", _chainfix,
              notes="Mit 2 Holzschrauben auf die Werkbank; Energiekette liegt lose auf der Werkbank.", drawing=False)
 
 
@@ -422,7 +423,7 @@ def _wicktray():
     return t.translate((P.X_WICKTRAY, 0, zb))
 
 
-WICKTRAY = F("L-104", "Parkwanne Dochte (Schwamm)", "druck", "PETG", PRINT_PC, "petg_blue", _wicktray,
+WICKTRAY = F("L-104", "Parkwanne Dochte (Schwamm)", "druck", "PETG", PRINT_PETG, "petg_blue", _wicktray,
              notes="Schwamm mit Isopropanol/Flussmittel feucht halten. 2x M4 auf die Bettplatte.")
 
 
@@ -434,7 +435,7 @@ def _beltclamp():
     return hy(b, [(0, 20)], 5.5)
 
 
-BELTCLAMP = F("L-201", "Riemenklemme Portal", "druck", "PC (alternativ PETG)", PRINT_PC, "pc_print", _beltclamp,
+BELTCLAMP = F("L-201", "Riemenklemme Portal", "druck", "PC", PRINT_PC, "pc_print", _beltclamp,
               notes="Auf die Aussenseite der +Y-Saeule (M5 + Nutenstein). Beide Riemenenden mit Zahnprofil "
                     "einlegen, Deckel mit 2x M3 klemmen.")
 
@@ -445,7 +446,7 @@ def _flag():
     return hz(f1.union(f2), [(-10, P.SW_Y)], 5.5)
 
 
-FLAG = F("L-202", "Schaltfahne Referenzschalter", "druck", "PETG", PRINT_PC, "pc_print", _flag,
+FLAG = F("L-202", "Schaltfahne Referenzschalter", "druck", "PETG", PRINT_PETG, "pc_print", _flag,
          notes="Unter den Portal-Quertraeger (M5 + Nutenstein). Lage in X einstellbar.")
 
 
@@ -453,7 +454,7 @@ def _chainmount():
     return box(40, 40, 23, x0=-20, y0=P.POST_Y0 + 20, z0=P.Z_TRAY_TOP + P.CHAIN_H / 2 + 2 * (P.CHAIN_R + P.CHAIN_H / 2) - P.CHAIN_H / 2)
 
 
-CHAINMOUNT = F("L-203", "Kettenhalter Portal", "druck", "PETG", PRINT_PC, "pc_print", _chainmount,
+CHAINMOUNT = F("L-203", "Kettenhalter Portal", "druck", "PETG", PRINT_PETG, "pc_print", _chainmount,
                notes="Auf die Aussenseite der +Y-Saeule, oben. Bewegliches Kettenende.", drawing=False)
 
 
